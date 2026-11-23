@@ -649,89 +649,130 @@ const Subscriptions: React.FC<SubscriptionsProps> = ({ selectedBranch: propSelec
     };
   }, []);
 
-  // Filter plans based on selected filter
-  const getFilteredPlans = () => {
-    let filtered;
-    
-    if (filterBy === 'all') {
-      filtered = [...subscriptionPlans];
-    } else {
-      filtered = subscriptionPlans.filter(plan => {
-        switch (filterBy) {
-          case 'days':
-            return plan.planType?.toLowerCase() === 'days';
-          case 'weeks':
-            return plan.planType?.toLowerCase() === 'weeks';
-          case 'months':
-            return plan.planType?.toLowerCase() === 'months';
-          case 'years':
-            return plan.planType?.toLowerCase() === 'years';
-          case 'discounted':
-            return plan.discount > 0;
-          case 'active':
-            return plan.isActive;
-          case 'inactive':
-            return !plan.isActive;
-          default:
-            return true;
-        }
-      });
-    }
-    
-    // Sort plans: active plans first, inactive plans last
-    return filtered.sort((a, b) => {
-      if (a.isActive === b.isActive) return 0; // maintain relative order if both have same status
-      return a.isActive ? -1 : 1; // active plans (-1) come before inactive plans (1)
-    });
-  };
 
-  const filteredPlans = getFilteredPlans();
 
-  const getSubscriptionStats = () => {
-    const totalPlans = subscriptionPlans.length;
-    const activePlans = subscriptionPlans.filter(plan => plan.isActive).length;
-    const totalSubscribers = subscriptionPlans.reduce((sum, plan) => sum + plan.subscribers, 0);
 
-    // Calculate breakdown by plan type (case-insensitive comparison)
-    const daysCount = subscriptionPlans.filter(plan => plan.planType?.toLowerCase() === 'days').reduce((sum, plan) => sum + plan.subscribers, 0);
-    const weeksCount = subscriptionPlans.filter(plan => plan.planType?.toLowerCase() === 'weeks').reduce((sum, plan) => sum + plan.subscribers, 0);
-    const monthsCount = subscriptionPlans.filter(plan => plan.planType?.toLowerCase() === 'months').reduce((sum, plan) => sum + plan.subscribers, 0);
-    const yearsCount = subscriptionPlans.filter(plan => plan.planType?.toLowerCase() === 'years').reduce((sum, plan) => sum + plan.subscribers, 0);
 
-    const breakdown = [
-      { 
-        type: 'Days', 
-        count: daysCount, 
-        percentage: totalSubscribers > 0 ? (daysCount / totalSubscribers * 100) : 0,
-        color: 'bg-[#D4AF37]'
-      },
-      { 
-        type: 'Weeks', 
-        count: weeksCount, 
-        percentage: totalSubscribers > 0 ? (weeksCount / totalSubscribers * 100) : 0,
-        color: 'bg-[#D4AF37]'
-      },
-      { 
-        type: 'Months', 
-        count: monthsCount, 
-        percentage: totalSubscribers > 0 ? (monthsCount / totalSubscribers * 100) : 0,
-        color: 'bg-purple-500'
-      },
-      { 
-        type: 'Years', 
-        count: yearsCount, 
-        percentage: totalSubscribers > 0 ? (yearsCount / totalSubscribers * 100) : 0,
-        color: 'bg-orange-500'
+
+
+
+
+
+
+
+const getDurationCategory = (plan: any): string => {
+  const type = String(plan.planType || '')
+    .trim()
+    .toLowerCase()
+    .replace(/s$/, '');
+
+  const count = Number(plan.planCount) || 0;
+
+  switch (type) {
+    case 'day':
+      if (count <= 6) return 'Days';
+      if (count <= 28) return 'Weeks';
+      return 'Months';
+
+    case 'week':
+      return count <= 4 ? 'Weeks' : 'Months';
+
+    case 'month':
+      return count >= 12 && count % 12 === 0 ? 'Years' : 'Months';
+
+    case 'year':
+      return 'Years';
+
+    default:
+      return 'Months';
+  }
+};
+
+// Filter plans based on selected filter
+const getFilteredPlans = () => {
+  let filtered;
+
+  if (filterBy === 'all') {
+    filtered = [...subscriptionPlans];
+  } else {
+    filtered = subscriptionPlans.filter(plan => {
+      switch (filterBy) {
+        case 'days':
+          return getDurationCategory(plan) === 'Days';
+
+        case 'weeks':
+          return getDurationCategory(plan) === 'Weeks';
+
+        case 'months':
+          return getDurationCategory(plan) === 'Months';
+
+        case 'years':
+          return getDurationCategory(plan) === 'Years';
+
+        case 'discounted':
+          return plan.discount > 0;
+
+        case 'active':
+          return plan.isActive;
+
+        case 'inactive':
+          return !plan.isActive;
+
+        default:
+          return true;
       }
-    ];
+    });
+  }
 
-    return { 
-      totalPlans, 
-      activePlans, 
-      totalSubscribers, 
-      breakdown
+  return filtered.sort((a, b) => {
+    if (a.isActive === b.isActive) return 0;
+    return a.isActive ? -1 : 1;
+  });
+};
+
+const filteredPlans = getFilteredPlans();
+
+const getSubscriptionStats = () => {
+  const totalPlans = subscriptionPlans.length;
+  const activePlans = subscriptionPlans.filter(plan => plan.isActive).length;
+
+  const totalSubscribers = subscriptionPlans.reduce(
+    (sum, plan) => sum + (Number(plan.subscribers) || 0),
+    0
+  );
+
+  const categories = ['Days', 'Weeks', 'Months', 'Years'];
+
+  const breakdown = categories.map(type => {
+    const count = subscriptionPlans
+      .filter(plan => getDurationCategory(plan) === type)
+      .reduce(
+        (sum, plan) => sum + (Number(plan.subscribers) || 0),
+        0
+      );
+
+    return {
+      type,
+      count,
+      percentage: totalSubscribers > 0
+        ? (count / totalSubscribers) * 100
+        : 0,
+      color:
+        type === 'Days' || type === 'Weeks'
+          ? 'bg-[#D4AF37]'
+          : type === 'Months'
+            ? 'bg-purple-500'
+            : 'bg-orange-500'
     };
+  });
+
+  return {
+    totalPlans,
+    activePlans,
+    totalSubscribers,
+    breakdown
   };
+};
 
   const stats = getSubscriptionStats();
 

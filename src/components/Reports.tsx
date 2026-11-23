@@ -148,6 +148,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
 
   const [reportType, setReportType] = useState("member-reports");
   const [selectedBranch, setSelectedBranch] = useState("all");
+  const [selectedMembershipBranch, setSelectedMembershipBranch] = useState("all");
   const [selectedPlan, setSelectedPlan] = useState("all");
   const [selectedYear, setSelectedYear] = useState<string>("");
   const [selectedMonth, setSelectedMonth] = useState<string>("");
@@ -282,7 +283,25 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
         return;
       }
       
-      setPaymentReports(data);
+      setPaymentReports({
+        ...data,
+        monthlySummaries: Array.isArray(data.monthlySummaries) ? data.monthlySummaries : [],
+        branchReports: Array.isArray(data.branchReports)
+          ? data.branchReports.map((branch: any) => ({
+              ...branch,
+              monthlySummaries: Array.isArray(branch.monthlySummaries) ? branch.monthlySummaries : []
+            }))
+          : [],
+        todaySummary: data.todaySummary || {
+          totalTransactions: 0,
+          totalAmount: 0,
+          cashPayments: { count: 0, totalAmount: 0 },
+          cardPayments: { count: 0, totalAmount: 0 },
+          upiPayments: { count: 0, totalAmount: 0 },
+          onlinePayments: { count: 0, totalAmount: 0 },
+          outstandingAmount: 0
+        }
+      });
       if (onAccessDeniedChange) {
         onAccessDeniedChange(false);
       }
@@ -342,7 +361,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
     const years = new Set<string>();
     
     // Get years from global monthly summaries
-    paymentReports.monthlySummaries.forEach(summary => {
+    (paymentReports.monthlySummaries || []).forEach(summary => {
       if (summary.month) {
         const year = summary.month.split('-')[0];
         years.add(year);
@@ -350,7 +369,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
     });
     
     // Get years from branch reports
-    paymentReports.branchReports.forEach(branch => {
+    (paymentReports.branchReports || []).forEach(branch => {
       branch.monthlySummaries.forEach(summary => {
         if (summary.month) {
           const year = summary.month.split('-')[0];
@@ -369,7 +388,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
     const months = new Set<string>();
     
     // Get months from global monthly summaries for the selected year
-    paymentReports.monthlySummaries.forEach(summary => {
+    (paymentReports.monthlySummaries || []).forEach(summary => {
       if (summary.month && summary.month.startsWith(year + '-')) {
         const month = summary.month.split('-')[1];
         months.add(month);
@@ -378,7 +397,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
     
     // Get months from branch reports for the selected year
     if (selectedBranch !== "all") {
-      const branchReport = paymentReports.branchReports.find(
+      const branchReport = (paymentReports.branchReports || []).find(
         branch => branch.branchId.toString() === selectedBranch
       );
       if (branchReport) {
@@ -436,13 +455,13 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
 
     // If a specific branch is selected, get branch-specific data
     if (selectedBranch !== "all") {
-      const branchReport = paymentReports.branchReports.find(
+      const branchReport = (paymentReports.branchReports || []).find(
         branch => branch.branchId.toString() === selectedBranch
       );
 
       if (branchReport) {
         // Get selected month data from branch's monthly summaries
-        const selectedMonthData = branchReport.monthlySummaries.find(
+        const selectedMonthData = (branchReport.monthlySummaries || []).find(
           summary => summary.month === targetMonth
         );
 
@@ -451,7 +470,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
     }
 
     // Get global selected month data
-    const selectedMonthData = paymentReports.monthlySummaries.find(
+    const selectedMonthData = (paymentReports.monthlySummaries || []).find(
       summary => summary.month === targetMonth
     );
 
@@ -560,14 +579,14 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
       if (uniqueBranches.length === 1) {
         // Always auto-select the single branch to ensure data reflects properly
         if (membershipData.subscriptionAnalytics.length > 0) {
-          setSelectedBranch(uniqueBranches[0]);
+          setSelectedMembershipBranch(uniqueBranches[0]);
         }
-      } else if (uniqueBranches.length > 1 && selectedBranch !== "all" && !uniqueBranches.includes(selectedBranch)) {
-        // Reset to "all" if current selection is not in available branches
-        setSelectedBranch("all");
+      } else if (uniqueBranches.length > 1 && selectedMembershipBranch !== "all" && !uniqueBranches.includes(selectedMembershipBranch)) {
+        // Reset only the membership report branch filter
+        setSelectedMembershipBranch("all");
       }
     }
-  }, [reportType, membershipData, selectedBranch]);
+  }, [reportType, membershipData, selectedMembershipBranch]);
 
   const currentMonthData = getCurrentMonthData();
   const collectionRate = calculateCollectionRate();
@@ -1889,12 +1908,12 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             if (selectedYear && selectedMonth) {
                               // Use selected year and month
                               const targetMonth = `${selectedYear}-${selectedMonth}`;
-                              currentMonthBranch = branchReport.monthlySummaries.find(
+                              currentMonthBranch = (branchReport.monthlySummaries || []).find(
                                 summary => summary.month === targetMonth
                               );
                             } else {
                               // Use the latest available month
-                              currentMonthBranch = branchReport.monthlySummaries.find(
+                              currentMonthBranch = (branchReport.monthlySummaries || []).find(
                                 summary => summary.month === "2025-09"
                               ) || branchReport.monthlySummaries[branchReport.monthlySummaries.length - 1];
                             }
@@ -2023,7 +2042,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                           <span className="text-sm text-gray-300">Cash</span>
                                         </div>
                                         <span className="text-sm font-semibold text-white">
-                                          ₹{currentMonthBranch.cashPayments.totalAmount.toLocaleString()}
+                                          ₹{(currentMonthBranch.cashPayments?.totalAmount || 0).toLocaleString()}
                                         </span>
                                       </div>
                                       <div className="flex items-center justify-between">
@@ -2032,7 +2051,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                           <span className="text-sm text-gray-300">UPI</span>
                                         </div>
                                         <span className="text-sm font-semibold text-white">
-                                          ₹{currentMonthBranch.upiPayments.totalAmount.toLocaleString()}
+                                          ₹{(currentMonthBranch.upiPayments?.totalAmount || 0).toLocaleString()}
                                         </span>
                                       </div>
                                       <div className="flex items-center justify-between">
@@ -2041,7 +2060,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                           <span className="text-sm text-gray-300">Card</span>
                                         </div>
                                         <span className="text-sm font-semibold text-white">
-                                          ₹{currentMonthBranch.cardPayments.totalAmount.toLocaleString()}
+                                          ₹{(currentMonthBranch.cardPayments?.totalAmount || 0).toLocaleString()}
                                         </span>
                                       </div>
                                       <div className="flex items-center justify-between">
@@ -2050,7 +2069,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                           <span className="text-sm text-gray-300">Online</span>
                                         </div>
                                         <span className="text-sm font-semibold text-white">
-                                          ₹{currentMonthBranch.onlinePayments.totalAmount.toLocaleString()}
+                                          ₹{(currentMonthBranch.onlinePayments?.totalAmount || 0).toLocaleString()}
                                         </span>
                                       </div>
                                     </div>
@@ -2061,7 +2080,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                 <div className="bg-[#1a1a1a] rounded-lg p-4 border border-gray-600/50">
                                   <h4 className="font-medium text-white mb-3">Recent Performance</h4>
                                   <div className="space-y-2">
-                                    {selectedBranchReport.monthlySummaries.slice(-3).reverse().map((monthData, index) => {
+                                    {(selectedBranchReport.monthlySummaries || []).slice(-3).reverse().map((monthData, index) => {
                                       const [year, month] = (monthData.month || '').split('-');
                                       const monthName = getMonthName(month);
                                       
@@ -2201,10 +2220,10 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                               const uniqueBranches = Array.from(new Set(filteredData.map((sub: SubscriptionAnalytic) => sub.branchName)));
                               
                               // If "All Branches" is selected but only one branch exists, show that branch's data
-                              if (selectedBranch === "all" && uniqueBranches.length === 1) {
+                              if (selectedMembershipBranch === "all" && uniqueBranches.length === 1) {
                                 filteredData = filteredData.filter((sub: SubscriptionAnalytic) => sub.branchName === uniqueBranches[0]);
-                              } else if (selectedBranch !== "all") {
-                                filteredData = filteredData.filter((sub: SubscriptionAnalytic) => sub.branchName === selectedBranch);
+                              } else if (selectedMembershipBranch !== "all") {
+                                filteredData = filteredData.filter((sub: SubscriptionAnalytic) => sub.branchName === selectedMembershipBranch);
                               }
                               
                               if (selectedPlan !== "all") {
@@ -2216,7 +2235,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                           <div className="flex items-center mt-2">
                             <Users className="h-3 w-3 text-[#D4AF37] mr-1" />
                             <p className="text-xs text-[#D4AF37] font-medium">
-                              {selectedBranch === "all" && selectedPlan === "all" ? "Across all branches" : "Filtered results"}
+                              {selectedMembershipBranch === "all" && selectedPlan === "all" ? "Across all branches" : "Filtered results"}
                             </p>
                           </div>
                         </div>
@@ -2237,10 +2256,10 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                               const uniqueBranches = Array.from(new Set(filteredData.map((sub: SubscriptionAnalytic) => sub.branchName)));
                               
                               // If "All Branches" is selected but only one branch exists, show that branch's data
-                              if (selectedBranch === "all" && uniqueBranches.length === 1) {
+                              if (selectedMembershipBranch === "all" && uniqueBranches.length === 1) {
                                 filteredData = filteredData.filter((sub: SubscriptionAnalytic) => sub.branchName === uniqueBranches[0]);
-                              } else if (selectedBranch !== "all") {
-                                filteredData = filteredData.filter((sub: SubscriptionAnalytic) => sub.branchName === selectedBranch);
+                              } else if (selectedMembershipBranch !== "all") {
+                                filteredData = filteredData.filter((sub: SubscriptionAnalytic) => sub.branchName === selectedMembershipBranch);
                               }
                               
                               if (selectedPlan !== "all") {
@@ -2252,7 +2271,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                           <div className="flex items-center mt-2">
                             <IndianRupee className="h-3 w-3 text-[#D4AF37] mr-1" />
                             <p className="text-xs text-gray-300 font-medium">
-                              {selectedBranch === "all" && selectedPlan === "all" ? "From subscriptions" : "Filtered revenue"}
+                              {selectedMembershipBranch === "all" && selectedPlan === "all" ? "From subscriptions" : "Filtered revenue"}
                             </p>
                           </div>
                         </div>
@@ -2312,11 +2331,11 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                           </h3>
                           <div className="flex items-center gap-2 mt-1">
                             <p className="text-gray-400 text-sm">Plan metrics across all branches</p>
-                            {(selectedBranch !== "all" || selectedPlan !== "all") && (
+                            {(selectedMembershipBranch !== "all" || selectedPlan !== "all") && (
                               <div className="flex items-center gap-2">
-                                {selectedBranch !== "all" && (
+                                {selectedMembershipBranch !== "all" && (
                                   <span className="px-2 py-1 bg-[#D4AF37]/20 text-[#D4AF37] text-xs rounded-full">
-                                    Branch: {selectedBranch}
+                                    Branch: {selectedMembershipBranch}
                                   </span>
                                 )}
                                 {selectedPlan !== "all" && (
@@ -2336,7 +2355,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             if (uniqueBranches.length > 1) {
                               return (
                                 <select
-                                  value={selectedBranch}
+                                  value={selectedMembershipBranch}
                                   onChange={(e) => setSelectedBranch(e.target.value)}
                                   className="px-4 py-2 bg-[#1a1a1a] text-white border border-gray-700 rounded-lg text-sm hover:border-[#D4AF37] transition-colors focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
                                 >
@@ -2363,7 +2382,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                           </select>
 
                           {/* Clear Filters Button */}
-                          {(selectedBranch !== "all" || selectedPlan !== "all") && (
+                          {(selectedMembershipBranch !== "all" || selectedPlan !== "all") && (
                             <button
                               onClick={() => {
                                 setSelectedBranch("all");
@@ -2386,10 +2405,10 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                           const uniqueBranches = Array.from(new Set(filteredData.map((sub: SubscriptionAnalytic) => sub.branchName)));
 
                           // If "All Branches" is selected but only one branch exists, show that branch's data
-                          if (selectedBranch === "all" && uniqueBranches.length === 1) {
+                          if (selectedMembershipBranch === "all" && uniqueBranches.length === 1) {
                             filteredData = filteredData.filter((sub: SubscriptionAnalytic) => sub.branchName === uniqueBranches[0]);
-                          } else if (selectedBranch !== "all") {
-                            filteredData = filteredData.filter((sub: SubscriptionAnalytic) => sub.branchName === selectedBranch);
+                          } else if (selectedMembershipBranch !== "all") {
+                            filteredData = filteredData.filter((sub: SubscriptionAnalytic) => sub.branchName === selectedMembershipBranch);
                           }
 
                           if (selectedPlan !== "all") {
@@ -2405,7 +2424,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                 <div className="flex items-center space-x-2 mb-2">
                                   <Target className="h-4 w-4 text-[#D4AF37]" />
                                   <span className="text-xs text-[#D4AF37] uppercase tracking-wide font-medium">
-                                    {selectedBranch === "all" && selectedPlan === "all" ? 
+                                    {selectedMembershipBranch === "all" && selectedPlan === "all" ? 
                                       (uniqueBranches.length === 1 ? `${uniqueBranches[0]} Plans` : "Total Plans") : 
                                       "Filtered Plans"
                                     }
@@ -2448,10 +2467,10 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                           const uniqueBranches = Array.from(new Set(filteredData.map((sub: SubscriptionAnalytic) => sub.branchName)));
 
                           // If "All Branches" is selected but only one branch exists, show that branch's data
-                          if (selectedBranch === "all" && uniqueBranches.length === 1) {
+                          if (selectedMembershipBranch === "all" && uniqueBranches.length === 1) {
                             filteredData = filteredData.filter((sub: SubscriptionAnalytic) => sub.branchName === uniqueBranches[0]);
-                          } else if (selectedBranch !== "all") {
-                            filteredData = filteredData.filter((sub: SubscriptionAnalytic) => sub.branchName === selectedBranch);
+                          } else if (selectedMembershipBranch !== "all") {
+                            filteredData = filteredData.filter((sub: SubscriptionAnalytic) => sub.branchName === selectedMembershipBranch);
                           }
 
                           if (selectedPlan !== "all") {
