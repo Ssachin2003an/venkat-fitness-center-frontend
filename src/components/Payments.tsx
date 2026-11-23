@@ -76,7 +76,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
   const [payments, setPayments] = useState<any[]>([]);
   const [branches, setBranches] = useState<Branch[]>([]);
   const [gymInfo] = useState<GymInfo>({
-    name: 'DREAM FIT',
+    name: 'RC FITNESS STUDIO',
     address: '123 Fitness Street, Nellore',
     phone: '+91 98765 43210'
   });
@@ -965,7 +965,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
     switch (status) {
       case 'Paid':
       case 'Active':
-        return 'bg-[#D4AF37] bg-opacity-20 text-[#D4AF37]';
+        return 'bg-[#087BEB] bg-opacity-20 text-[#087BEB]';
       case 'Pending': return 'bg-yellow-900 text-yellow-300';
       case 'Overdue': return 'bg-red-900 text-red-300';
       case 'Expired': return 'bg-orange-900 text-orange-300';
@@ -988,9 +988,9 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
   const getMethodIcon = (method: string | null) => {
     if (!method) return null;
     switch (method) {
-      case 'UPI': return <Smartphone className="h-4 w-4 text-[#D4AF37]" />;
+      case 'UPI': return <Smartphone className="h-4 w-4 text-[#087BEB]" />;
       case 'Card': return <CreditCard className="h-4 w-4 text-purple-400" />;
-      case 'Cash': return <Banknote className="h-4 w-4 text-[#D4AF37]" />;
+      case 'Cash': return <Banknote className="h-4 w-4 text-[#087BEB]" />;
       case 'Bank Transfer': return <Building2 className="h-4 w-4 text-orange-400" />;
       default: return <IndianRupee className="h-4 w-4 text-gray-400" />;
     }
@@ -1296,11 +1296,11 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
     // Set background color for PDF
     const originalBackground = invoiceElement.style.background;
-    invoiceElement.style.background = '#1a1a1a';
+    invoiceElement.style.background = '#111827';
 
     html2canvas(invoiceElement, {
       scale: 2, // Higher scale for better quality
-      backgroundColor: '#1a1a1a',
+      backgroundColor: '#111827',
       logging: false,
       useCORS: true
     }).then(canvas => {
@@ -1331,9 +1331,9 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
   const getMethodColor = (method: string | null) => {
     if (!method) return 'bg-gray-700 text-gray-300';
     switch (method) {
-      case 'UPI': return 'bg-[#1a1a1a] text-gray-300';
+      case 'UPI': return 'bg-[#111827] text-gray-300';
       case 'Card': return 'bg-purple-900 text-purple-300';
-      case 'Cash': return 'bg-[#D4AF37] bg-opacity-20 text-[#D4AF37]';
+      case 'Cash': return 'bg-[#087BEB] bg-opacity-20 text-[#087BEB]';
       default: return 'bg-gray-700 text-gray-300';
     }
   };
@@ -1352,7 +1352,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
             }
           }
           .shimmer {
-            background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
+            background: linear-gradient(90deg, #111827 25%, #243247 50%, #111827 75%);
             background-size: 200% 100%;
             animation: shimmer 1.5s infinite;
           }
@@ -1362,7 +1362,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
       {/* Stats Cards Skeleton */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
         {[...Array(5)].map((_, i) => (
-          <div key={i} className="bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-30 p-6">
+          <div key={i} className="bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-6">
             <div className="flex items-center justify-between">
               <div className="space-y-3 flex-1">
                 <div className="shimmer h-4 w-24 rounded"></div>
@@ -1375,7 +1375,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
       </div>
 
       {/* Revenue Progress Skeleton */}
-      <div className="bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-30 p-6">
+      <div className="bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-6">
         <div className="flex justify-between items-center mb-4">
           <div className="space-y-2">
             <div className="shimmer h-5 w-48 rounded"></div>
@@ -1390,7 +1390,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
       </div>
 
       {/* Search and Filter Bar Skeleton */}
-      <div className="bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-30 p-6">
+      <div className="bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-6">
         <div className="flex flex-wrap gap-4 items-center justify-between">
           <div className="shimmer h-10 w-64 rounded-lg"></div>
           <div className="flex gap-3">
@@ -1402,9 +1402,9 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
       </div>
 
       {/* Table Skeleton */}
-      <div className="bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-30 overflow-hidden">
+      <div className="bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 overflow-hidden">
         {/* Table Header */}
-        <div className="bg-[#242424] p-4 flex gap-4">
+        <div className="bg-[#1B2638] p-4 flex gap-4">
           {[...Array(7)].map((_, i) => (
             <div key={i} className="shimmer h-4 flex-1 rounded"></div>
           ))}
@@ -1412,7 +1412,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
         {/* Table Rows */}
         {[...Array(8)].map((_, rowIndex) => (
-          <div key={rowIndex} className="p-4 border-t border-[#D4AF37] border-opacity-30 flex gap-4 items-center">
+          <div key={rowIndex} className="p-4 border-t border-[#087BEB] border-opacity-30 flex gap-4 items-center">
             <div className="flex items-center gap-3 flex-1">
               <div className="shimmer h-10 w-10 rounded-full"></div>
               <div className="space-y-2">
@@ -1430,7 +1430,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
         ))}
 
         {/* Pagination Skeleton */}
-        <div className="bg-[#242424] p-4 flex justify-between items-center">
+        <div className="bg-[#1B2638] p-4 flex justify-between items-center">
           <div className="shimmer h-4 w-48 rounded"></div>
           <div className="flex gap-2">
             {[...Array(5)].map((_, i) => (
@@ -1470,7 +1470,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
         <div className="mt-4 text-center">
           <button
             onClick={() => window.location.reload()}
-            className="px-4 py-2 bg-[#D4AF37] hover:bg-[#c9a02a] text-white rounded-lg transition-colors duration-200"
+            className="px-4 py-2 bg-[#087BEB] hover:bg-[#0665C5] text-white rounded-lg transition-colors duration-200"
           >
             Try Again
           </button>
@@ -1825,10 +1825,10 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
       <div className="space-y-6">
         {/* Branch Indicator - Only show when a specific branch is selected and there are multiple accessible branches */}
         {branchFilter !== 'All Branches' && accessibleBranches.length > 1 && (
-          <div className="bg-[#2a2a2a] p-4 rounded-xl mb-2 flex items-center justify-between">
+          <div className="bg-[#243247] p-4 rounded-xl mb-2 flex items-center justify-between">
             <div className="flex items-center">
-              <div className="bg-[#D4AF37] bg-opacity-20 p-2 rounded-full mr-3">
-                <MapPin className="h-5 w-5 text-[#D4AF37]" />
+              <div className="bg-[#087BEB] bg-opacity-20 p-2 rounded-full mr-3">
+                <MapPin className="h-5 w-5 text-[#087BEB]" />
               </div>
               <div>
                 <p className="text-gray-400 text-xs">Currently Viewing</p>
@@ -1840,11 +1840,11 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-          <div className="bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-30 p-6">
+          <div className="bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-gray-400 text-sm">Total Revenue</p>
-                <p className="text-2xl font-bold text-[#D4AF37]">
+                <p className="text-2xl font-bold text-[#087BEB]">
                   {isLoadingRevenue ? (
                     'Loading...'
                   ) : revenueError ? (
@@ -1854,15 +1854,15 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                   )}
                 </p>
               </div>
-              <IndianRupee className="h-8 w-8 text-[#D4AF37]" />
+              <IndianRupee className="h-8 w-8 text-[#087BEB]" />
             </div>
           </div>
 
-          <div className="bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-30 p-6">
+          <div className="bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-gray-400 text-sm">Outstanding</p>
-                <p className="text-2xl font-bold text-[#D4AF37]">
+                <p className="text-2xl font-bold text-[#087BEB]">
                   {isLoadingRevenue ? (
                     'Loading...'
                   ) : revenueError ? (
@@ -1885,16 +1885,16 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                   )}
                 </p>
               </div>
-              <Clock className="h-8 w-8 text-[#D4AF37]" />
+              <Clock className="h-8 w-8 text-[#087BEB]" />
             </div>
           </div>
 
           <div
             onClick={() => setStatusFilter(statusFilter === 'Overdue' ? 'All' : 'Overdue')}
             className={`${statusFilter === 'Overdue'
-              ? 'bg-[#242424] border-red-400 ring-2 ring-red-400/50'
-              : 'bg-[#1a1a1a] border-red-500'
-              } rounded-xl shadow-sm border p-6 cursor-pointer hover:bg-[#242424] transition-colors duration-200`}
+              ? 'bg-[#1B2638] border-red-400 ring-2 ring-red-400/50'
+              : 'bg-[#111827] border-red-500'
+              } rounded-xl shadow-sm border p-6 cursor-pointer hover:bg-[#1B2638] transition-colors duration-200`}
           >
             <div className="flex items-center justify-between">
               <div>
@@ -1915,9 +1915,9 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
           <div
             onClick={() => setStatusFilter(statusFilter === 'Pending' ? 'All' : 'Pending')}
             className={`${statusFilter === 'Pending'
-              ? 'bg-[#242424] border-yellow-500'
-              : 'bg-[#1a1a1a] border-[#D4AF37] border-opacity-30'
-              } rounded-xl shadow-sm border p-6 cursor-pointer hover:bg-[#242424] transition-colors duration-200`}
+              ? 'bg-[#1B2638] border-yellow-500'
+              : 'bg-[#111827] border-[#087BEB] border-opacity-30'
+              } rounded-xl shadow-sm border p-6 cursor-pointer hover:bg-[#1B2638] transition-colors duration-200`}
           >
             <div className="flex items-center justify-between">
               <div>
@@ -1933,7 +1933,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
             </div>
           </div>
 
-          <div className="bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-30 p-6">
+          <div className="bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-gray-400 text-sm">Total Members {branchFilter !== 'All Branches' && `(${branchFilter})`}</p>
@@ -1950,14 +1950,14 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
         </div>
 
         {/* Revenue Collection Progress */}
-        <div className="bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-30 p-6">
+        <div className="bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-6">
           <div className="flex justify-between items-center mb-4">
             <div>
               <h3 className="text-lg font-semibold text-white">Revenue Collection Progress</h3>
               <p className="text-gray-400 text-sm">Overall payment collection status across all members</p>
             </div>
             <div className="text-right">
-              <div className="text-2xl font-bold text-[#D4AF37]">
+              <div className="text-2xl font-bold text-[#087BEB]">
                 {isLoadingRevenue ? (
                   'Loading...'
                 ) : revenueError ? (
@@ -1994,7 +1994,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
               </div>
               <div className="w-full bg-gray-700 rounded-full h-4">
                 <div
-                  className="bg-gradient-to-r from-[#D4AF37] to-[#c9a02a] h-4 rounded-full transition-all duration-500"
+                  className="bg-gradient-to-r from-[#087BEB] to-[#0665C5] h-4 rounded-full transition-all duration-500"
                   style={{
                     width: `${Math.min(
                       isLoadingRevenue || revenueError ? 0 : (() => {
@@ -2012,7 +2012,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
         </div>
 
         {/* Search and Action Bar */}
-        <div className="bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-30 p-6">
+        <div className="bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-6">
           <div className="flex flex-col lg:flex-row gap-4 items-center">
             {/* Search Bar */}
             <div className="flex-1 relative">
@@ -2022,7 +2022,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                 placeholder="Search by member name, ID, plan, or invoice..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                className="w-full pl-10 pr-4 py-3 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
               />
             </div>
 
@@ -2030,7 +2030,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
             <div className="flex items-center gap-3">
               <span className="text-gray-400 text-sm whitespace-nowrap font-medium">Filter by Date:</span>
 
-              <div className="flex items-center gap-2 bg-[#1a1a1a] rounded-lg p-2 border border-[#D4AF37] border-opacity-20">
+              <div className="flex items-center gap-2 bg-[#111827] rounded-lg p-2 border border-[#087BEB] border-opacity-20">
                 <div className="min-w-[130px]">
                   <CustomCalendar
                     value={startDate}
@@ -2057,7 +2057,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                     setStartDate('');
                     setEndDate('');
                   }}
-                  className="px-3 py-2 bg-[#242424] hover:bg-[#2a2a2a] text-gray-300 hover:text-white border border-[#D4AF37] border-opacity-30 hover:border-[#D4AF37] hover:border-opacity-20 rounded-lg text-sm transition-all duration-200 flex items-center space-x-1"
+                  className="px-3 py-2 bg-[#1B2638] hover:bg-[#243247] text-gray-300 hover:text-white border border-[#087BEB] border-opacity-30 hover:border-[#087BEB] hover:border-opacity-20 rounded-lg text-sm transition-all duration-200 flex items-center space-x-1"
                   title="Clear date filter"
                 >
                   <RefreshCw className="h-4 w-4" />
@@ -2070,7 +2070,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
             <div className="flex gap-3 items-center">
               <button
                 onClick={() => setShowFilterModal(true)}
-                className="px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg hover:bg-[#2a2a2a] focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent transition-colors duration-200 flex items-center space-x-2"
+                className="px-4 py-3 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg hover:bg-[#243247] focus:ring-2 focus:ring-[#087BEB] focus:border-transparent transition-colors duration-200 flex items-center space-x-2"
               >
                 <Filter className="h-5 w-5" />
                 <span>Filters</span>
@@ -2081,7 +2081,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="appearance-none px-4 py-3 pr-10 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg hover:bg-[#2a2a2a] focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent transition-colors duration-200 cursor-pointer"
+                  className="appearance-none px-4 py-3 pr-10 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg hover:bg-[#243247] focus:ring-2 focus:ring-[#087BEB] focus:border-transparent transition-colors duration-200 cursor-pointer"
                 >
                   <option value="All">All Status</option>
                   <option value="Paid">Paid</option>
@@ -2096,10 +2096,10 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
         </div>
 
         {/* Enhanced Payments Table */}
-        <div className="bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-30 overflow-hidden">
+        <div className="bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-[#242424] border-b border-[#D4AF37] border-opacity-30">
+              <thead className="bg-[#1B2638] border-b border-[#087BEB] border-opacity-30">
                 <tr>
                   <th className="text-left py-4 px-6 font-semibold text-white">Member</th>
                   <th className="text-left py-4 px-6 font-semibold text-white">Plan</th>
@@ -2128,7 +2128,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                             setSearchTerm('');
                             setCurrentPage(1);
                           }}
-                          className="mt-4 px-4 py-2 border border-[#D4AF37] border-opacity-20 rounded-lg hover:bg-[#2a2a2a] text-gray-300"
+                          className="mt-4 px-4 py-2 border border-[#087BEB] border-opacity-20 rounded-lg hover:bg-[#243247] text-gray-300"
                         >
                           Clear filters
                         </button>
@@ -2137,7 +2137,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                   </tr>
                 ) : (
                   filteredPayments.map((payment) => (
-                    <tr key={payment.memberId} className="hover:bg-[#242424] transition-colors duration-200">
+                    <tr key={payment.memberId} className="hover:bg-[#1B2638] transition-colors duration-200">
                       <td className="py-4 px-6">
                         <div className="flex items-center space-x-3">
                           <div className="w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center">
@@ -2152,20 +2152,20 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                         <div className="flex flex-col">
                           <span className="text-white font-medium">{payment.planType || 'N/A'}</span>
                           {parseFloat(payment.amountRemaining || 0) > 0 && parseFloat(payment.amountPaid || 0) > 0 && (
-                            <span className="text-xs text-[#D4AF37] mt-1">Partial payment made</span>
+                            <span className="text-xs text-[#087BEB] mt-1">Partial payment made</span>
                           )}
                         </div>
                       </td>
                       <td className="py-4 px-6">
                         <div className="flex items-center space-x-2">
-                          <MapPin className="h-4 w-4 text-[#D4AF37]" />
+                          <MapPin className="h-4 w-4 text-[#087BEB]" />
                           <span className="text-white font-medium">{payment.branchName}</span>
                         </div>
                       </td>
                       <td className="py-4 px-6">
                         <div className="flex flex-col gap-1">
                           <span className="text-white font-bold text-base">Total: ₹{parseFloat(payment.totalAmount || 0).toLocaleString()}</span>
-                          <span className="text-[#D4AF37] font-medium text-sm">Paid: ₹{parseFloat(payment.amountPaid || 0).toLocaleString()}</span>
+                          <span className="text-[#087BEB] font-medium text-sm">Paid: ₹{parseFloat(payment.amountPaid || 0).toLocaleString()}</span>
                           {payment.discount != null && parseFloat(payment.discount) > 0 && (
                             <span className="text-purple-400 font-medium text-sm">
                               Discount: ₹{parseFloat(payment.discount).toLocaleString()}
@@ -2181,13 +2181,13 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                       <td className="py-4 px-6">
                         <div className="flex flex-col gap-1">
                           {payment.paymentDate && (
-                            <span className="text-[#D4AF37] text-sm">Paid: {formatDate(payment.paymentDate)}</span>
+                            <span className="text-[#087BEB] text-sm">Paid: {formatDate(payment.paymentDate)}</span>
                           )}
                           {payment.planExpiry && (
                             <span className="text-white font-medium text-sm">Expiry: {formatDate(payment.planExpiry)}</span>
                           )}
                           {payment.planExpiry && (
-                            <span className="text-[#D4AF37] text-xs">{(() => {
+                            <span className="text-[#087BEB] text-xs">{(() => {
                               const now = new Date();
 
                               // Check if membership has started based on joinedDate
@@ -2273,7 +2273,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                               e.stopPropagation();
                               setSelectedInvoice(payment);
                             }}
-                            className="p-2 text-gray-400 hover:text-[#D4AF37] hover:bg-[#242424] rounded-lg transition-colors duration-200"
+                            className="p-2 text-gray-400 hover:text-[#087BEB] hover:bg-[#1B2638] rounded-lg transition-colors duration-200"
                             title="View Invoice"
                           >
                             <Eye className="h-4 w-4" />
@@ -2283,7 +2283,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                               e.stopPropagation();
                               openPaymentHistoryModal(payment);
                             }}
-                            className="p-2 text-gray-400 hover:text-purple-400 hover:bg-[#242424] rounded-lg transition-colors duration-200"
+                            className="p-2 text-gray-400 hover:text-purple-400 hover:bg-[#1B2638] rounded-lg transition-colors duration-200"
                             title="Show Payment History"
                           >
                             <History className="h-4 w-4" />
@@ -2293,7 +2293,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                               e.stopPropagation();
                               openMembershipTimelineModal(payment);
                             }}
-                            className="p-2 text-gray-400 hover:text-[#D4AF37] hover:bg-[#242424] rounded-lg transition-colors duration-200"
+                            className="p-2 text-gray-400 hover:text-[#087BEB] hover:bg-[#1B2638] rounded-lg transition-colors duration-200"
                             title="Show Membership Timeline"
                           >
                             <Activity className="h-4 w-4" />
@@ -2304,20 +2304,20 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                                 e.stopPropagation();
                                 setShowActionDropdown(showActionDropdown === payment.memberId ? null : payment.memberId);
                               }}
-                              className="flex items-center space-x-1 text-[#D4AF37] hover:text-[#c9a02a] font-medium text-sm bg-[#242424] px-3 py-2 rounded-lg hover:bg-[#2a2a2a] transition-colors duration-200"
+                              className="flex items-center space-x-1 text-[#087BEB] hover:text-[#0665C5] font-medium text-sm bg-[#1B2638] px-3 py-2 rounded-lg hover:bg-[#243247] transition-colors duration-200"
                             >
                               <span>Actions</span>
                               <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${showActionDropdown === payment.memberId ? 'rotate-180' : ''}`} />
                             </button>
                             {showActionDropdown === payment.memberId && (
-                              <div className="absolute right-0 mt-2 w-52 bg-[#242424] border border-[#D4AF37] border-opacity-30 rounded-lg shadow-xl z-20 overflow-hidden">
+                              <div className="absolute right-0 mt-2 w-52 bg-[#1B2638] border border-[#087BEB] border-opacity-30 rounded-lg shadow-xl z-20 overflow-hidden">
                                 {parseFloat(payment.amountRemaining || 0) > 0 && (
                                   <button
                                     onClick={(e) => {
                                       e.stopPropagation();
                                       openPartialPaymentModal(payment);
                                     }}
-                                    className="w-full text-left px-4 py-3 text-[#D4AF37] hover:bg-[#1A1F24] flex items-center space-x-2 transition-colors duration-200"
+                                    className="w-full text-left px-4 py-3 text-[#087BEB] hover:bg-[#111827] flex items-center space-x-2 transition-colors duration-200"
                                   >
                                     <IndianRupee className="h-4 w-4" />
                                     <span>Make Payment</span>
@@ -2330,7 +2330,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                                         e.stopPropagation();
                                         openRenewModal(payment);
                                       }}
-                                      className="w-full text-left px-4 py-3 text-[#D4AF37] hover:bg-[#1A1F24] flex items-center space-x-2 transition-colors duration-200"
+                                      className="w-full text-left px-4 py-3 text-[#087BEB] hover:bg-[#111827] flex items-center space-x-2 transition-colors duration-200"
                                     >
                                       <RefreshCw className="h-4 w-4" />
                                       <span>Renew</span>
@@ -2341,7 +2341,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                                           e.stopPropagation();
                                           openUpgradeModal(payment);
                                         }}
-                                        className="w-full text-left px-4 py-3 text-purple-400 hover:bg-[#1A1F24] flex items-center space-x-2 transition-colors duration-200"
+                                        className="w-full text-left px-4 py-3 text-purple-400 hover:bg-[#111827] flex items-center space-x-2 transition-colors duration-200"
                                       >
                                         <Activity className="h-4 w-4" />
                                         <span>Upgrade</span>
@@ -2363,11 +2363,11 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
           {/* Pagination Controls */}
           {totalPages > 1 && (
-            <div className="py-4 px-6 flex items-center justify-between border-t border-[#D4AF37] border-opacity-30">
+            <div className="py-4 px-6 flex items-center justify-between border-t border-[#087BEB] border-opacity-30">
               <div className="text-sm text-gray-400">
                 Showing {indexOfFirstPayment + 1} to {Math.min(indexOfLastPayment, allFilteredPayments.length)} of {allFilteredPayments.length} payments
                 {branchFilter !== 'All Branches' && (
-                  <span className="ml-1 text-[#D4AF37]"> from {branchFilter} branch</span>
+                  <span className="ml-1 text-[#087BEB]"> from {branchFilter} branch</span>
                 )}
               </div>
               <div className="flex space-x-2">
@@ -2376,7 +2376,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                   disabled={currentPage === 1}
                   className={`p-2 rounded-lg flex items-center ${currentPage === 1
                     ? 'text-gray-500 cursor-not-allowed'
-                    : 'text-gray-300 hover:bg-[#2a2a2a] hover:text-[#D4AF37]'
+                    : 'text-gray-300 hover:bg-[#243247] hover:text-[#087BEB]'
                     } transition-colors duration-200`}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
@@ -2389,7 +2389,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                   disabled={currentPage === totalPages}
                   className={`p-2 rounded-lg flex items-center ${currentPage === totalPages
                     ? 'text-gray-500 cursor-not-allowed'
-                    : 'text-gray-300 hover:bg-[#2a2a2a] hover:text-[#D4AF37]'
+                    : 'text-gray-300 hover:bg-[#243247] hover:text-[#087BEB]'
                     } transition-colors duration-200`}
                 >
                   <span className="mr-1">Next</span>
@@ -2404,9 +2404,9 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
         {/* Invoice Preview Modal */}
         {selectedInvoice && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-            <div className="bg-[#1a1a1a] rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-              <div className="p-6 border-b border-[#D4AF37] border-opacity-30">
+          <div className="fixed inset-0 bg-[#080D18] bg-opacity-50 z-50 flex items-center justify-center p-4">
+            <div className="bg-[#111827] rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+              <div className="p-6 border-b border-[#087BEB] border-opacity-30">
                 <div className="flex items-center justify-between">
                   <h2 className="text-2xl font-bold text-white">Invoice Preview</h2>
                   <button
@@ -2420,11 +2420,11 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
               <div className="p-6">
                 {/* Invoice content - this div will be converted to PDF */}
-                <div id="invoice-content" ref={invoiceRef} className="bg-[#1a1a1a]">
+                <div id="invoice-content" ref={invoiceRef} className="bg-[#111827]">
                   {/* Invoice Header */}
                   <div className="flex justify-between items-start mb-8">
                     <div>
-                      <h1 className="text-3xl font-bold text-[#D4AF37]">{gymInfo.name}</h1>
+                      <h1 className="text-3xl font-bold text-[#087BEB]">{gymInfo.name}</h1>
                       <p className="text-gray-400 mt-2">
                         {(selectedInvoice.branchAddress || gymInfo.address)
                           .split(' ')
@@ -2467,47 +2467,47 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
                   {/* Invoice Items */}
                   <div className="mb-8">
-                    <table className="w-full border border-[#D4AF37] border-opacity-30">
-                      <thead className="bg-[#242424]">
+                    <table className="w-full border border-[#087BEB] border-opacity-30">
+                      <thead className="bg-[#1B2638]">
                         <tr>
-                          <th className="text-left p-4 border-b border-[#D4AF37] border-opacity-30 text-white">Description</th>
-                          <th className="text-right p-4 border-b border-[#D4AF37] border-opacity-30 text-white">Amount</th>
+                          <th className="text-left p-4 border-b border-[#087BEB] border-opacity-30 text-white">Description</th>
+                          <th className="text-right p-4 border-b border-[#087BEB] border-opacity-30 text-white">Amount</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td className="p-4 border-b border-[#D4AF37] border-opacity-30">
+                          <td className="p-4 border-b border-[#087BEB] border-opacity-30">
                             <div>
                               <div className="font-medium text-white">{selectedInvoice.planName || 'Membership Plan'}</div>
                               <div className="text-sm text-gray-400">Membership fee for the period</div>
                             </div>
                           </td>
-                          <td className="text-right p-4 border-b border-[#D4AF37] border-opacity-30 font-semibold text-white">
+                          <td className="text-right p-4 border-b border-[#087BEB] border-opacity-30 font-semibold text-white">
                             ₹{parseFloat(selectedInvoice.totalAmount || 0).toLocaleString()}
                           </td>
                         </tr>
                         {parseFloat(selectedInvoice.paidAmount || 0) > 0 && parseFloat(selectedInvoice.remainingAmount || 0) > 0 && (
                           <>
                             <tr>
-                              <td className="p-4 border-b border-[#D4AF37] border-opacity-30">
-                                <div className="text-[#D4AF37]">Payments Received</div>
+                              <td className="p-4 border-b border-[#087BEB] border-opacity-30">
+                                <div className="text-[#087BEB]">Payments Received</div>
                               </td>
-                              <td className="text-right p-4 border-b border-[#D4AF37] border-opacity-30 font-semibold text-[#D4AF37]">
+                              <td className="text-right p-4 border-b border-[#087BEB] border-opacity-30 font-semibold text-[#087BEB]">
                                 -₹{parseFloat(selectedInvoice.paidAmount || 0).toLocaleString()}
                               </td>
                             </tr>
                             <tr>
-                              <td className="p-4 border-b border-[#D4AF37] border-opacity-30">
+                              <td className="p-4 border-b border-[#087BEB] border-opacity-30">
                                 <div className="text-orange-400">Outstanding Balance</div>
                               </td>
-                              <td className="text-right p-4 border-b border-[#D4AF37] border-opacity-30 font-semibold text-orange-400">
+                              <td className="text-right p-4 border-b border-[#087BEB] border-opacity-30 font-semibold text-orange-400">
                                 ₹{parseFloat(selectedInvoice.remainingAmount || 0).toLocaleString()}
                               </td>
                             </tr>
                           </>
                         )}
                       </tbody>
-                      <tfoot className="bg-[#242424]">
+                      <tfoot className="bg-[#1B2638]">
                         <tr>
                           <td className="p-4 font-bold text-right text-white">
                             {parseFloat(selectedInvoice.remainingAmount || 0) > 0 ? 'Amount Due:' : 'Total Amount:'}
@@ -2526,9 +2526,9 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                   {selectedInvoice.paymentHistory && selectedInvoice.paymentHistory.length > 0 && (
                     <div className="mb-6">
                       <h4 className="text-lg font-semibold text-white mb-4">Payment History</h4>
-                      <div className="bg-[#242424] rounded-lg overflow-hidden">
+                      <div className="bg-[#1B2638] rounded-lg overflow-hidden">
                         <table className="w-full">
-                          <thead className="bg-[#1A1F24]">
+                          <thead className="bg-[#111827]">
                             <tr>
                               <th className="text-left p-3 text-gray-400 text-sm">Date</th>
                               <th className="text-left p-3 text-gray-400 text-sm">Amount</th>
@@ -2538,9 +2538,9 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                           </thead>
                           <tbody>
                             {selectedInvoice.paymentHistory.map((history: any, index: number) => (
-                              <tr key={index} className="border-b border-[#D4AF37] border-opacity-30 last:border-b-0">
+                              <tr key={index} className="border-b border-[#087BEB] border-opacity-30 last:border-b-0">
                                 <td className="p-3 text-white">{history.paymentDate || history.date || 'N/A'}</td>
-                                <td className="p-3 text-[#D4AF37] font-semibold">₹{parseFloat(history.amount || 0).toLocaleString()}</td>
+                                <td className="p-3 text-[#087BEB] font-semibold">₹{parseFloat(history.amount || 0).toLocaleString()}</td>
                                 <td className="p-3 text-white">{history.paymentMethod || history.method || 'N/A'}</td>
                                 <td className="p-3 text-gray-400 font-mono text-sm">{history.transactionId || 'N/A'}</td>
                               </tr>
@@ -2552,7 +2552,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                   )}
 
                   {/* Payment Status */}
-                  <div className="mb-8 p-4 bg-[#242424] rounded-lg">
+                  <div className="mb-8 p-4 bg-[#1B2638] rounded-lg">
                     <div className="flex items-center justify-between">
                       <span className="font-medium text-white">Payment Status:</span>
                       <span className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(selectedInvoice.memberStatus || 'Pending')}`}>
@@ -2573,12 +2573,12 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                 <div className="flex justify-end space-x-4 mt-6">
                   <button
                     onClick={() => downloadInvoiceAsPdf(selectedInvoice)}
-                    className="px-6 py-3 border border-[#D4AF37] border-opacity-30 text-gray-300 rounded-lg hover:bg-[#242424] transition-colors duration-200 flex items-center space-x-2"
+                    className="px-6 py-3 border border-[#087BEB] border-opacity-30 text-gray-300 rounded-lg hover:bg-[#1B2638] transition-colors duration-200 flex items-center space-x-2"
                   >
                     <Download className="h-4 w-4" />
                     <span>Download PDF</span>
                   </button>
-                  <button className="px-6 py-3 bg-[#D4AF37] hover:bg-[#c9a02a] text-black rounded-lg transition-colors duration-200 font-medium">
+                  <button className="px-6 py-3 bg-[#087BEB] hover:bg-[#0665C5] text-white rounded-lg transition-colors duration-200 font-medium">
                     Send Invoice
                   </button>
                 </div>
@@ -2589,9 +2589,9 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
         {/* Partial Payment Modal */}
         {showPartialPaymentModal && selectedPayment && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-            <div className="bg-[#1a1a1a] rounded-xl shadow-2xl max-w-lg w-full">
-              <div className="p-6 border-b border-[#D4AF37] border-opacity-30">
+          <div className="fixed inset-0 bg-[#080D18] bg-opacity-50 z-50 flex items-center justify-center p-4">
+            <div className="bg-[#111827] rounded-xl shadow-2xl max-w-lg w-full">
+              <div className="p-6 border-b border-[#087BEB] border-opacity-30">
                 <div className="flex items-center justify-between">
                   <h2 className="text-2xl font-bold text-white">Make Payment</h2>
                   <button
@@ -2605,14 +2605,14 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
               <div className="p-6">
                 {/* Payment Summary */}
-                <div className="bg-[#242424] rounded-lg p-4 mb-6">
+                <div className="bg-[#1B2638] rounded-lg p-4 mb-6">
                   <div className="flex items-center space-x-3 mb-4">
                     <User className="h-10 w-10 text-gray-400 bg-gray-600 rounded-full p-2" />
                     <div>
                       <h3 className="text-lg font-semibold text-white">{selectedPayment.memberName || 'Member'}</h3>
                       <p className="text-gray-400">{selectedPayment.memberId || 'N/A'} • {selectedPayment.planName || 'N/A'}</p>
                       <div className="flex items-center space-x-1 text-sm text-gray-400 mt-1">
-                        <MapPin className="h-3 w-3 text-[#D4AF37]" />
+                        <MapPin className="h-3 w-3 text-[#087BEB]" />
                         <span>{selectedPayment.branchName || 'N/A'}</span>
                       </div>
                     </div>
@@ -2625,7 +2625,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                     </div>
                     <div>
                       <p className="text-gray-400">Paid Amount</p>
-                      <p className="text-[#D4AF37] font-semibold">₹{parseFloat(selectedPayment.amountPaid || 0).toLocaleString()}</p>
+                      <p className="text-[#087BEB] font-semibold">₹{parseFloat(selectedPayment.amountPaid || 0).toLocaleString()}</p>
                     </div>
                     <div>
                       <p className="text-gray-400">Remaining Amount</p>
@@ -2656,7 +2656,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                           setPaymentAmount('');
                         }
                       }}
-                      className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                      className="w-full px-4 py-3 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                     >
                       <option value="">Select payment method</option>
                       <option value="UPI">UPI</option>
@@ -2680,7 +2680,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                           onChange={(e) => setPaymentAmount(e.target.value)}
                           placeholder="Enter amount to pay"
                           max={parseFloat(selectedPayment.remainingAmount || 0)}
-                          className="w-full pl-10 pr-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                          className="w-full pl-10 pr-4 py-3 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                         />
                       </div>
                       <div className="flex justify-between mt-2 text-xs">
@@ -2688,7 +2688,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                         <button
                           type="button"
                           onClick={() => setPaymentAmount((selectedPayment.amountRemaining ?? selectedPayment.remainingAmount ?? 0).toString())}
-                          className="text-[#D4AF37] hover:text-[#c9a02a]"
+                          className="text-[#087BEB] hover:text-[#0665C5]"
                         >
                           Pay Full Amount
                         </button>
@@ -2717,7 +2717,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                                 const total = updated.reduce((sum, p) => sum + parseFloat(p.amount || '0'), 0);
                                 setPaymentAmount(total.toString());
                               }}
-                              className="w-full px-4 py-2.5 bg-[#1a1a1a] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                              className="w-full px-4 py-2.5 bg-[#111827] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                             >
                               <option value="">Select method</option>
                               <option value="Cash">Cash</option>
@@ -2740,7 +2740,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                                   setPaymentAmount(total.toString());
                                 }}
                                 placeholder="Amount"
-                                className="w-full pl-10 pr-4 py-2.5 bg-[#1a1a1a] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                                className="w-full pl-10 pr-4 py-2.5 bg-[#111827] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                               />
                             </div>
                           </div>
@@ -2751,7 +2751,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                           <span className="text-gray-400">Total Payment Amount:</span>
                           <span className={`font-semibold ${paymentMethods.reduce((sum, pm) => sum + parseFloat(pm.amount || '0'), 0) > parseFloat(selectedPayment.remainingAmount || '0')
                             ? 'text-red-400'
-                            : 'text-[#D4AF37]'
+                            : 'text-[#087BEB]'
                             }`}>
                             ₹{paymentMethods.reduce((sum, pm) => sum + parseFloat(pm.amount || '0'), 0).toFixed(2)}
                           </span>
@@ -2772,7 +2772,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                       onChange={(e) => setPaymentNotes(e.target.value)}
                       placeholder="Add payment notes..."
                       rows={3}
-                      className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                      className="w-full px-4 py-3 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                     />
                   </div>
                 </div>
@@ -2781,9 +2781,9 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                 {selectedPayment.paymentHistory && selectedPayment.paymentHistory.length > 0 && (
                   <div className="mt-6">
                     <h4 className="text-sm font-medium text-gray-400 mb-3">Payment History</h4>
-                    <div className="bg-[#242424] rounded-lg p-3 max-h-32 overflow-y-auto">
+                    <div className="bg-[#1B2638] rounded-lg p-3 max-h-32 overflow-y-auto">
                       {selectedPayment.paymentHistory.map((history: any, index: number) => (
-                        <div key={index} className="flex justify-between items-center py-2 border-b border-[#D4AF37] border-opacity-30 last:border-b-0">
+                        <div key={index} className="flex justify-between items-center py-2 border-b border-[#087BEB] border-opacity-30 last:border-b-0">
                           <div>
                             <p className="text-white text-sm">₹{history.amount.toLocaleString()}</p>
                             <p className="text-gray-400 text-xs">{history.date} • {history.method}</p>
@@ -2801,7 +2801,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                   <button
                     onClick={closePartialPaymentModal}
                     disabled={isProcessingPayment}
-                    className="px-6 py-3 border border-[#D4AF37] border-opacity-30 text-gray-300 rounded-lg hover:bg-[#242424] transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-6 py-3 border border-[#087BEB] border-opacity-30 text-gray-300 rounded-lg hover:bg-[#1B2638] transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Cancel
                   </button>
@@ -2817,7 +2817,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                         : !paymentMethod
                       )
                     }
-                    className="px-6 py-3 bg-[#D4AF37] hover:bg-[#c9a02a] text-black rounded-lg transition-colors duration-200 font-medium disabled:bg-gray-600 disabled:text-gray-400 disabled:cursor-not-allowed flex items-center"
+                    className="px-6 py-3 bg-[#087BEB] hover:bg-[#0665C5] text-white rounded-lg transition-colors duration-200 font-medium disabled:bg-gray-600 disabled:text-gray-400 disabled:cursor-not-allowed flex items-center"
                   >
                     {isProcessingPayment ? (
                       <>
@@ -2836,9 +2836,9 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
         {/* Multiple Payment Methods Modal */}
         {showPaymentMethodModal && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-            <div className="bg-[#1a1a1a] rounded-xl shadow-2xl max-w-md w-full">
-              <div className="p-6 border-b border-[#D4AF37] border-opacity-30">
+          <div className="fixed inset-0 bg-[#080D18] bg-opacity-50 z-50 flex items-center justify-center p-4">
+            <div className="bg-[#111827] rounded-xl shadow-2xl max-w-md w-full">
+              <div className="p-6 border-b border-[#087BEB] border-opacity-30">
                 <div className="flex items-center justify-between">
                   <h2 className="text-xl font-bold text-white">Payment Method Details</h2>
                   <button
@@ -2854,16 +2854,16 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
               </div>
 
               <div className="p-6">
-                <div className="bg-[#242424] rounded-lg p-4 space-y-3">
+                <div className="bg-[#1B2638] rounded-lg p-4 space-y-3">
                   {selectedPaymentMethodDetails.split(',').map((method, index) => {
                     const [methodName, amount] = method.trim().split(':');
                     return (
-                      <div key={index} className="flex items-center justify-between py-2 border-b border-[#D4AF37] border-opacity-30 last:border-b-0">
+                      <div key={index} className="flex items-center justify-between py-2 border-b border-[#087BEB] border-opacity-30 last:border-b-0">
                         <div className="flex items-center space-x-3">
                           {getMethodIcon(methodName.trim())}
                           <span className="text-white font-medium">{methodName.trim()}</span>
                         </div>
-                        <span className="text-[#D4AF37] font-semibold">₹{parseFloat(amount.trim()).toLocaleString()}</span>
+                        <span className="text-[#087BEB] font-semibold">₹{parseFloat(amount.trim()).toLocaleString()}</span>
                       </div>
                     );
                   })}
@@ -2875,7 +2875,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                       setShowPaymentMethodModal(false);
                       setSelectedPaymentMethodDetails('');
                     }}
-                    className="px-6 py-2 bg-[#D4AF37] hover:bg-[#c9a02a] text-black rounded-lg transition-colors duration-200 font-medium"
+                    className="px-6 py-2 bg-[#087BEB] hover:bg-[#0665C5] text-white rounded-lg transition-colors duration-200 font-medium"
                   >
                     Close
                   </button>
@@ -2887,12 +2887,12 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
         {/* Filter Modal */}
         {showFilterModal && (
-          <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-            <div className="bg-[#1a1a1a] rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-[#D4AF37] border-opacity-30">
-              <div className="p-6 border-b border-[#D4AF37] border-opacity-30 bg-gradient-to-r from-[#242424] to-[#1a1a1a]">
+          <div className="fixed inset-0 bg-[#080D18] bg-opacity-70 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+            <div className="bg-[#111827] rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-[#087BEB] border-opacity-30">
+              <div className="p-6 border-b border-[#087BEB] border-opacity-30 bg-gradient-to-r from-[#1B2638] to-[#111827]">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
-                    <Filter className="h-5 w-5 text-[#D4AF37]" />
+                    <Filter className="h-5 w-5 text-[#087BEB]" />
                     <h2 className="text-xl font-bold text-white">Filter Payments</h2>
                   </div>
                   <button
@@ -2906,8 +2906,8 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
               <div className="p-6 space-y-6">
                 {/* Status Filter */}
-                <div className="bg-[#242424] p-5 rounded-lg border border-[#D4AF37] border-opacity-30">
-                  <label className="text-sm font-medium text-[#D4AF37] mb-3 flex items-center">
+                <div className="bg-[#1B2638] p-5 rounded-lg border border-[#087BEB] border-opacity-30">
+                  <label className="text-sm font-medium text-[#087BEB] mb-3 flex items-center">
                     <CheckCircle className="h-4 w-4 mr-2" />
                     Payment Status
                   </label>
@@ -2917,8 +2917,8 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                         key={status}
                         onClick={() => setStatusFilter(status)}
                         className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-colors duration-200 ${statusFilter === status
-                          ? 'bg-[#D4AF37] text-black shadow-lg'
-                          : 'bg-[#1a1a1a] text-gray-300 hover:bg-[#242424] border border-[#D4AF37] border-opacity-30'
+                          ? 'bg-[#087BEB] text-white shadow-lg'
+                          : 'bg-[#111827] text-gray-300 hover:bg-[#1B2638] border border-[#087BEB] border-opacity-30'
                           }`}
                       >
                         {status}
@@ -2928,8 +2928,8 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                 </div>
 
                 {/* Payment Method Filter */}
-                <div className="bg-[#242424] p-5 rounded-lg border border-[#D4AF37] border-opacity-30">
-                  <label className="text-sm font-medium text-[#D4AF37] mb-3 flex items-center">
+                <div className="bg-[#1B2638] p-5 rounded-lg border border-[#087BEB] border-opacity-30">
+                  <label className="text-sm font-medium text-[#087BEB] mb-3 flex items-center">
                     <CreditCard className="h-4 w-4 mr-2" />
                     Payment Method
                   </label>
@@ -2939,8 +2939,8 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                         key={method}
                         onClick={() => setMethodFilter(method)}
                         className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-colors duration-200 ${methodFilter === method
-                          ? 'bg-[#D4AF37] text-black shadow-lg'
-                          : 'bg-[#1a1a1a] text-gray-300 hover:bg-[#242424] border border-[#D4AF37] border-opacity-30'
+                          ? 'bg-[#087BEB] text-white shadow-lg'
+                          : 'bg-[#111827] text-gray-300 hover:bg-[#1B2638] border border-[#087BEB] border-opacity-30'
                           }`}
                       >
                         {method}
@@ -2950,8 +2950,8 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                 </div>
 
                 {/* Branch Filter */}
-                <div className="bg-[#242424] p-5 rounded-lg border border-[#D4AF37] border-opacity-30">
-                  <label className="text-sm font-medium text-[#D4AF37] mb-3 flex items-center">
+                <div className="bg-[#1B2638] p-5 rounded-lg border border-[#087BEB] border-opacity-30">
+                  <label className="text-sm font-medium text-[#087BEB] mb-3 flex items-center">
                     <MapPin className="h-4 w-4 mr-2" />
                     Branch Location
                   </label>
@@ -2959,8 +2959,8 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                     <button
                       onClick={() => setBranchFilter('All Branches')}
                       className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-colors duration-200 ${branchFilter === 'All Branches'
-                        ? 'bg-[#D4AF37] text-black shadow-lg'
-                        : 'bg-[#1a1a1a] text-gray-300 hover:bg-[#242424] border border-[#D4AF37] border-opacity-30'
+                        ? 'bg-[#087BEB] text-white shadow-lg'
+                        : 'bg-[#111827] text-gray-300 hover:bg-[#1B2638] border border-[#087BEB] border-opacity-30'
                         }`}
                     >
                       All Branches
@@ -2970,8 +2970,8 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                         key={branch.id}
                         onClick={() => setBranchFilter(branch.name)}
                         className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-colors duration-200 text-left ${branchFilter === branch.name
-                          ? 'bg-[#D4AF37] text-black shadow-lg'
-                          : 'bg-[#1a1a1a] text-gray-300 hover:bg-[#242424] border border-[#D4AF37] border-opacity-30'
+                          ? 'bg-[#087BEB] text-white shadow-lg'
+                          : 'bg-[#111827] text-gray-300 hover:bg-[#1B2638] border border-[#087BEB] border-opacity-30'
                           }`}
                       >
                         {branch.name}
@@ -2986,8 +2986,8 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                 </div>
 
                 {/* Sort Options */}
-                <div className="bg-[#242424] p-5 rounded-lg border border-[#D4AF37] border-opacity-30">
-                  <label className="text-sm font-medium text-[#D4AF37] mb-3 flex items-center">
+                <div className="bg-[#1B2638] p-5 rounded-lg border border-[#087BEB] border-opacity-30">
+                  <label className="text-sm font-medium text-[#087BEB] mb-3 flex items-center">
                     <SortAsc className="h-4 w-4 mr-2" />
                     Sort By
                   </label>
@@ -3003,8 +3003,8 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                           key={sort.value}
                           onClick={() => setSortBy(sort.value)}
                           className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-colors duration-200 ${sortBy === sort.value
-                            ? 'bg-[#D4AF37] text-black shadow-lg'
-                            : 'bg-[#1a1a1a] text-gray-300 hover:bg-[#242424] border border-[#D4AF37] border-opacity-30'
+                            ? 'bg-[#087BEB] text-white shadow-lg'
+                            : 'bg-[#111827] text-gray-300 hover:bg-[#1B2638] border border-[#087BEB] border-opacity-30'
                             }`}
                         >
                           {sort.label}
@@ -3016,8 +3016,8 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                       <button
                         onClick={() => setSortOrder('asc')}
                         className={`flex-1 flex items-center justify-center space-x-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors duration-200 ${sortOrder === 'asc'
-                          ? 'bg-[#D4AF37] text-black shadow-lg'
-                          : 'bg-[#1a1a1a] text-gray-300 hover:bg-[#242424] border border-[#D4AF37] border-opacity-30'
+                          ? 'bg-[#087BEB] text-white shadow-lg'
+                          : 'bg-[#111827] text-gray-300 hover:bg-[#1B2638] border border-[#087BEB] border-opacity-30'
                           }`}
                       >
                         <SortAsc className="h-4 w-4" />
@@ -3026,8 +3026,8 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                       <button
                         onClick={() => setSortOrder('desc')}
                         className={`flex-1 flex items-center justify-center space-x-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors duration-200 ${sortOrder === 'desc'
-                          ? 'bg-[#D4AF37] text-black shadow-lg'
-                          : 'bg-[#1a1a1a] text-gray-300 hover:bg-[#242424] border border-[#D4AF37] border-opacity-30'
+                          ? 'bg-[#087BEB] text-white shadow-lg'
+                          : 'bg-[#111827] text-gray-300 hover:bg-[#1B2638] border border-[#087BEB] border-opacity-30'
                           }`}
                       >
                         <SortDesc className="h-4 w-4" />
@@ -3038,7 +3038,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex justify-between pt-6 mt-2 border-t border-[#D4AF37] border-opacity-30">
+                <div className="flex justify-between pt-6 mt-2 border-t border-[#087BEB] border-opacity-30">
                   <button
                     onClick={() => {
                       setStatusFilter('All');
@@ -3048,7 +3048,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                       setSortOrder('asc');
                       setShowFilterModal(false); // Close the modal after clearing filters
                     }}
-                    className="px-6 py-3 border border-[#D4AF37] border-opacity-20 text-gray-300 rounded-lg hover:bg-[#242424] transition-colors duration-200 flex items-center space-x-2"
+                    className="px-6 py-3 border border-[#087BEB] border-opacity-20 text-gray-300 rounded-lg hover:bg-[#1B2638] transition-colors duration-200 flex items-center space-x-2"
                   >
                     <Filter className="h-4 w-4" />
                     <span>Clear All Filters</span>
@@ -3056,13 +3056,13 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                   <div className="flex space-x-3">
                     <button
                       onClick={() => setShowFilterModal(false)}
-                      className="px-6 py-3 border border-[#D4AF37] border-opacity-30 text-gray-300 rounded-lg hover:bg-[#242424] transition-colors duration-200"
+                      className="px-6 py-3 border border-[#087BEB] border-opacity-30 text-gray-300 rounded-lg hover:bg-[#1B2638] transition-colors duration-200"
                     >
                       Cancel
                     </button>
                     <button
                       onClick={() => setShowFilterModal(false)}
-                      className="px-6 py-3 bg-[#D4AF37] hover:bg-[#c9a02a] text-black rounded-lg transition-colors duration-200 font-medium shadow-lg flex items-center space-x-2"
+                      className="px-6 py-3 bg-[#087BEB] hover:bg-[#0665C5] text-white rounded-lg transition-colors duration-200 font-medium shadow-lg flex items-center space-x-2"
                     >
                       <CheckCircle className="h-4 w-4" />
                       <span>Apply Filters</span>
@@ -3076,9 +3076,9 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
         {/* Renew / Upgrade Modal */}
         {showRenewModal && renewTargetPayment && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-            <div className="bg-[#1a1a1a] rounded-xl shadow-2xl max-w-4xl w-full max-h-[85vh] overflow-y-auto">
-              <div className="p-4 border-b border-[#D4AF37] border-opacity-30 flex items-center justify-between sticky top-0 bg-[#1a1a1a] z-10">
+          <div className="fixed inset-0 bg-[#080D18] bg-opacity-50 z-50 flex items-center justify-center p-4">
+            <div className="bg-[#111827] rounded-xl shadow-2xl max-w-4xl w-full max-h-[85vh] overflow-y-auto">
+              <div className="p-4 border-b border-[#087BEB] border-opacity-30 flex items-center justify-between sticky top-0 bg-[#111827] z-10">
                 <h2 className="text-xl font-bold text-white">Renew / Upgrade Membership</h2>
                 <button
                   onClick={closeRenewModal}
@@ -3096,7 +3096,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                       <select
                         value={renewBranch}
                         onChange={e => handleRenewBranchChange(e.target.value)}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                       >
                         <option value="">Select branch</option>
                         {branches.map(branch => (
@@ -3112,8 +3112,8 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                   <div>
                     <label className="block text-sm font-medium text-gray-400 mb-2">Membership Plan *</label>
                     {loadingSubscriptions ? (
-                      <div className="w-full px-4 py-3 bg-[#242424] text-gray-400 border border-[#D4AF37] border-opacity-30 rounded-lg flex items-center">
-                        <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-[#D4AF37] mr-2"></div>
+                      <div className="w-full px-4 py-3 bg-[#1B2638] text-gray-400 border border-[#087BEB] border-opacity-30 rounded-lg flex items-center">
+                        <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-[#087BEB] mr-2"></div>
                         Loading membership plans...
                       </div>
                     ) : (
@@ -3121,7 +3121,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                         value={renewMembership}
                         onChange={e => handleRenewMembershipChange(e.target.value)}
                         disabled={!renewBranch || renewSubscriptions.length === 0}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full px-4 py-3 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         <option value="">
                           {!renewBranch ? 'Select a branch first' :
@@ -3146,7 +3146,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                       placeholder="Enter discount amount"
                       min="0"
                       step="0.01"
-                      className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                      className="w-full px-4 py-3 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                     />
                   </div>
                   <div>
@@ -3154,7 +3154,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                     <select
                       value={renewPaymentMethod}
                       onChange={e => setRenewPaymentMethod(e.target.value)}
-                      className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                      className="w-full px-4 py-3 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                     >
                       <option value="">Select payment method</option>
                       <option value="UPI">UPI</option>
@@ -3166,7 +3166,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
                   {/* Multiple Payment Methods Section */}
                   {renewPaymentMethod === 'Multiple' && (
-                    <div className="space-y-4 p-4 bg-[#1a1a1a] rounded-lg border border-[#D4AF37] border-opacity-30">
+                    <div className="space-y-4 p-4 bg-[#111827] rounded-lg border border-[#087BEB] border-opacity-30">
                       <h3 className="text-sm font-medium text-gray-300">Payment Method Details</h3>
 
                       {/* Payment Method 1 */}
@@ -3176,7 +3176,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                           <select
                             value={renewPaymentMethod1}
                             onChange={e => setRenewPaymentMethod1(e.target.value)}
-                            className="w-full px-3 py-2 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent text-sm"
+                            className="w-full px-3 py-2 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent text-sm"
                           >
                             <option value="">Select</option>
                             <option value="UPI">UPI</option>
@@ -3191,7 +3191,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                             value={renewPaymentAmount1}
                             onChange={e => setRenewPaymentAmount1(e.target.value)}
                             placeholder="0.00"
-                            className="w-full px-3 py-2 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent text-sm"
+                            className="w-full px-3 py-2 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent text-sm"
                           />
                         </div>
                       </div>
@@ -3203,7 +3203,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                           <select
                             value={renewPaymentMethod2}
                             onChange={e => setRenewPaymentMethod2(e.target.value)}
-                            className="w-full px-3 py-2 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent text-sm"
+                            className="w-full px-3 py-2 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent text-sm"
                           >
                             <option value="">Select</option>
                             <option value="UPI">UPI</option>
@@ -3218,14 +3218,14 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                             value={renewPaymentAmount2}
                             onChange={e => setRenewPaymentAmount2(e.target.value)}
                             placeholder="0.00"
-                            className="w-full px-3 py-2 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent text-sm"
+                            className="w-full px-3 py-2 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent text-sm"
                           />
                         </div>
                       </div>
 
                       {/* Total Display */}
                       {renewPaymentAmount1 && renewPaymentAmount2 && (
-                        <div className="flex justify-between items-center pt-2 border-t border-[#D4AF37] border-opacity-30">
+                        <div className="flex justify-between items-center pt-2 border-t border-[#087BEB] border-opacity-30">
                           <span className="text-sm text-gray-400">Total Payment Amount:</span>
                           <span className="text-sm font-medium text-white">
                             ₹{(parseFloat(renewPaymentAmount1 || '0') + parseFloat(renewPaymentAmount2 || '0')).toFixed(2)}
@@ -3247,10 +3247,10 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                           value={renewPaymentReceived}
                           onChange={e => setRenewPaymentReceived(e.target.value)}
                           placeholder="Enter payment amount"
-                          className={`w-full px-4 py-3 bg-[#242424] text-white border rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent ${paymentValidation?.underpaid ? 'border-yellow-500' :
+                          className={`w-full px-4 py-3 bg-[#1B2638] text-white border rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent ${paymentValidation?.underpaid ? 'border-yellow-500' :
                             paymentValidation?.fullyPaid ? 'border-green-500' :
                               paymentValidation?.overpaid ? 'border-red-500' :
-                                'border-[#D4AF37] border-opacity-30'
+                                'border-[#087BEB] border-opacity-30'
                             }`}
                         />
 
@@ -3265,7 +3265,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
                             {/* Payment status */}
                             {paymentValidation.fullyPaid && (
-                              <div className="flex items-center text-[#D4AF37] text-sm">
+                              <div className="flex items-center text-[#087BEB] text-sm">
                                 <CheckCircle className="h-4 w-4 mr-2" />
                                 <span>Full payment - No due date required</span>
                               </div>
@@ -3304,7 +3304,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                           <div className="space-y-2">
                             <div className="flex justify-between text-sm text-gray-400">
                               <span>Plan Amount:</span>
-                              <span className="text-[#D4AF37] font-medium">
+                              <span className="text-[#087BEB] font-medium">
                                 ₹{(renewDiscount && parseFloat(renewDiscount) > 0
                                   ? Math.max(0, (getSelectedSubscription()?.finalPrice || getSelectedSubscription()?.price || 0) - parseFloat(renewDiscount))
                                   : (getSelectedSubscription()?.finalPrice || getSelectedSubscription()?.price || 0)
@@ -3317,7 +3317,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                                 <span className="line-through">₹{(getSelectedSubscription()?.finalPrice || getSelectedSubscription()?.price || 0).toLocaleString()}</span>
                               </div>
                             )}
-                            <div className="text-xs text-[#D4AF37] bg-[#D4AF37] bg-opacity-10 p-2 rounded border border-[#D4AF37] border-opacity-30">
+                            <div className="text-xs text-[#087BEB] bg-[#087BEB] bg-opacity-10 p-2 rounded border border-[#087BEB] border-opacity-30">
                               Enter the payment amount. Full or partial payments are accepted.
                             </div>
                           </div>
@@ -3367,7 +3367,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                       onChange={e => setRenewNotes(e.target.value)}
                       placeholder="Add any notes about this subscription purchase..."
                       rows={3}
-                      className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent resize-none"
+                      className="w-full px-4 py-3 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent resize-none"
                     />
                   </div>
 
@@ -3410,7 +3410,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                     <button
                       type="button"
                       onClick={closeRenewModal}
-                      className="px-6 py-3 border border-[#D4AF37] border-opacity-30 text-gray-300 rounded-lg hover:bg-[#242424] transition-colors duration-200"
+                      className="px-6 py-3 border border-[#087BEB] border-opacity-30 text-gray-300 rounded-lg hover:bg-[#1B2638] transition-colors duration-200"
                     >
                       Cancel
                     </button>
@@ -3439,7 +3439,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                         paymentValidation?.overpaid ||
                         !paymentValidation
                         ? 'bg-gray-600 text-gray-400 cursor-not-allowed'
-                        : 'bg-[#D4AF37] hover:bg-[#c9a02a] text-black'
+                        : 'bg-[#087BEB] hover:bg-[#0665C5] text-white'
                         }`}
                     >
                       {isProcessingPayment ? (
@@ -3469,9 +3469,9 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
 
         {/* Upgrade Subscription Modal */}
         {showUpgradeModal && upgradeTargetPayment && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-            <div className="bg-[#1a1a1a] rounded-xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto">
-              <div className="p-4 border-b border-[#D4AF37] border-opacity-30 flex items-center justify-between sticky top-0 bg-[#1a1a1a] z-10">
+          <div className="fixed inset-0 bg-[#080D18] bg-opacity-50 z-50 flex items-center justify-center p-4">
+            <div className="bg-[#111827] rounded-xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto">
+              <div className="p-4 border-b border-[#087BEB] border-opacity-30 flex items-center justify-between sticky top-0 bg-[#111827] z-10">
                 <h2 className="text-xl font-bold text-white">Upgrade Membership</h2>
                 <button
                   onClick={closeUpgradeModal}
@@ -3483,7 +3483,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
               <div className="p-4">
                 <form className="space-y-4" onSubmit={handleUpgradeSubmit}>
                   {/* Member Info */}
-                  <div className="bg-[#242424] p-4 rounded-lg border border-[#D4AF37] border-opacity-30">
+                  <div className="bg-[#1B2638] p-4 rounded-lg border border-[#087BEB] border-opacity-30">
                     <div className="grid grid-cols-2 gap-4 text-sm">
                       <div>
                         <span className="text-gray-400">Member: </span>
@@ -3494,15 +3494,15 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                         <span className="text-white font-medium">{upgradeTargetPayment.planType || 'N/A'}</span>
                       </div>
                       {upgradeTargetPayment.amountPaid && parseFloat(upgradeTargetPayment.amountPaid) > 0 && (
-                        <div className="col-span-2 mt-2 pt-3 border-t border-[#D4AF37] border-opacity-30">
-                          <div className="flex items-center justify-between bg-[#D4AF37] bg-opacity-10 border border-[#D4AF37] border-opacity-30 rounded-lg p-3">
+                        <div className="col-span-2 mt-2 pt-3 border-t border-[#087BEB] border-opacity-30">
+                          <div className="flex items-center justify-between bg-[#087BEB] bg-opacity-10 border border-[#087BEB] border-opacity-30 rounded-lg p-3">
                             <div className="flex items-center space-x-2">
-                              <svg className="w-5 h-5 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <svg className="w-5 h-5 text-[#087BEB]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                               </svg>
-                              <span className="text-[#D4AF37] font-semibold text-sm">Auto Credit Applied</span>
+                              <span className="text-[#087BEB] font-semibold text-sm">Auto Credit Applied</span>
                             </div>
-                            <span className="text-[#D4AF37] font-bold text-lg">₹{parseFloat(upgradeTargetPayment.amountPaid).toLocaleString()}</span>
+                            <span className="text-[#087BEB] font-bold text-lg">₹{parseFloat(upgradeTargetPayment.amountPaid).toLocaleString()}</span>
                           </div>
                           <p className="text-xs text-gray-400 mt-2 text-center">
                             This amount will be automatically deducted from your new plan
@@ -3519,7 +3519,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                       <select
                         value={upgradeBranch}
                         onChange={e => handleUpgradeBranchChange(e.target.value)}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                       >
                         <option value="">Select branch</option>
                         {branches.map(branch => (
@@ -3533,8 +3533,8 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                   <div>
                     <label className="block text-sm font-medium text-gray-400 mb-2">New Membership Plan *</label>
                     {loadingUpgradeSubscriptions ? (
-                      <div className="w-full px-4 py-3 bg-[#242424] text-gray-400 border border-[#D4AF37] border-opacity-30 rounded-lg flex items-center">
-                        <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-[#D4AF37] mr-2"></div>
+                      <div className="w-full px-4 py-3 bg-[#1B2638] text-gray-400 border border-[#087BEB] border-opacity-30 rounded-lg flex items-center">
+                        <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-[#087BEB] mr-2"></div>
                         Loading membership plans...
                       </div>
                     ) : (
@@ -3543,7 +3543,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                           value={upgradeMembership}
                           onChange={e => setUpgradeMembership(e.target.value)}
                           disabled={!upgradeBranch || upgradeSubscriptions.length === 0}
-                          className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="w-full px-4 py-3 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           <option value="">
                             {!upgradeBranch ? 'Select a branch first' :
@@ -3588,7 +3588,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                       placeholder="Enter discount amount"
                       min="0"
                       step="0.01"
-                      className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                      className="w-full px-4 py-3 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                     />
                   </div>
 
@@ -3598,7 +3598,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                     <select
                       value={upgradePaymentMethod}
                       onChange={e => setUpgradePaymentMethod(e.target.value)}
-                      className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                      className="w-full px-4 py-3 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                     >
                       <option value="">Select payment method</option>
                       <option value="UPI">UPI</option>
@@ -3617,11 +3617,11 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                       placeholder="Enter payment amount"
                       min="0"
                       step="0.01"
-                      className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                      className="w-full px-4 py-3 bg-[#1B2638] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                     />
                     {/* Show plan price when membership is selected */}
                     {upgradeMembership && getSelectedUpgradeSubscription() && (
-                      <div className="mt-3 bg-[#1a1a1a] border border-[#D4AF37] border-opacity-30 rounded-lg p-3 space-y-2">
+                      <div className="mt-3 bg-[#111827] border border-[#087BEB] border-opacity-30 rounded-lg p-3 space-y-2">
                         <div className="flex justify-between text-sm">
                           <span className="text-gray-400">New Plan Price:</span>
                           <span className="text-white font-medium">
@@ -3632,8 +3632,8 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                         {/* Auto Credit from Previous Plan */}
                         {upgradeTargetPayment?.amountPaid && parseFloat(upgradeTargetPayment.amountPaid) > 0 && (
                           <div className="flex justify-between text-sm">
-                            <span className="text-[#D4AF37]">− Auto Credit:</span>
-                            <span className="text-[#D4AF37] font-medium">
+                            <span className="text-[#087BEB]">− Auto Credit:</span>
+                            <span className="text-[#087BEB] font-medium">
                               ₹{parseFloat(upgradeTargetPayment.amountPaid).toLocaleString()}
                             </span>
                           </div>
@@ -3649,10 +3649,10 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                           </div>
                         )}
                         
-                        <div className="border-t border-[#D4AF37] border-opacity-30 pt-2">
+                        <div className="border-t border-[#087BEB] border-opacity-30 pt-2">
                           <div className="flex justify-between text-base font-semibold">
-                            <span className="text-[#D4AF37]">Amount to Pay:</span>
-                            <span className="text-[#D4AF37]">
+                            <span className="text-[#087BEB]">Amount to Pay:</span>
+                            <span className="text-[#087BEB]">
                               ₹{Math.max(0, 
                                 (getSelectedUpgradeSubscription()?.finalPrice || getSelectedUpgradeSubscription()?.price || 0) 
                                 - (upgradeTargetPayment?.amountPaid ? parseFloat(upgradeTargetPayment.amountPaid) : 0)
@@ -3698,7 +3698,7 @@ const Payments: React.FC<PaymentsProps> = ({ selectedBranch = 'All Branches', on
                     <button
                       type="button"
                       onClick={closeUpgradeModal}
-                      className="px-6 py-3 border border-[#D4AF37] border-opacity-30 text-gray-300 rounded-lg hover:bg-[#242424] transition-colors duration-200"
+                      className="px-6 py-3 border border-[#087BEB] border-opacity-30 text-gray-300 rounded-lg hover:bg-[#1B2638] transition-colors duration-200"
                     >
                       Cancel
                     </button>

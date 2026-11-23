@@ -909,7 +909,7 @@ const Trainers: React.FC<TrainersProps> = ({
       case 'On Leave':
       case 'OnLeave': return 'bg-yellow-100 text-yellow-800';
       case 'Inactive': return 'bg-red-100 text-red-800';
-      default: return 'bg-[#D4AF37] bg-opacity-20 text-gray-300';
+      default: return 'bg-[#087BEB] bg-opacity-20 text-gray-300';
     }
   };
 
@@ -1630,12 +1630,168 @@ const Trainers: React.FC<TrainersProps> = ({
   const totalReceptionists = branchFilteredStaff.filter(s => s.role === 'Receptionist').length;
 
   return (
-    <div className="space-y-6">
+    <div className="body-garage-team space-y-6">
+
+      <style>{`
+        .body-garage-team {
+          --bg: #080D18; --surface: #111827; --surface-raised: #1B293D;
+          --accent: #087BEB; --accent-bright: #00A6FF;
+          color: #F8FAFC; isolation: isolate;
+        }
+        .body-garage-team > * { animation: bg-rise .3s ease both; }
+        .body-garage-team button, .body-garage-team input, .body-garage-team select { transition: all .18s ease; }
+        .body-garage-team input, .body-garage-team select, .body-garage-team textarea {
+          color: #F8FAFC !important; color-scheme: dark; background: #1B293D !important;
+          border: 1px solid #263D5B !important; border-radius: 8px !important;
+        }
+        .body-garage-team input:focus, .body-garage-team select:focus, .body-garage-team textarea:focus {
+          outline: none; border-color: #087BEB !important; box-shadow: 0 0 0 3px rgba(8,123,235,.18) !important;
+        }
+        .body-garage-team input::placeholder, .body-garage-team textarea::placeholder { color: #94A3B8 !important; }
+        .body-garage-team option { background: #1B293D; color: #F8FAFC; }
+        .body-garage-team [class*="bg-[#151515]"], .body-garage-team [class*="bg-[#0B1422]"],
+        .body-garage-team [class*="bg-[#162235]"] { box-shadow: 0 8px 24px rgba(0,0,0,.16); }
+        .body-garage-team [class*="rounded-xl"][class*="border"] {
+          border-color: #1E3553 !important; transition: border-color .2s, box-shadow .2s, transform .2s;
+        }
+        .body-garage-team [class*="rounded-xl"][class*="border"]:hover {
+          border-color: rgba(0,166,255,.55) !important; box-shadow: 0 12px 28px rgba(0,0,0,.24);
+        }
+        .body-garage-team button[class*="bg-[#087BEB]"] {
+          background: linear-gradient(135deg,#0788FF,#087BEB) !important; color: white !important;
+          border: 1px solid rgba(0,166,255,.3) !important; box-shadow: 0 5px 14px rgba(8,123,235,.2);
+          font-weight: 600;
+        }
+        .body-garage-team button[class*="bg-[#087BEB]"]:hover { filter: brightness(1.1); transform: translateY(-1px); }
+        .body-garage-team [class*="fixed inset-0"] {
+          position: fixed; inset: 0; z-index: 1000; padding: 20px;
+          display: flex; align-items: center; justify-content: center;
+          background: rgba(2,6,15,.78) !important; backdrop-filter: blur(8px);
+        }
+        .body-garage-team [class*="fixed inset-0"] > div {
+          width: min(100%, 900px); max-height: min(90vh, 900px); overflow-y: auto;
+          background: #111827 !important; color: #F8FAFC !important;
+          border: 1px solid #1E3A5F !important; border-radius: 14px !important;
+          box-shadow: 0 28px 80px rgba(0,0,0,.62) !important;
+        }
+        .body-garage-team [class*="fixed inset-0"] > div > div:first-child {
+          background: #0F1B2D !important; border-color: #1E3553 !important;
+          padding: 20px 24px !important;
+        }
+        .body-garage-team [class*="fixed inset-0"] > div > div:not(:first-child) { padding: 22px 24px !important; }
+        .body-garage-team [class*="fixed inset-0"] h2 { color: #F8FAFC !important; font-size: 1.2rem !important; font-weight: 700; }
+        .body-garage-team [class*="fixed inset-0"] h3 { color: #E2E8F0 !important; font-size: .95rem !important; }
+        .body-garage-team [class*="fixed inset-0"] label { color: #AAB8CA !important; font-size: .78rem; font-weight: 500; }
+        .body-garage-team [class*="fixed inset-0"] input,
+        .body-garage-team [class*="fixed inset-0"] select { min-height: 42px; padding: 9px 12px !important; }
+        .body-garage-team [class*="fixed inset-0"] [class*="border-b"] { border-color: #1E3553 !important; }
+        .body-garage-team [class*="fixed inset-0"] [class*="rounded-lg"] { border-radius: 9px !important; }
+        .body-garage-team [class*="fixed inset-0"] [class*="bg-[#0B1422]"] { background: #1B293D !important; }
+        .body-garage-team [class*="fixed inset-0"] [class*="text-[#087BEB]"] { color: #00A6FF !important; }
+        .body-garage-team [class*="fixed inset-0"] [class*="bg-[#087BEB]"] { color: white !important; }
+        .body-garage-team [class*="fixed inset-0"] button { border-radius: 8px; }
+        .body-garage-team table { border-collapse: separate; border-spacing: 0; }
+        .body-garage-team th { color: #8FCBFF; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .72rem; }
+        .body-garage-team ::-webkit-scrollbar { width: 7px; height: 7px; }
+        .body-garage-team ::-webkit-scrollbar-track { background: #080D18; }
+        .body-garage-team ::-webkit-scrollbar-thumb { background: #29496E; border-radius: 20px; }
+        .body-garage-team ::-webkit-scrollbar-thumb:hover { background: #087BEB; }
+        @keyframes bg-rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) {
+          .body-garage-team { min-width: 0; }
+          .body-garage-team [class*="fixed inset-0"] { padding: 10px; align-items: flex-start; }
+          .body-garage-team [class*="fixed inset-0"] > div { max-height: 95vh; margin: auto 0; }
+          .body-garage-team [class*="fixed inset-0"] > div > div:not(:first-child) { padding: 16px !important; }
+          .body-garage-team [class*="grid-cols-2"] { grid-template-columns: minmax(0,1fr) !important; }
+        }
+        /* RC FITNESS DASHBOARD MATCH: charcoal base with balanced electric-blue + orange accents */
+        .body-garage-team {
+          --bg: #080808; --surface: #151515; --surface-raised: #1B1B1B;
+          --accent: #087BEB; --accent-bright: #00A6FF; --accent-orange: #FF6500;
+          background: transparent !important; color: #F5F5F5 !important;
+        }
+        /* Summary, trainer and staff cards: match the blue/orange tinted surfaces used by Subscription Plans */
+        .body-garage-team [class*="rounded-xl"][class*="border"] {
+          background: linear-gradient(145deg, #14202C 0%, #111820 56%, #101010 100%) !important;
+          border: 1px solid #263746 !important;
+          color: #F5F5F5 !important;
+        }
+        .body-garage-team [class*="grid"] > [class*="rounded-xl"]:nth-child(odd) {
+          background: linear-gradient(145deg, #14202C 0%, #111820 56%, #101010 100%) !important;
+          border: 1px solid #263746 !important;
+          border-top: 2px solid #087BEB !important;
+        }
+        .body-garage-team [class*="grid"] > [class*="rounded-xl"]:nth-child(even) {
+          background: linear-gradient(145deg, #25190F 0%, #191511 56%, #101010 100%) !important;
+          border: 1px solid #3A2A1D !important;
+          border-top: 2px solid #FF6500 !important;
+        }
+        .body-garage-team [class*="rounded-xl"][class*="border"]:hover {
+          box-shadow: 0 12px 28px rgba(0,0,0,.32), 0 0 0 1px rgba(8,123,235,.10) !important;
+          transform: translateY(-2px);
+        }
+        /* All dialogs use the dashboard's charcoal surface and subtle outline */
+        .body-garage-team [class*="fixed inset-0"] { background: rgba(0,0,0,.78) !important; backdrop-filter: blur(7px) !important; }
+        .body-garage-team [class*="fixed inset-0"] > div {
+          background: #151515 !important; border: 1px solid #303030 !important;
+          border-radius: 12px !important; box-shadow: 0 26px 80px rgba(0,0,0,.72) !important;
+        }
+        .body-garage-team [class*="fixed inset-0"] > div > div:first-child {
+          background: #111111 !important; border-bottom: 1px solid #303030 !important;
+        }
+        .body-garage-team [class*="fixed inset-0"] [class*="bg-[#0F1B2D]"],
+        .body-garage-team [class*="fixed inset-0"] [class*="bg-[#0B1422]"],
+        .body-garage-team [class*="fixed inset-0"] [class*="bg-[#1B293D]"],
+        .body-garage-team [class*="fixed inset-0"] [class*="bg-[#162235]"] {
+          background: #1D1D1D !important; border-color: #343434 !important;
+        }
+        .body-garage-team input, .body-garage-team select, .body-garage-team textarea,
+        .body-garage-team [class*="fixed inset-0"] input,
+        .body-garage-team [class*="fixed inset-0"] select,
+        .body-garage-team [class*="fixed inset-0"] textarea {
+          background: #202020 !important; border: 1px solid #3A3A3A !important;
+          color: #F5F5F5 !important; border-radius: 7px !important;
+        }
+        .body-garage-team input:focus, .body-garage-team select:focus, .body-garage-team textarea:focus {
+          border-color: #087BEB !important; box-shadow: 0 0 0 2px rgba(8,123,235,.16) !important;
+        }
+        /* Blue is used for primary actions; orange is used for secondary highlights and selected accents */
+        .body-garage-team button[class*="bg-[#087BEB]"],
+        .body-garage-team button[class*="bg-[#00A6FF]"] {
+          background: linear-gradient(110deg,#087BEB,#00A6FF) !important;
+          color: #fff !important; border: 1px solid rgba(0,166,255,.35) !important;
+        }
+        .body-garage-team [class*="text-[#087BEB]"], .body-garage-team [class*="text-[#00A6FF]"] { color: #1597FF !important; }
+        .body-garage-team [class*="bg-[#087BEB]"][class*="bg-opacity"],
+        .body-garage-team [class*="bg-[#00A6FF]"][class*="bg-opacity"] { background-color: rgba(8,123,235,.16) !important; }
+        .body-garage-team [class*="text-[#FF6500]"], .body-garage-team [class*="text-[#ff6500]"],
+        .body-garage-team [class*="text-[#FF8A00]"], .body-garage-team [class*="text-[#ff9a3d]"] { color: #FF8A00 !important; }
+        .body-garage-team [class*="bg-[#FF6500]"], .body-garage-team [class*="bg-[#FF8A00]"],
+        .body-garage-team [class*="bg-[#ff6500]"], .body-garage-team [class*="bg-[#ff9a3d]"] {
+          background: linear-gradient(110deg,#FF6500,#FF8A00) !important; color: #fff !important;
+        }
+        .body-garage-team [class*="border-[#1E3553]"], .body-garage-team [class*="border-[#1E3A5F]"] { border-color: #303030 !important; }
+        .body-garage-team [class*="fixed inset-0"] [class*="border-b"] { border-color: #303030 !important; }
+        .body-garage-team [class*="fixed inset-0"] [class*="rounded-lg"] { border-radius: 8px !important; }
+        .body-garage-team [class*="fixed inset-0"] label { color: #B8B8B8 !important; }
+        .body-garage-team [class*="fixed inset-0"] h2 { color: #fff !important; }
+        .body-garage-team [class*="fixed inset-0"] h3 { color: #E5E5E5 !important; }
+        .body-garage-team [class*="fixed inset-0"] button[class*="bg-[#0B1422]"],
+        .body-garage-team [class*="fixed inset-0"] button[class*="bg-[#151515]"] { background: #202020 !important; border: 1px solid #3A3A3A !important; }
+        .body-garage-team [class*="fixed inset-0"] button[class*="bg-[#087BEB]"] { background: #087BEB !important; }
+        .body-garage-team [class*="fixed inset-0"] button[class*="bg-[#FF6500]"],
+        .body-garage-team [class*="fixed inset-0"] button[class*="bg-[#FF8A00]"] { background: linear-gradient(110deg,#FF6500,#FF8A00) !important; }
+        .body-garage-team ::-webkit-scrollbar-track { background: #101010 !important; }
+        .body-garage-team ::-webkit-scrollbar-thumb { background: #454545 !important; }
+        .body-garage-team ::-webkit-scrollbar-thumb:hover { background: #087BEB !important; }
+        @media (prefers-reduced-motion: reduce) { .body-garage-team *, .body-garage-team *::before, .body-garage-team *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+      `}</style>
+
       {/* Access Denied Section */}
       {isAccessDenied && (
         <AccessDenied 
           message={accessDeniedMessage}
-          icon={<UserCheck className="h-8 w-8 text-[#D4AF37]" />}
+          icon={<UserCheck className="h-8 w-8 text-[#087BEB]" />}
         />
       )}
 
@@ -1649,15 +1805,15 @@ const Trainers: React.FC<TrainersProps> = ({
             setActiveTab('trainers');
             setSelectedRole('All Roles');
           }}
-          className="bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-20 p-6 transition-all hover:shadow-lg hover:border-[#D4AF37] hover:border-opacity-50 w-full text-left"
+          className="bg-[#151515] rounded-xl shadow-sm border border-[#1E3A5F] border-opacity-20 p-6 transition-all hover:shadow-lg hover:border-[#1E3A5F] hover:border-opacity-50 w-full text-left"
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-gray-400 text-sm font-medium">Trainers</p>
               <p className="text-3xl font-bold text-white mt-2">{totalTrainers}</p>
             </div>
-            <div className="w-12 h-12 bg-[#D4AF37] bg-opacity-20 rounded-lg flex items-center justify-center">
-              <UserCheck className="h-6 w-6 text-[#D4AF37]" />
+            <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #087BEB 0%, #7B8794 52%, #FF6500 100%)' }}>
+              <UserCheck className="h-6 w-6 text-[#080D18]" />
             </div>
           </div>
         </button>
@@ -1668,18 +1824,19 @@ const Trainers: React.FC<TrainersProps> = ({
             // Toggle logic: if current role is Admin, reset to 'All Roles', otherwise set to 'Admin'
             setSelectedRole(selectedRole === 'Admin' ? 'All Roles' : 'Admin');
           }}
-          className={`bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-20 p-6 transition-all hover:shadow-lg w-full text-left ${selectedRole === 'Admin'
-              ? 'border-[#D4AF37] ring-2 ring-[#D4AF37] ring-opacity-50'
-              : 'border-[#D4AF37] border-opacity-30 hover:border-[#D4AF37]'
+          className={`rounded-xl shadow-sm border border-[#303030] border-t-2 border-t-[#FF6500] p-6 transition-all hover:shadow-lg w-full text-left ${selectedRole === 'Admin'
+              ? 'ring-2 ring-[#FF6500] ring-opacity-50'
+              : 'hover:border-[#FF6500]'
             }`}
+          style={{ background: 'linear-gradient(145deg, #24180F 0%, #171411 58%, #111111 100%)' }}
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-gray-400 text-sm font-medium">Admins</p>
               <p className="text-3xl font-bold text-white mt-2">{totalAdmins}</p>
             </div>
-            <div className="w-12 h-12 bg-[#D4AF37] bg-opacity-20 rounded-lg flex items-center justify-center">
-              <Settings className="h-6 w-6 text-[#D4AF37]" />
+            <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #087BEB 0%, #7B8794 52%, #FF6500 100%)' }}>
+              <Settings className="h-6 w-6 text-[#080D18]" />
             </div>
           </div>
         </button>
@@ -1690,9 +1847,9 @@ const Trainers: React.FC<TrainersProps> = ({
             // Toggle logic: if current role is Manager, reset to 'All Roles', otherwise set to 'Manager'
             setSelectedRole(selectedRole === 'Manager' ? 'All Roles' : 'Manager');
           }}
-          className={`bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-20 p-6 transition-all hover:shadow-lg w-full text-left ${selectedRole === 'Manager'
-              ? 'border-purple-500 ring-2 ring-purple-500 ring-opacity-50'
-              : 'border-[#D4AF37] border-opacity-30 hover:border-purple-500'
+          className={`bg-[#151515] rounded-xl shadow-sm border border-[#1E3A5F] border-opacity-20 p-6 transition-all hover:shadow-lg w-full text-left ${selectedRole === 'Manager'
+              ? 'border-[#1E3A5F] ring-2 ring-[#087BEB] ring-opacity-40'
+              : 'border-[#1E3A5F] hover:border-[#1E3A5F]'
             }`}
         >
           <div className="flex items-center justify-between">
@@ -1700,8 +1857,8 @@ const Trainers: React.FC<TrainersProps> = ({
               <p className="text-gray-400 text-sm font-medium">Managers</p>
               <p className="text-3xl font-bold text-white mt-2">{totalManagers}</p>
             </div>
-            <div className="w-12 h-12 bg-purple-500 bg-opacity-20 rounded-lg flex items-center justify-center">
-              <Award className="h-6 w-6 text-purple-500" />
+            <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #087BEB 0%, #7B8794 52%, #FF6500 100%)' }}>
+              <Award className="h-6 w-6 text-[#080D18]" />
             </div>
           </div>
         </button>
@@ -1712,18 +1869,19 @@ const Trainers: React.FC<TrainersProps> = ({
             // Toggle logic: if current role is Receptionist, reset to 'All Roles', otherwise set to 'Receptionist'
             setSelectedRole(selectedRole === 'Receptionist' ? 'All Roles' : 'Receptionist');
           }}
-          className={`bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-20 p-6 transition-all hover:shadow-lg w-full text-left ${selectedRole === 'Receptionist'
-              ? 'border-orange-500 ring-2 ring-orange-500 ring-opacity-50'
-              : 'border-[#D4AF37] border-opacity-30 hover:border-orange-500'
+          className={`rounded-xl shadow-sm border border-[#303030] border-t-2 border-t-[#FF6500] p-6 transition-all hover:shadow-lg w-full text-left ${selectedRole === 'Receptionist'
+              ? 'ring-2 ring-[#FF6500] ring-opacity-50'
+              : 'hover:border-[#FF6500]'
             }`}
+          style={{ background: 'linear-gradient(145deg, #24180F 0%, #171411 58%, #111111 100%)' }}
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-gray-400 text-sm font-medium">Receptionists</p>
               <p className="text-3xl font-bold text-white mt-2">{totalReceptionists}</p>
             </div>
-            <div className="w-12 h-12 bg-orange-500 bg-opacity-20 rounded-lg flex items-center justify-center">
-              <User className="h-6 w-6 text-orange-500" />
+            <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #087BEB 0%, #7B8794 52%, #FF6500 100%)' }}>
+              <User className="h-6 w-6 text-[#080D18]" />
             </div>
           </div>
         </button>
@@ -1731,7 +1889,7 @@ const Trainers: React.FC<TrainersProps> = ({
 
       {/* Tabs and Buttons */}
       <div className="flex flex-col sm:flex-row items-center justify-between mb-6">
-        <div className="flex border-b border-[#D4AF37] border-opacity-30 mb-4 sm:mb-0">
+        <div className="flex border-b border-[#1E3A5F] mb-4 sm:mb-0">
           <button
             onClick={() => {
               setActiveTab('trainers');
@@ -1741,7 +1899,7 @@ const Trainers: React.FC<TrainersProps> = ({
               setSelectedBranchState('All Branches');
             }}
             className={`px-6 py-3 font-medium ${activeTab === 'trainers'
-                ? 'border-b-2 border-[#D4AF37] text-[#D4AF37]'
+                ? 'border-b-2 border-[#1E3A5F] text-[#087BEB]'
                 : 'text-gray-400 hover:text-white'
               }`}
           >
@@ -1756,7 +1914,7 @@ const Trainers: React.FC<TrainersProps> = ({
               setSelectedBranchState('All Branches');
             }}
             className={`px-6 py-3 font-medium ${activeTab === 'staff'
-                ? 'border-b-2 border-[#D4AF37] text-[#D4AF37]'
+                ? 'border-b-2 border-[#1E3A5F] text-[#087BEB]'
                 : 'text-gray-400 hover:text-white'
               }`}
           >
@@ -1767,14 +1925,14 @@ const Trainers: React.FC<TrainersProps> = ({
         <div className="flex space-x-4">
           <button
             onClick={() => setShowAddStaffModal(true)}
-            className="bg-[#242424] hover:bg-[#2a2a2a] border border-[#D4AF37] border-opacity-30 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 flex items-center space-x-2"
+            className="bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:brightness-110 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-200 flex items-center space-x-2 shadow-md"
           >
             <Plus className="h-5 w-5" />
             <span>Add Staff</span>
           </button>
           <button
             onClick={() => setShowAddModal(true)}
-            className="bg-[#D4AF37] hover:bg-[#c9a02a] text-black px-6 py-3 rounded-lg font-medium transition-colors duration-200 flex items-center space-x-2"
+            className="bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:brightness-110 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-200 flex items-center space-x-2 shadow-md"
           >
             <Plus className="h-5 w-5" />
             <span>Add Trainer</span>
@@ -1783,11 +1941,11 @@ const Trainers: React.FC<TrainersProps> = ({
       </div>
 
       {/* Search and Filters */}
-      <div className="bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-20 p-6 mb-6">
+      <div className="bg-[#151515] rounded-xl shadow-sm border border-[#1E3A5F] border-opacity-20 p-6 mb-6">
         {/* Branch Filter Indicator */}
         {selectedBranch !== 'All Branches' && accessibleBranchesCount > 1 && (
-          <div className="mb-4 p-3 bg-[#D4AF37] bg-opacity-10 border border-[#D4AF37] border-opacity-50 rounded-lg">
-            <p className="text-[#D4AF37] text-sm font-medium">
+          <div className="mb-4 p-3 bg-[#087BEB] bg-opacity-10 border border-[#1E3A5F] border-opacity-50 rounded-lg">
+            <p className="text-[#087BEB] text-sm font-medium">
               🏢 Filtering by branch: <span className="font-bold">{selectedBranch}</span>
               <span className="text-gray-300 ml-2">(Use navbar dropdown to change branch)</span>
             </p>
@@ -1802,21 +1960,21 @@ const Trainers: React.FC<TrainersProps> = ({
               placeholder={activeTab === 'trainers' ? "Search trainers..." : "Search staff..."}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+              className="w-full pl-10 pr-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
             />
           </div>
           <div className="flex space-x-3">
             <button
               onClick={() => setShowFilterModal(true)}
-              className={`px-5 py-3 bg-gradient-to-r from-[#242424] to-[#2a2a2a] text-white border border-[#D4AF37] border-opacity-30 rounded-lg hover:from-[#2a2a2a] hover:to-[#333333] focus:ring-2 focus:ring-[#D4AF37] flex items-center space-x-2 transition-all duration-200 shadow-md ${(selectedSpecialty !== 'All Specialties' ||
+              className={`px-5 py-3 bg-gradient-to-r from-[#1B293D] to-[#1B293D] text-white border border-[#1E3A5F] rounded-lg hover:from-[#1B293D] hover:to-[#333333] focus:ring-2 focus:ring-[#087BEB] flex items-center space-x-2 transition-all duration-200 shadow-md ${(selectedSpecialty !== 'All Specialties' ||
                   selectedRole !== 'All Roles' ||
                   selectedStatus !== 'All Status' ||
                   selectedBranchState !== 'All Branches' ||
                   selectedExperienceRange !== 'All Experience' ||
-                  selectedAvailabilityDays !== 'All Days') ? 'border-[#D4AF37] border-opacity-80' : ''
+                  selectedAvailabilityDays !== 'All Days') ? 'border-[#1E3A5F] border-opacity-80' : ''
                 }`}
             >
-              <Filter className="h-5 w-5 text-[#D4AF37]" />
+              <Filter className="h-5 w-5 text-[#087BEB]" />
               <span>Filters</span>
               {(selectedSpecialty !== 'All Specialties' ||
                 selectedRole !== 'All Roles' ||
@@ -1824,7 +1982,7 @@ const Trainers: React.FC<TrainersProps> = ({
                 selectedBranchState !== 'All Branches' ||
                 selectedExperienceRange !== 'All Experience' ||
                 selectedAvailabilityDays !== 'All Days') && (
-                  <span className="flex h-6 w-6 items-center justify-center bg-gradient-to-r from-[#D4AF37] to-[#c9a02a] text-black text-xs font-bold rounded-full shadow-lg ml-1">
+                  <span className="flex h-6 w-6 items-center justify-center bg-gradient-to-r from-[#087BEB] to-[#00A6FF] text-white text-xs font-bold rounded-full shadow-lg ml-1">
                     {[
                       selectedSpecialty !== 'All Specialties',
                       selectedRole !== 'All Roles',
@@ -1842,16 +2000,16 @@ const Trainers: React.FC<TrainersProps> = ({
 
       {/* Filter Modal */}
       {showFilterModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4">
-          <div className="bg-gradient-to-b from-[#1a1a1a] to-[#242424] rounded-xl shadow-xl border border-[#D4AF37] border-opacity-30 w-full max-w-3xl max-h-[90vh] overflow-y-auto">
-            <div className="flex justify-between items-center border-b border-[#D4AF37] border-opacity-30 p-6">
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-gradient-to-b from-[#151515] to-[#1B293D] rounded-xl shadow-xl border border-[#1E3A5F] w-full max-w-3xl max-h-[90vh] overflow-y-auto">
+            <div className="flex justify-between items-center border-b border-[#1E3A5F] p-6">
               <div className="flex items-center">
-                <Filter className="h-5 w-5 text-[#D4AF37] mr-2" />
+                <Filter className="h-5 w-5 text-[#087BEB] mr-2" />
                 <h3 className="text-xl font-bold text-white">Filter Options</h3>
               </div>
               <button
                 onClick={() => setShowFilterModal(false)}
-                className="text-gray-400 hover:text-white rounded-full hover:bg-[#D4AF37] bg-opacity-20 p-1 transition-colors"
+                className="text-gray-400 hover:text-white rounded-full hover:bg-[#087BEB] bg-opacity-20 p-1 transition-colors"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -1871,7 +2029,7 @@ const Trainers: React.FC<TrainersProps> = ({
                     <select
                       value={selectedStatus}
                       onChange={(e) => setSelectedStatus(e.target.value)}
-                      className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] appearance-none"
+                      className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-[#1E3A5F] appearance-none"
                     >
                       <option value="All Status">All Status</option>
                       <option value="Active">Active</option>
@@ -1890,14 +2048,14 @@ const Trainers: React.FC<TrainersProps> = ({
                 {selectedBranch === 'All Branches' && (
                   <div>
                     <h4 className="text-white font-medium mb-3 flex items-center">
-                      <span className="w-3 h-3 rounded-full mr-2 bg-[#D4AF37]"></span>
+                      <span className="w-3 h-3 rounded-full mr-2 bg-[#087BEB]"></span>
                       Branch
                     </h4>
                     <div className="relative">
                       <select
                         value={selectedBranch}
                         onChange={(e) => setSelectedBranchState(e.target.value)}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] appearance-none"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-[#1E3A5F] appearance-none"
                       >
                         <option value="All Branches">All Branches</option>
                         {branches.map((branch) => (
@@ -1917,14 +2075,14 @@ const Trainers: React.FC<TrainersProps> = ({
                 {activeTab === 'staff' && (
                   <div className="mt-5">
                     <h4 className="text-white font-medium mb-3 flex items-center">
-                      <span className="w-3 h-3 rounded-full mr-2 bg-[#D4AF37]"></span>
+                      <span className="w-3 h-3 rounded-full mr-2 bg-[#087BEB]"></span>
                       Role
                     </h4>
                     <div className="relative">
                       <select
                         value={selectedRole}
                         onChange={(e) => setSelectedRole(e.target.value)}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] appearance-none"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-[#1E3A5F] appearance-none"
                       >
                         {['All Roles', 'Admin', 'Manager', 'Receptionist'].map((role) => (
                           <option key={role} value={role}>{role}</option>
@@ -1943,14 +2101,14 @@ const Trainers: React.FC<TrainersProps> = ({
                 {activeTab === 'trainers' && (
                   <div className="mt-5">
                     <h4 className="text-white font-medium mb-3 flex items-center">
-                      <span className="w-3 h-3 rounded-full mr-2 bg-[#D4AF37]"></span>
+                      <span className="w-3 h-3 rounded-full mr-2 bg-[#087BEB]"></span>
                       Specialty
                     </h4>
                     <div className="relative">
                       <select
                         value={selectedSpecialty}
                         onChange={(e) => setSelectedSpecialty(e.target.value)}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] appearance-none"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-[#1E3A5F] appearance-none"
                       >
                         {['All Specialties', 'Strength Training', 'Yoga & Pilates', 'CrossFit & HIIT', 'Cardio & Dance'].map((specialty) => (
                           <option key={specialty} value={specialty}>{specialty}</option>
@@ -1969,14 +2127,14 @@ const Trainers: React.FC<TrainersProps> = ({
                 {activeTab === 'trainers' && (
                   <div className="mt-5">
                     <h4 className="text-white font-medium mb-3 flex items-center">
-                      <span className="w-3 h-3 rounded-full mr-2 bg-[#D4AF37]"></span>
+                      <span className="w-3 h-3 rounded-full mr-2 bg-[#087BEB]"></span>
                       Experience Range
                     </h4>
                     <div className="relative">
                       <select
                         value={selectedExperienceRange}
                         onChange={(e) => setSelectedExperienceRange(e.target.value)}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] appearance-none"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-[#1E3A5F] appearance-none"
                       >
                         {['All Experience', '0-2 years', '3-5 years', '6+ years'].map((range) => (
                           <option key={range} value={range}>{range}</option>
@@ -1994,14 +2152,14 @@ const Trainers: React.FC<TrainersProps> = ({
                 {/* Availability Days Filter */}
                 <div className="mt-5">
                   <h4 className="text-white font-medium mb-3 flex items-center">
-                    <span className="w-3 h-3 rounded-full mr-2 bg-[#D4AF37]"></span>
+                    <span className="w-3 h-3 rounded-full mr-2 bg-[#087BEB]"></span>
                     Availability Days
                   </h4>
                   <div className="relative">
                     <select
                       value={selectedAvailabilityDays}
                       onChange={(e) => setSelectedAvailabilityDays(e.target.value)}
-                      className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-[#D4AF37] appearance-none"
+                      className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-[#1E3A5F] appearance-none"
                     >
                       {['All Days', 'Mon-Fri', 'Sat-Sun', 'Weekends Only'].map((days) => (
                         <option key={days} value={days}>{days}</option>
@@ -2016,7 +2174,7 @@ const Trainers: React.FC<TrainersProps> = ({
                 </div>
               </div>
 
-              <div className="mt-8 flex justify-end space-x-4 border-t border-[#D4AF37] border-opacity-30 pt-6">
+              <div className="mt-8 flex justify-end space-x-4 border-t border-[#1E3A5F] pt-6">
                 <button
                   onClick={() => {
                     // Reset all filters to default values
@@ -2031,7 +2189,7 @@ const Trainers: React.FC<TrainersProps> = ({
                     setToastType('success');
                     setShowToast(true);
                   }}
-                  className="px-6 py-2.5 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg hover:bg-[#2a2a2a] transition-all duration-200 shadow-md flex items-center justify-center"
+                  className="px-6 py-2.5 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg hover:bg-[#0B1422] transition-all duration-200 shadow-md flex items-center justify-center"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -2040,7 +2198,7 @@ const Trainers: React.FC<TrainersProps> = ({
                 </button>
                 <button
                   onClick={() => setShowFilterModal(false)}
-                  className="px-8 py-2.5 bg-[#D4AF37] text-black font-medium rounded-lg hover:bg-[#c9a02a] transition-all duration-200 shadow-md flex items-center justify-center"
+                  className="px-8 py-2.5 bg-gradient-to-r from-[#087BEB] to-[#FF6500] text-white font-semibold rounded-lg hover:from-[#0069D9] hover:to-[#F04B00] transition-all duration-200 shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -2060,7 +2218,7 @@ const Trainers: React.FC<TrainersProps> = ({
             // Loading state
             <div className="col-span-full flex items-center justify-center py-12">
               <div className="text-center">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#D4AF37] mx-auto mb-4"></div>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#1E3A5F] mx-auto mb-4"></div>
                 <p className="text-gray-400">{isPreloadingData ? 'Loading data for seamless experience...' : 'Loading trainers...'}</p>
               </div>
             </div>
@@ -2081,16 +2239,20 @@ const Trainers: React.FC<TrainersProps> = ({
           ) : (
             // Trainers grid
             filteredTrainers.map((trainer) => (
-              <div key={trainer.id} className="bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-30 p-6 hover:bg-[#242424] transition-colors duration-200">
+              <div key={trainer.id} className="bg-[#151515] rounded-xl shadow-sm border border-[#1E3A5F] p-6 hover:bg-[#0B1422] transition-colors duration-200">
                 <div className="flex items-center space-x-4 mb-4">
-                  <div className="w-16 h-16 bg-[#D4AF37] rounded-full flex items-center justify-center">
-                    <span className="text-black font-bold text-xl">{trainer.avatar}</span>
+                  <div className="w-16 h-16 bg-[#087BEB] rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold text-xl">{trainer.avatar}</span>
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
                       <h3 className="text-lg font-semibold text-white">{trainer.name}</h3>
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(trainer.status)}`}>
-                        {trainer.status}
+                      <span
+                        className={trainer.status?.toLowerCase() === 'active'
+                          ? 'inline-flex items-center gap-1.5 px-5 py-2 rounded-full border border-[#087BEB] bg-[#087BEB]/10 text-[#00A6FF] text-sm font-semibold'
+                          : `px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(trainer.status)}`}
+                      >
+                        {trainer.status?.toLowerCase() === 'active' ? '✓ Active' : trainer.status}
                       </span>
                     </div>
                     <p className="text-gray-400 text-sm">{trainer.specialty}</p>
@@ -2118,18 +2280,18 @@ const Trainers: React.FC<TrainersProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-4 border-t border-[#D4AF37] border-opacity-30">
+                <div className="flex items-center justify-between pt-4 border-t border-[#1E3A5F]">
                   <div className="flex items-center space-x-2">
                     <button
                       onClick={() => openTrainerModal(trainer)}
-                      className="p-2 text-gray-400 hover:text-[#D4AF37] hover:bg-[#242424] rounded-lg transition-colors duration-200"
+                      className="p-2 text-gray-400 hover:text-[#087BEB] hover:bg-[#0B1422] rounded-lg transition-colors duration-200"
                       title="View Details"
                     >
                       <Eye className="h-4 w-4" />
                     </button>
                     <button
                       onClick={() => openEditModal(trainer)}
-                      className="p-2 text-gray-400 hover:text-[#D4AF37] hover:bg-[#242424] rounded-lg transition-colors duration-200"
+                      className="p-2 text-gray-400 hover:text-[#087BEB] hover:bg-[#0B1422] rounded-lg transition-colors duration-200"
                       title="Edit"
                     >
                       <Edit className="h-4 w-4" />
@@ -2140,7 +2302,7 @@ const Trainers: React.FC<TrainersProps> = ({
                       setSelectedTrainer(trainer);
                       setShowScheduleModal(true);
                     }}
-                    className="text-[#D4AF37] hover:text-[#6AB732] font-medium text-sm flex items-center"
+                    className="text-[#087BEB] hover:text-[#6AB732] font-medium text-sm flex items-center"
                   >
                     <Calendar className="h-4 w-4 mr-1" />
                     View Schedule
@@ -2159,7 +2321,7 @@ const Trainers: React.FC<TrainersProps> = ({
             // Loading state
             <div className="col-span-full flex items-center justify-center py-12">
               <div className="text-center">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#D4AF37] mx-auto mb-4"></div>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#1E3A5F] mx-auto mb-4"></div>
                 <p className="text-gray-400">{isPreloadingData ? 'Loading data for seamless experience...' : 'Loading staff members...'}</p>
               </div>
             </div>
@@ -2174,10 +2336,10 @@ const Trainers: React.FC<TrainersProps> = ({
           ) : (
             // Staff grid
             filteredStaff.map((staffMember) => (
-              <div key={staffMember.id} className="bg-[#1a1a1a] rounded-xl shadow-sm border border-[#D4AF37] border-opacity-30 p-6 hover:bg-[#242424] transition-colors duration-200">
+              <div key={staffMember.id} className="bg-[#151515] rounded-xl shadow-sm border border-[#1E3A5F] p-6 hover:bg-[#0B1422] transition-colors duration-200">
                 <div className="flex items-center space-x-4 mb-4">
-                  <div className="w-16 h-16 bg-[#D4AF37] rounded-full flex items-center justify-center">
-                    <span className="text-black font-bold text-xl">{staffMember.avatar}</span>
+                  <div className="w-16 h-16 bg-[#087BEB] rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold text-xl">{staffMember.avatar}</span>
                   </div>
                   <div className="flex-1">
                     <h3 className="text-lg font-semibold text-white">{staffMember.name}</h3>
@@ -2213,18 +2375,18 @@ const Trainers: React.FC<TrainersProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-4 border-t border-[#D4AF37] border-opacity-30">
+                <div className="flex items-center justify-between pt-4 border-t border-[#1E3A5F]">
                   <div className="flex items-center space-x-2">
                     <button
                       onClick={() => openStaffModal(staffMember)}
-                      className="p-2 text-gray-400 hover:text-[#D4AF37] hover:bg-[#242424] rounded-lg transition-colors duration-200"
+                      className="p-2 text-gray-400 hover:text-[#087BEB] hover:bg-[#0B1422] rounded-lg transition-colors duration-200"
                       title="View Details"
                     >
                       <Eye className="h-4 w-4" />
                     </button>
                     <button
                       onClick={() => openEditStaffModal(staffMember)}
-                      className="p-2 text-gray-400 hover:text-[#D4AF37] hover:bg-[#242424] rounded-lg transition-colors duration-200"
+                      className="p-2 text-gray-400 hover:text-[#087BEB] hover:bg-[#0B1422] rounded-lg transition-colors duration-200"
                       title="Edit"
                     >
                       <Edit className="h-4 w-4" />
@@ -2239,252 +2401,142 @@ const Trainers: React.FC<TrainersProps> = ({
 
       {/* Add New Trainer Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4">
-          <div className="bg-[#1a1a1a] rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[#D4AF37] border-opacity-30">
-            <div className="p-6 border-b border-[#D4AF37] border-opacity-30">
-              <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-white">Add New Trainer</h2>
-                <button
-                  onClick={() => setShowAddModal(false)}
-                  className="text-gray-400 hover:text-gray-300 text-2xl"
-                >
-                  ×
-                </button>
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-[#0B1422] rounded-2xl shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-[#1E3A5F]">
+            <div className="px-6 py-5 border-b border-[#1E3A5F] bg-gradient-to-r from-[#111D30] via-[#101827] to-[#21170F] flex items-center justify-between shrink-0">
+              <div>
+                <h2 className="text-xl font-bold text-white">Add New Trainer</h2>
+                <p className="text-xs text-gray-400 mt-1">Enter personal details and professional information</p>
               </div>
+              <button
+                onClick={() => setShowAddModal(false)}
+                className="text-gray-400 hover:text-white hover:bg-white/5 rounded-lg p-2 text-2xl leading-none transition-colors"
+              >
+                ×
+              </button>
             </div>
 
-            <div className="p-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="p-5 md:p-6 overflow-y-auto">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 {/* Personal Information */}
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                    <User className="h-5 w-5 mr-2 text-[#D4AF37]" />
-                    Personal Information
-                  </h3>
+                <section className="rounded-xl border border-[#1E3A5F] bg-[#101B2D] p-5">
+                  <div className="flex items-center gap-3 mb-5 pb-3 border-b border-[#26364B]">
+                    <div className="h-9 w-9 rounded-lg bg-[#087BEB]/15 flex items-center justify-center">
+                      <User className="h-5 w-5 text-[#168BFF]" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-semibold text-white">Personal Information</h3>
+                      <p className="text-xs text-gray-500">Basic contact and profile details</p>
+                    </div>
+                  </div>
                   <div className="space-y-4">
                     <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-1">Full Name *</label>
-                      <input
-                        type="text"
-                        name="name"
-                        value={newTrainer.name}
-                        onChange={handleInputChange}
-                        placeholder="Enter full name"
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
-                        required
-                      />
+                      <label className="text-gray-300 text-xs font-medium mb-2">Full Name <span className="text-[#FF8A00]">*</span></label>
+                      <input type="text" name="name" value={newTrainer.name} onChange={handleInputChange} placeholder="Enter full name" className="w-full px-4 py-3 bg-[#080D18] text-white placeholder:text-gray-500 border border-[#26364B] rounded-lg focus:ring-2 focus:ring-[#087BEB]/50 focus:border-[#087BEB] outline-none transition-colors" required />
                     </div>
-
                     <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-1">Email Address</label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={newTrainer.email}
-                        onChange={handleInputChange}
-                        placeholder="Enter email address (optional)"
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
-                      />
+                      <label className="text-gray-300 text-xs font-medium mb-2">Email Address</label>
+                      <input type="email" name="email" value={newTrainer.email} onChange={handleInputChange} placeholder="Enter email address (optional)" className="w-full px-4 py-3 bg-[#080D18] text-white placeholder:text-gray-500 border border-[#26364B] rounded-lg focus:ring-2 focus:ring-[#087BEB]/50 focus:border-[#087BEB] outline-none transition-colors" />
                     </div>
-
                     <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-1">Phone Number *</label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        value={newTrainer.phone}
-                        onChange={handleInputChange}
-                        placeholder="Enter 10-digit phone number"
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
-                        required
-                      />
+                      <label className="text-gray-300 text-xs font-medium mb-2">Phone Number <span className="text-[#FF8A00]">*</span></label>
+                      <input type="tel" name="phone" value={newTrainer.phone} onChange={handleInputChange} placeholder="Enter 10-digit phone number" className="w-full px-4 py-3 bg-[#080D18] text-white placeholder:text-gray-500 border border-[#26364B] rounded-lg focus:ring-2 focus:ring-[#087BEB]/50 focus:border-[#087BEB] outline-none transition-colors" required />
                     </div>
-
                     <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-1">Date of Birth</label>
-                      <CustomCalendar
-                        value={newTrainer.dob}
-                        onChange={(date) => handleInputChange({ target: { name: 'dob', value: date } } as any)}
-                        placeholder="Select date of birth"
-                      />
+                      <label className="text-gray-300 text-xs font-medium mb-2">Date of Birth</label>
+                      <CustomCalendar value={newTrainer.dob} onChange={(date) => handleInputChange({ target: { name: 'dob', value: date } } as any)} placeholder="Select date of birth" />
                     </div>
-
                     <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-1">Gender *</label>
-                      <select
-                        name="gender"
-                        value={newTrainer.gender}
-                        onChange={handleInputChange}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
-                        required
-                      >
-                        <option value="Male">Male</option>
-                        <option value="Female">Female</option>
-                        <option value="Other">Other</option>
+                      <label className="text-gray-300 text-xs font-medium mb-2">Gender <span className="text-[#FF8A00]">*</span></label>
+                      <select name="gender" value={newTrainer.gender} onChange={handleInputChange} className="w-full px-4 py-3 bg-[#080D18] text-white border border-[#26364B] rounded-lg focus:ring-2 focus:ring-[#087BEB]/50 focus:border-[#087BEB] outline-none" required>
+                        <option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option>
                       </select>
                     </div>
-
-                    {/* Branch Selection - Hidden when only one branch */}
                     {branches.length > 1 && (
                       <div className="flex flex-col">
-                        <label className="text-gray-400 text-sm mb-1">Branch *</label>
-                        <select
-                          name="branch"
-                          value={newTrainer.branch}
-                          onChange={handleInputChange}
-                          className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
-                          required
-                        >
+                        <label className="text-gray-300 text-xs font-medium mb-2">Branch <span className="text-[#FF8A00]">*</span></label>
+                        <select name="branch" value={newTrainer.branch} onChange={handleInputChange} className="w-full px-4 py-3 bg-[#080D18] text-white border border-[#26364B] rounded-lg focus:ring-2 focus:ring-[#087BEB]/50 focus:border-[#087BEB] outline-none" required>
                           {(() => {
                             console.log('Rendering branch dropdown. isLoadingBranches:', isLoadingBranches, 'branches:', branches, 'branches.length:', branches.length);
-
-                            if (isLoadingBranches) {
-                              return <option value="">Loading branches...</option>;
-                            } else if (branches.length > 0) {
-                              return branches.map((branch) => (
-                                <option key={branch.id} value={branch.name}>{branch.name}</option>
-                              ));
-                            } else {
-                              return <option value="">No branches available</option>;
-                            }
+                            if (isLoadingBranches) return <option value="">Loading branches...</option>;
+                            if (branches.length > 0) return branches.map((branch) => <option key={branch.id} value={branch.name}>{branch.name}</option>);
+                            return <option value="">No branches available</option>;
                           })()}
                         </select>
                       </div>
                     )}
-                    {/* Hidden input to maintain branch value when dropdown is hidden */}
-                    {branches.length === 1 && (
-                      <input type="hidden" name="branch" value={newTrainer.branch} />
-                    )}
+                    {branches.length === 1 && <input type="hidden" name="branch" value={newTrainer.branch} />}
                   </div>
-                </div>
+                </section>
 
                 {/* Professional Information */}
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                    <Award className="h-5 w-5 mr-2 text-[#D4AF37]" />
-                    Professional Details
-                  </h3>
-                  <div className="space-y-4">
-                    <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-1">Specialty *</label>
-                      <select
-                        name="specialty"
-                        value={newTrainer.specialty}
-                        onChange={handleInputChange}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
-                        required
-                      >
-                        <option value="Strength Training">Strength Training</option>
-                        <option value="Yoga & Pilates">Yoga & Pilates</option>
-                        <option value="CrossFit & HIIT">CrossFit & HIIT</option>
-                        <option value="Cardio & Dance">Cardio & Dance</option>
-                        <option value="Nutrition">Nutrition</option>
-                      </select>
+                <section className="rounded-xl border border-[#26364B] bg-[#101827] p-5">
+                  <div className="flex items-center gap-3 mb-5 pb-3 border-b border-[#26364B]">
+                    <div className="h-9 w-9 rounded-lg bg-[#FF6500]/15 flex items-center justify-center">
+                      <Award className="h-5 w-5 text-[#FF8A00]" />
                     </div>
-
-                    <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-1">Experience (Years)</label>
-                      <input
-                        type="text"
-                        name="experience"
-                        value={newTrainer.experience}
-                        onChange={handleInputChange}
-                        placeholder="Enter years of experience"
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
-                      />
-                    </div>
-
-                    <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-1">Certifications</label>
-                      <input
-                        type="text"
-                        name="certifications"
-                        value={newTrainer.certifications}
-                        onChange={handleInputChange}
-                        placeholder="Enter certifications (comma separated, optional)"
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
-                      />
-                    </div>
-
-                    <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-3">Availability</label>
-                      <div className="bg-[#242424] border border-[#D4AF37] border-opacity-30 rounded-lg p-4">
-                        <div className="space-y-3">
-                          {Object.entries(newTrainer.availability).map(([day, dayValue]) => (
-                            <div key={day} className="flex flex-wrap items-center gap-3">
-                              <label className="flex items-center w-[120px] cursor-pointer text-gray-300 hover:text-white">
-                                <input
-                                  type="checkbox"
-                                  checked={dayValue.selected}
-                                  onChange={(e) => handleTrainerAvailabilityChange(day, 'selected', e.target.checked)}
-                                  className="rounded text-[#D4AF37] h-4 w-4 focus:ring-[#D4AF37] focus:ring-offset-gray-800 mr-2"
-                                />
-                                {day.charAt(0).toUpperCase() + day.slice(1)}
-                              </label>
-                              {dayValue.selected && (
-                                <div className="flex items-center space-x-2">
-                                  <select
-                                    value={dayValue.startTime}
-                                    onChange={(e) => handleTrainerAvailabilityChange(day, 'startTime', e.target.value)}
-                                    className="px-3 py-1.5 bg-[#1a1a1a] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent text-sm"
-                                  >
-                                    {Array.from({ length: 24 }).map((_, i) => (
-                                      <option key={`start-${i}`} value={`${i.toString().padStart(2, '0')}:00`}>
-                                        {`${i.toString().padStart(2, '0')}:00`}
-                                      </option>
-                                    ))}
-                                  </select>
-                                  <span className="text-gray-400">to</span>
-                                  <select
-                                    value={dayValue.endTime}
-                                    onChange={(e) => handleTrainerAvailabilityChange(day, 'endTime', e.target.value)}
-                                    className="px-3 py-1.5 bg-[#1a1a1a] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent text-sm"
-                                  >
-                                    {Array.from({ length: 24 }).map((_, i) => (
-                                      <option key={`end-${i}`} value={`${i.toString().padStart(2, '0')}:00`}>
-                                        {`${i.toString().padStart(2, '0')}:00`}
-                                      </option>
-                                    ))}
-                                  </select>
-                                </div>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                        <div className="mt-3 text-xs text-gray-400">
-                          Select days and set working hours for trainer availability
-                        </div>
-                      </div>
+                    <div>
+                      <h3 className="text-sm font-semibold text-white">Professional Details</h3>
+                      <p className="text-xs text-gray-500">Training expertise and working schedule</p>
                     </div>
                   </div>
-                </div>
+                  <div className="space-y-4">
+                    <div className="flex flex-col">
+                      <label className="text-gray-300 text-xs font-medium mb-2">Specialty <span className="text-[#FF8A00]">*</span></label>
+                      <select name="specialty" value={newTrainer.specialty} onChange={handleInputChange} className="w-full px-4 py-3 bg-[#080D18] text-white border border-[#26364B] rounded-lg focus:ring-2 focus:ring-[#087BEB]/50 focus:border-[#087BEB] outline-none" required>
+                        <option value="Strength Training">Strength Training</option><option value="Yoga & Pilates">Yoga & Pilates</option><option value="CrossFit & HIIT">CrossFit & HIIT</option><option value="Cardio & Dance">Cardio & Dance</option><option value="Nutrition">Nutrition</option>
+                      </select>
+                    </div>
+                    <div className="flex flex-col">
+                      <label className="text-gray-300 text-xs font-medium mb-2">Experience (Years)</label>
+                      <input type="text" name="experience" value={newTrainer.experience} onChange={handleInputChange} placeholder="Enter years of experience" className="w-full px-4 py-3 bg-[#080D18] text-white placeholder:text-gray-500 border border-[#26364B] rounded-lg focus:ring-2 focus:ring-[#087BEB]/50 focus:border-[#087BEB] outline-none transition-colors" />
+                    </div>
+                    <div className="flex flex-col">
+                      <label className="text-gray-300 text-xs font-medium mb-2">Certifications</label>
+                      <input type="text" name="certifications" value={newTrainer.certifications} onChange={handleInputChange} placeholder="Enter certifications (comma separated, optional)" className="w-full px-4 py-3 bg-[#080D18] text-white placeholder:text-gray-500 border border-[#26364B] rounded-lg focus:ring-2 focus:ring-[#087BEB]/50 focus:border-[#087BEB] outline-none transition-colors" />
+                    </div>
+                    <div>
+                      <div className="flex items-center justify-between mb-2">
+                        <label className="text-gray-300 text-xs font-medium">Availability</label>
+                        <span className="text-[10px] text-gray-500">Select working days</span>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {Object.entries(newTrainer.availability).map(([day, dayValue]) => (
+                          <div key={day} className={`rounded-lg border p-3 transition-colors ${dayValue.selected ? 'border-[#087BEB]/60 bg-[#087BEB]/10' : 'border-[#26364B] bg-[#080D18]'}`}>
+                            <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-200">
+                              <input type="checkbox" checked={dayValue.selected} onChange={(e) => handleTrainerAvailabilityChange(day, 'selected', e.target.checked)} className="h-4 w-4 rounded accent-[#087BEB]" />
+                              <span className="font-medium">{day.charAt(0).toUpperCase() + day.slice(1)}</span>
+                              {dayValue.selected && <span className="ml-auto text-[10px] text-[#168BFF]">Selected</span>}
+                            </label>
+                            {dayValue.selected && (
+                              <div className="mt-3 flex items-center gap-2">
+                                <select value={dayValue.startTime} onChange={(e) => handleTrainerAvailabilityChange(day, 'startTime', e.target.value)} className="min-w-0 flex-1 px-2 py-2 bg-[#111D30] text-white border border-[#26364B] rounded-md text-xs focus:border-[#087BEB] outline-none">
+                                  {Array.from({ length: 24 }).map((_, i) => <option key={`start-${i}`} value={`${i.toString().padStart(2, '0')}:00`}>{`${i.toString().padStart(2, '0')}:00`}</option>)}
+                                </select>
+                                <span className="text-[10px] text-gray-500">to</span>
+                                <select value={dayValue.endTime} onChange={(e) => handleTrainerAvailabilityChange(day, 'endTime', e.target.value)} className="min-w-0 flex-1 px-2 py-2 bg-[#111D30] text-white border border-[#26364B] rounded-md text-xs focus:border-[#087BEB] outline-none">
+                                  {Array.from({ length: 24 }).map((_, i) => <option key={`end-${i}`} value={`${i.toString().padStart(2, '0')}:00`}>{`${i.toString().padStart(2, '0')}:00`}</option>)}
+                                </select>
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                      <p className="text-[11px] text-gray-500 mt-3">Choose the days the trainer is available and set the working hours for each day.</p>
+                    </div>
+                  </div>
+                </section>
               </div>
+            </div>
 
-              <div className="mt-8 flex justify-end space-x-4">
-                <button
-                  onClick={() => setShowAddModal(false)}
-                  className="px-6 py-3 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-800 transition-colors duration-200"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleAddTrainer}
-                  disabled={isSavingTrainer}
-                  className={`px-6 py-3 rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 font-medium
+            <div className="px-6 py-4 border-t border-[#1E3A5F] bg-[#0B1422] flex justify-end space-x-4 shrink-0">
+              <button onClick={() => setShowAddModal(false)} className="px-6 py-3 bg-[#111827] border border-[#1E3A5F] text-gray-300 rounded-lg hover:border-[#087BEB] hover:text-white hover:bg-[#172235] transition-all duration-200">Cancel</button>
+              <button onClick={handleAddTrainer} disabled={isSavingTrainer} className={`px-6 py-3 rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 font-medium
                     ${isSavingTrainer
-                      ? 'bg-[#D4AF37]/70 text-black cursor-not-allowed opacity-70'
-                      : 'bg-[#D4AF37] hover:bg-[#6AB732] hover:scale-105 text-black'}`}
-                >
-                  {isSavingTrainer ? (
-                    <>
-                      <div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-black"></div>
-                      <span>Adding...</span>
-                    </>
-                  ) : (
-                    <span>Add Trainer</span>
-                  )}
-                </button>
-              </div>
+                      ? 'bg-gradient-to-r from-[#087BEB]/70 to-[#FF6500]/70 text-white cursor-not-allowed opacity-70'
+                      : 'bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:brightness-110 hover:scale-[1.02] text-white shadow-lg shadow-[#087BEB]/10'}`}>
+                {isSavingTrainer ? <><div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-black"></div><span>Adding...</span></> : <span>Add Trainer</span>}
+              </button>
             </div>
           </div>
         </div>
@@ -2492,13 +2544,13 @@ const Trainers: React.FC<TrainersProps> = ({
 
       {/* Trainer Detail Modal */}
       {showModal && selectedTrainer && (
-        <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4">
-          <div className="bg-[#1a1a1a] rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[#D4AF37] border-opacity-30">
-            <div className="p-6 border-b border-[#D4AF37] border-opacity-30">
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-[#151515] rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[#1E3A5F]">
+            <div className="p-6 border-b border-[#1E3A5F]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">
-                  <div className="w-20 h-20 bg-[#D4AF37] rounded-full flex items-center justify-center">
-                    <span className="text-black font-bold text-2xl">{selectedTrainer.avatar}</span>
+                  <div className="w-20 h-20 bg-[#087BEB] rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold text-2xl">{selectedTrainer.avatar}</span>
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center">
@@ -2524,7 +2576,7 @@ const Trainers: React.FC<TrainersProps> = ({
                 {/* Personal Information */}
                 <div>
                   <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                    <User className="h-5 w-5 mr-2 text-[#D4AF37]" />
+                    <User className="h-5 w-5 mr-2 text-[#087BEB]" />
                     Personal Information
                   </h3>
                   <div className="space-y-4">
@@ -2562,7 +2614,7 @@ const Trainers: React.FC<TrainersProps> = ({
                 {/* Professional Information */}
                 <div>
                   <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                    <Award className="h-5 w-5 mr-2 text-[#D4AF37]" />
+                    <Award className="h-5 w-5 mr-2 text-[#087BEB]" />
                     Professional Details
                   </h3>
                   <div className="space-y-4">
@@ -2578,7 +2630,7 @@ const Trainers: React.FC<TrainersProps> = ({
                       <span className="text-gray-400 text-sm">Certifications:</span>
                       <div className="mt-2 flex flex-wrap gap-2">
                         {selectedTrainer.certifications.map((cert: string, index: number) => (
-                          <span key={index} className="px-3 py-1 bg-[#242424] text-[#D4AF37] border border-[#D4AF37] rounded-full text-sm">
+                          <span key={index} className="px-3 py-1 bg-[#0B1422] text-[#087BEB] border border-[#1E3A5F] rounded-full text-sm">
                             {cert}
                           </span>
                         ))}
@@ -2592,8 +2644,8 @@ const Trainers: React.FC<TrainersProps> = ({
                       <span className="text-gray-400 text-sm">Availability:</span>
                       <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {selectedTrainer.availability.split(', ').map((timeSlot: string, index: number) => (
-                          <div key={index} className="flex items-center space-x-2 bg-[#242424] px-3 py-2 rounded-lg border border-[#D4AF37] border-opacity-30">
-                            <span className="text-[#D4AF37] font-medium">{timeSlot.split(': ')[0]}</span>
+                          <div key={index} className="flex items-center space-x-2 bg-[#0B1422] px-3 py-2 rounded-lg border border-[#1E3A5F]">
+                            <span className="text-[#087BEB] font-medium">{timeSlot.split(': ')[0]}</span>
                             <span className="text-gray-400">•</span>
                             <span className="text-white">{timeSlot.split(': ')[1]}</span>
                           </div>
@@ -2625,9 +2677,9 @@ const Trainers: React.FC<TrainersProps> = ({
 
       {/* Edit Trainer Modal */}
       {showEditModal && editTrainer && (
-        <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4">
-          <div className="bg-[#1a1a1a] rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[#D4AF37] border-opacity-30">
-            <div className="p-6 border-b border-[#D4AF37] border-opacity-30">
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-[#151515] rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[#1E3A5F]">
+            <div className="p-6 border-b border-[#1E3A5F]">
               <div className="flex items-center justify-between">
                 <h2 className="text-2xl font-bold text-white">Edit Trainer</h2>
                 <button
@@ -2644,7 +2696,7 @@ const Trainers: React.FC<TrainersProps> = ({
                 {/* Personal Information */}
                 <div>
                   <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                    <User className="h-5 w-5 mr-2 text-[#D4AF37]" />
+                    <User className="h-5 w-5 mr-2 text-[#087BEB]" />
                     Personal Information
                   </h3>
                   <div className="space-y-4">
@@ -2654,7 +2706,7 @@ const Trainers: React.FC<TrainersProps> = ({
                         type="text"
                         value={editTrainer.name || ''}
                         onChange={(e) => setEditTrainer({ ...editTrainer, name: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                       />
                     </div>
 
@@ -2664,7 +2716,7 @@ const Trainers: React.FC<TrainersProps> = ({
                         type="email"
                         value={editTrainer.email || ''}
                         onChange={(e) => setEditTrainer({ ...editTrainer, email: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                       />
                     </div>
 
@@ -2674,7 +2726,7 @@ const Trainers: React.FC<TrainersProps> = ({
                         type="tel"
                         value={editTrainer.phone || ''}
                         onChange={(e) => setEditTrainer({ ...editTrainer, phone: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                       />
                     </div>
 
@@ -2692,7 +2744,7 @@ const Trainers: React.FC<TrainersProps> = ({
                       <select
                         value={editTrainer.gender || 'Male'}
                         onChange={(e) => setEditTrainer({ ...editTrainer, gender: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                       >
                         <option value="Male">Male</option>
                         <option value="Female">Female</option>
@@ -2714,7 +2766,7 @@ const Trainers: React.FC<TrainersProps> = ({
                             branch: selectedBranch ? selectedBranch.name : ''
                           });
                         }}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                         required
                       >
                         <option value="">Select a branch</option>
@@ -2736,7 +2788,7 @@ const Trainers: React.FC<TrainersProps> = ({
                 {/* Professional Information */}
                 <div>
                   <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                    <Award className="h-5 w-5 mr-2 text-[#D4AF37]" />
+                    <Award className="h-5 w-5 mr-2 text-[#087BEB]" />
                     Professional Details
                   </h3>
                   <div className="space-y-4">
@@ -2745,7 +2797,7 @@ const Trainers: React.FC<TrainersProps> = ({
                       <select
                         value={editTrainer.specialty}
                         onChange={(e) => setEditTrainer({ ...editTrainer, specialty: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                         required
                       >
                         <option value="Strength Training">Strength Training</option>
@@ -2762,7 +2814,7 @@ const Trainers: React.FC<TrainersProps> = ({
                         type="text"
                         value={editTrainer.experience}
                         onChange={(e) => setEditTrainer({ ...editTrainer, experience: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                         required
                       />
                     </div>
@@ -2774,13 +2826,13 @@ const Trainers: React.FC<TrainersProps> = ({
                         value={editTrainer.certifications ? editTrainer.certifications.join(', ') : ''}
                         onChange={(e) => setEditTrainer({ ...editTrainer, certifications: e.target.value.split(', ') })}
                         placeholder="Enter certifications (comma separated)"
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                       />
                     </div>
 
                     <div className="flex flex-col">
                       <label className="text-gray-400 text-sm mb-3">Availability *</label>
-                      <div className="bg-[#242424] border border-[#D4AF37] border-opacity-30 rounded-lg p-4">
+                      <div className="bg-[#0B1422] border border-[#1E3A5F] rounded-lg p-4">
                         <div className="space-y-3">
                           {Object.entries(editTrainer.availabilityObj || parseAvailability(editTrainer.availability as string)).map(([day, dayValue]: [string, any]) => (
                             <div key={day} className="flex flex-wrap items-center gap-3">
@@ -2802,7 +2854,7 @@ const Trainers: React.FC<TrainersProps> = ({
                                       availability: formatAvailability(updatedAvailability)
                                     });
                                   }}
-                                  className="rounded text-[#D4AF37] h-4 w-4 focus:ring-[#D4AF37] focus:ring-offset-gray-800 mr-2"
+                                  className="rounded text-[#087BEB] h-4 w-4 focus:ring-[#087BEB] focus:ring-offset-gray-800 mr-2"
                                 />
                                 {day.charAt(0).toUpperCase() + day.slice(1)}
                               </label>
@@ -2824,7 +2876,7 @@ const Trainers: React.FC<TrainersProps> = ({
                                         availability: formatAvailability(updatedAvailability)
                                       });
                                     }}
-                                    className="px-3 py-1.5 bg-[#1a1a1a] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent text-sm"
+                                    className="px-3 py-1.5 bg-[#151515] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent text-sm"
                                   >
                                     {Array.from({ length: 24 }).map((_, i) => (
                                       <option key={`start-${i}`} value={`${i.toString().padStart(2, '0')}:00`}>
@@ -2849,7 +2901,7 @@ const Trainers: React.FC<TrainersProps> = ({
                                         availability: formatAvailability(updatedAvailability)
                                       });
                                     }}
-                                    className="px-3 py-1.5 bg-[#1a1a1a] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent text-sm"
+                                    className="px-3 py-1.5 bg-[#151515] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent text-sm"
                                   >
                                     {Array.from({ length: 24 }).map((_, i) => (
                                       <option key={`end-${i}`} value={`${i.toString().padStart(2, '0')}:00`}>
@@ -2873,7 +2925,7 @@ const Trainers: React.FC<TrainersProps> = ({
                       <select
                         value={editTrainer.status}
                         onChange={(e) => setEditTrainer({ ...editTrainer, status: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                       >
                         <option value="Active">Active</option>
                         <option value="OnLeave">On Leave</option>
@@ -2887,7 +2939,7 @@ const Trainers: React.FC<TrainersProps> = ({
               <div className="mt-8 flex justify-end space-x-4">
                 <button
                   onClick={() => setShowEditModal(false)}
-                  className="px-6 py-3 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-800 transition-colors duration-200"
+                  className="px-6 py-3 bg-[#111827] border border-[#1E3A5F] text-gray-300 rounded-lg hover:border-[#087BEB] hover:text-white hover:bg-[#172235] transition-all duration-200"
                   disabled={isSavingTrainerEdit}
                 >
                   Cancel
@@ -2895,9 +2947,9 @@ const Trainers: React.FC<TrainersProps> = ({
                 <button
                   onClick={handleEditTrainer}
                   disabled={isSavingTrainerEdit}
-                  className={`px-6 py-3 bg-[#D4AF37] text-black rounded-lg font-medium transition-all duration-200 flex items-center gap-2 ${isSavingTrainerEdit
-                      ? 'opacity-80 cursor-not-allowed transform scale-95'
-                      : 'hover:bg-[#c9a02a] hover:scale-105'
+                  className={`px-6 py-3 bg-gradient-to-r from-[#087BEB] to-[#FF6500] text-white rounded-lg font-medium transition-all duration-200 flex items-center gap-2 shadow-lg shadow-[#087BEB]/10 ${isSavingTrainerEdit
+                      ? 'opacity-70 cursor-not-allowed'
+                      : 'hover:brightness-110 hover:scale-[1.02]'
                     }`}
                 >
                   {isSavingTrainerEdit && (
@@ -2913,228 +2965,87 @@ const Trainers: React.FC<TrainersProps> = ({
 
       {/* Add Staff Modal */}
       {showAddStaffModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4">
-          <div className="bg-[#1a1a1a] rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[#D4AF37] border-opacity-30">
-            <div className="p-6 border-b border-[#D4AF37] border-opacity-30">
-              <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-white">Add New Staff</h2>
-                <button
-                  onClick={() => setShowAddStaffModal(false)}
-                  className="text-gray-400 hover:text-gray-300 text-2xl"
-                >
-                  ×
-                </button>
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-[#0B1422] rounded-2xl shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-[#1E3A5F]">
+            <div className="px-6 py-5 border-b border-[#1E3A5F] bg-gradient-to-r from-[#111D30] via-[#101827] to-[#21170F] flex items-center justify-between shrink-0">
+              <div>
+                <h2 className="text-xl font-bold text-white">Add New Staff</h2>
+                <p className="text-xs text-gray-400 mt-1">Enter personal details and staff role information</p>
               </div>
+              <button onClick={() => setShowAddStaffModal(false)} className="text-gray-400 hover:text-white hover:bg-white/5 rounded-lg p-2 text-2xl leading-none transition-colors">×</button>
             </div>
 
-            <div className="p-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="p-5 md:p-6 overflow-y-auto">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 {/* Personal Information */}
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                    <User className="h-5 w-5 mr-2 text-[#D4AF37]" />
-                    Personal Information
-                  </h3>
+                <section className="rounded-xl border border-[#1E3A5F] bg-[#101B2D] p-5">
+                  <div className="flex items-center gap-3 mb-5 pb-3 border-b border-[#26364B]">
+                    <div className="h-9 w-9 rounded-lg bg-[#087BEB]/15 flex items-center justify-center"><User className="h-5 w-5 text-[#168BFF]" /></div>
+                    <div><h3 className="text-sm font-semibold text-white">Personal Information</h3><p className="text-xs text-gray-500">Basic contact and profile details</p></div>
+                  </div>
                   <div className="space-y-4">
-                    <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-1">Full Name *</label>
-                      <input
-                        type="text"
-                        name="name"
-                        value={newStaff.name}
-                        onChange={handleStaffInputChange}
-                        placeholder="Enter full name"
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
-                        required
-                      />
-                    </div>
-
-                    <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-1">Email Address</label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={newStaff.email}
-                        onChange={handleStaffInputChange}
-                        placeholder="Enter email address (optional)"
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
-                      />
-                    </div>
-
-                    <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-1">Phone Number *</label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        value={newStaff.phone}
-                        onChange={handleStaffInputChange}
-                        placeholder="Enter 10-digit phone number"
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
-                        required
-                      />
-                    </div>
-
-                    <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-1">Date of Birth</label>
-                      <CustomCalendar
-                        value={newStaff.dob}
-                        onChange={(date) => handleStaffInputChange({ target: { name: 'dob', value: date } } as any)}
-                        placeholder="Select date of birth"
-                      />
-                    </div>
-
-                    <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-1">Gender *</label>
-                      <select
-                        name="gender"
-                        value={newStaff.gender}
-                        onChange={handleStaffInputChange}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
-                        required
-                      >
-                        <option value="Male">Male</option>
-                        <option value="Female">Female</option>
-                        <option value="Other">Other</option>
-                      </select>
-                    </div>
-
-                    {/* Branch Selection - Hidden when only one branch */}
+                    <div className="flex flex-col"><label className="text-gray-300 text-xs font-medium mb-2">Full Name <span className="text-[#FF8A00]">*</span></label><input type="text" name="name" value={newStaff.name} onChange={handleStaffInputChange} placeholder="Enter full name" className="w-full px-4 py-3 bg-[#080D18] text-white placeholder:text-gray-500 border border-[#26364B] rounded-lg focus:ring-2 focus:ring-[#087BEB]/50 focus:border-[#087BEB] outline-none transition-colors" required /></div>
+                    <div className="flex flex-col"><label className="text-gray-300 text-xs font-medium mb-2">Email Address</label><input type="email" name="email" value={newStaff.email} onChange={handleStaffInputChange} placeholder="Enter email address (optional)" className="w-full px-4 py-3 bg-[#080D18] text-white placeholder:text-gray-500 border border-[#26364B] rounded-lg focus:ring-2 focus:ring-[#087BEB]/50 focus:border-[#087BEB] outline-none transition-colors" /></div>
+                    <div className="flex flex-col"><label className="text-gray-300 text-xs font-medium mb-2">Phone Number <span className="text-[#FF8A00]">*</span></label><input type="tel" name="phone" value={newStaff.phone} onChange={handleStaffInputChange} placeholder="Enter 10-digit phone number" className="w-full px-4 py-3 bg-[#080D18] text-white placeholder:text-gray-500 border border-[#26364B] rounded-lg focus:ring-2 focus:ring-[#087BEB]/50 focus:border-[#087BEB] outline-none transition-colors" required /></div>
+                    <div className="flex flex-col"><label className="text-gray-300 text-xs font-medium mb-2">Date of Birth</label><CustomCalendar value={newStaff.dob} onChange={(date) => handleStaffInputChange({ target: { name: 'dob', value: date } } as any)} placeholder="Select date of birth" /></div>
+                    <div className="flex flex-col"><label className="text-gray-300 text-xs font-medium mb-2">Gender <span className="text-[#FF8A00]">*</span></label><select name="gender" value={newStaff.gender} onChange={handleStaffInputChange} className="w-full px-4 py-3 bg-[#080D18] text-white border border-[#26364B] rounded-lg focus:ring-2 focus:ring-[#087BEB]/50 focus:border-[#087BEB] outline-none" required><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
                     {branches.length > 1 && (
                       <div className="flex flex-col">
-                        <label className="text-gray-400 text-sm mb-1">Branch *</label>
-                        <select
-                          name="branch"
-                          value={newStaff.branch}
-                          onChange={handleStaffInputChange}
-                          className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
-                          required
-                        >
+                        <label className="text-gray-300 text-xs font-medium mb-2">Branch <span className="text-[#FF8A00]">*</span></label>
+                        <select name="branch" value={newStaff.branch} onChange={handleStaffInputChange} className="w-full px-4 py-3 bg-[#080D18] text-white border border-[#26364B] rounded-lg focus:ring-2 focus:ring-[#087BEB]/50 focus:border-[#087BEB] outline-none" required>
                           <option value="">Select a branch</option>
                           {(() => {
                             console.log('Rendering staff branch dropdown. isLoadingBranches:', isLoadingBranches, 'branches:', branches, 'branches.length:', branches.length);
-
-                            if (isLoadingBranches) {
-                              return <option value="" disabled>Loading branches...</option>;
-                            } else if (branches.length > 0) {
-                              return branches.map((branch) => (
-                                <option key={branch.id} value={branch.id}>{branch.name}</option>
-                              ));
-                            } else {
-                              return <option value="" disabled>No branches available</option>;
-                            }
+                            if (isLoadingBranches) return <option value="" disabled>Loading branches...</option>;
+                            if (branches.length > 0) return branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>);
+                            return <option value="" disabled>No branches available</option>;
                           })()}
                         </select>
                       </div>
                     )}
-                    {/* Hidden input to maintain branch value when dropdown is hidden */}
-                    {branches.length === 1 && (
-                      <input type="hidden" name="branch" value={branches[0].id} />
-                    )}
+                    {branches.length === 1 && <input type="hidden" name="branch" value={branches[0].id} />}
                   </div>
-                </div>
+                </section>
 
                 {/* Professional Information */}
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                    <Award className="h-5 w-5 mr-2 text-[#D4AF37]" />
-                    Professional Details
-                  </h3>
+                <section className="rounded-xl border border-[#26364B] bg-[#101827] p-5">
+                  <div className="flex items-center gap-3 mb-5 pb-3 border-b border-[#26364B]">
+                    <div className="h-9 w-9 rounded-lg bg-[#FF6500]/15 flex items-center justify-center"><Award className="h-5 w-5 text-[#FF8A00]" /></div>
+                    <div><h3 className="text-sm font-semibold text-white">Professional Details</h3><p className="text-xs text-gray-500">Role and weekly working schedule</p></div>
+                  </div>
                   <div className="space-y-4">
-                    <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-1">Role *</label>
-                      <select
-                        name="role"
-                        value={newStaff.role}
-                        onChange={handleStaffInputChange}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
-                        required
-                      >
-                        <option value="">Please select a role</option>
-                        <option value="Receptionist">Receptionist</option>
-                        <option value="Admin">Admin</option>
-                        <option value="Manager">Manager</option>
-                      </select>
-                    </div>
-
-                    <div className="flex flex-col">
-                      <label className="text-gray-400 text-sm mb-3">Availability</label>
-                      <div className="bg-[#242424] border border-[#D4AF37] border-opacity-30 rounded-lg p-4">
-                        <div className="space-y-3">
-                          {Object.entries(newStaff.availability).map(([day, dayValue]) => (
-                            <div key={day} className="flex flex-wrap items-center gap-3">
-                              <label className="flex items-center w-[120px] cursor-pointer text-gray-300 hover:text-white">
-                                <input
-                                  type="checkbox"
-                                  checked={dayValue.selected}
-                                  onChange={(e) => handleAvailabilityChange(day, 'selected', e.target.checked)}
-                                  className="rounded text-[#D4AF37] h-4 w-4 focus:ring-[#D4AF37] focus:ring-offset-gray-800 mr-2"
-                                />
-                                {day.charAt(0).toUpperCase() + day.slice(1)}
-                              </label>
-                              {dayValue.selected && (
-                                <div className="flex items-center space-x-2">
-                                  <select
-                                    value={dayValue.startTime}
-                                    onChange={(e) => handleAvailabilityChange(day, 'startTime', e.target.value)}
-                                    className="px-3 py-1.5 bg-[#1a1a1a] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent text-sm"
-                                  >
-                                    {Array.from({ length: 24 }).map((_, i) => (
-                                      <option key={`start-${i}`} value={`${i.toString().padStart(2, '0')}:00`}>
-                                        {`${i.toString().padStart(2, '0')}:00`}
-                                      </option>
-                                    ))}
-                                  </select>
-                                  <span className="text-gray-400">to</span>
-                                  <select
-                                    value={dayValue.endTime}
-                                    onChange={(e) => handleAvailabilityChange(day, 'endTime', e.target.value)}
-                                    className="px-3 py-1.5 bg-[#1a1a1a] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent text-sm"
-                                  >
-                                    {Array.from({ length: 24 }).map((_, i) => (
-                                      <option key={`end-${i}`} value={`${i.toString().padStart(2, '0')}:00`}>
-                                        {`${i.toString().padStart(2, '0')}:00`}
-                                      </option>
-                                    ))}
-                                  </select>
-                                </div>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                        <div className="mt-3 text-xs text-gray-400">
-                          Select days and set working hours for staff availability
-                        </div>
+                    <div className="flex flex-col"><label className="text-gray-300 text-xs font-medium mb-2">Role <span className="text-[#FF8A00]">*</span></label><select name="role" value={newStaff.role} onChange={handleStaffInputChange} className="w-full px-4 py-3 bg-[#080D18] text-white border border-[#26364B] rounded-lg focus:ring-2 focus:ring-[#087BEB]/50 focus:border-[#087BEB] outline-none" required><option value="">Please select a role</option><option value="Receptionist">Receptionist</option><option value="Admin">Admin</option><option value="Manager">Manager</option></select></div>
+                    <div>
+                      <div className="flex items-center justify-between mb-2"><label className="text-gray-300 text-xs font-medium">Availability</label><span className="text-[10px] text-gray-500">Select working days</span></div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {Object.entries(newStaff.availability).map(([day, dayValue]) => (
+                          <div key={day} className={`rounded-lg border p-3 transition-colors ${dayValue.selected ? 'border-[#087BEB]/60 bg-[#087BEB]/10' : 'border-[#26364B] bg-[#080D18]'}`}>
+                            <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-200"><input type="checkbox" checked={dayValue.selected} onChange={(e) => handleAvailabilityChange(day, 'selected', e.target.checked)} className="h-4 w-4 rounded accent-[#087BEB]" /><span className="font-medium">{day.charAt(0).toUpperCase() + day.slice(1)}</span>{dayValue.selected && <span className="ml-auto text-[10px] text-[#168BFF]">Selected</span>}</label>
+                            {dayValue.selected && (
+                              <div className="mt-3 flex items-center gap-2">
+                                <select value={dayValue.startTime} onChange={(e) => handleAvailabilityChange(day, 'startTime', e.target.value)} className="min-w-0 flex-1 px-2 py-2 bg-[#111D30] text-white border border-[#26364B] rounded-md text-xs focus:border-[#087BEB] outline-none">{Array.from({ length: 24 }).map((_, i) => <option key={`start-${i}`} value={`${i.toString().padStart(2, '0')}:00`}>{`${i.toString().padStart(2, '0')}:00`}</option>)}</select>
+                                <span className="text-[10px] text-gray-500">to</span>
+                                <select value={dayValue.endTime} onChange={(e) => handleAvailabilityChange(day, 'endTime', e.target.value)} className="min-w-0 flex-1 px-2 py-2 bg-[#111D30] text-white border border-[#26364B] rounded-md text-xs focus:border-[#087BEB] outline-none">{Array.from({ length: 24 }).map((_, i) => <option key={`end-${i}`} value={`${i.toString().padStart(2, '0')}:00`}>{`${i.toString().padStart(2, '0')}:00`}</option>)}</select>
+                              </div>
+                            )}
+                          </div>
+                        ))}
                       </div>
+                      <p className="text-[11px] text-gray-500 mt-3">Choose the days staff members are available and set their working hours.</p>
                     </div>
                   </div>
-                </div>
+                </section>
               </div>
+            </div>
 
-              <div className="mt-8 flex justify-end space-x-4">
-                <button
-                  onClick={() => setShowAddStaffModal(false)}
-                  className="px-6 py-3 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-800 transition-colors duration-200"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleAddStaff}
-                  disabled={isSavingStaff}
-                  className={`px-6 py-3 rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 font-medium
+            <div className="px-6 py-4 border-t border-[#1E3A5F] bg-[#0B1422] flex justify-end space-x-4 shrink-0">
+              <button onClick={() => setShowAddStaffModal(false)} className="px-6 py-3 bg-[#111827] border border-[#1E3A5F] text-gray-300 rounded-lg hover:border-[#087BEB] hover:text-white hover:bg-[#172235] transition-all duration-200">Cancel</button>
+              <button onClick={handleAddStaff} disabled={isSavingStaff} className={`px-6 py-3 rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 font-medium
                     ${isSavingStaff
-                      ? 'bg-[#D4AF37]/70 text-black cursor-not-allowed opacity-70'
-                      : 'bg-[#D4AF37] hover:bg-[#6AB732] hover:scale-105 text-black'}`}
-                >
-                  {isSavingStaff ? (
-                    <>
-                      <div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-black"></div>
-                      <span>Adding...</span>
-                    </>
-                  ) : (
-                    <span>Add Staff</span>
-                  )}
-                </button>
-              </div>
+                      ? 'bg-gradient-to-r from-[#087BEB]/70 to-[#FF6500]/70 text-white cursor-not-allowed opacity-70'
+                      : 'bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:brightness-110 hover:scale-[1.02] text-white shadow-lg shadow-[#087BEB]/10'}`}>
+                {isSavingStaff ? <><div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-black"></div><span>Adding...</span></> : <span>Add Staff</span>}
+              </button>
             </div>
           </div>
         </div>
@@ -3142,13 +3053,13 @@ const Trainers: React.FC<TrainersProps> = ({
 
       {/* Staff Detail Modal */}
       {showStaffModal && selectedStaff && (
-        <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4">
-          <div className="bg-[#1a1a1a] rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[#D4AF37] border-opacity-30">
-            <div className="p-6 border-b border-[#D4AF37] border-opacity-30">
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-[#151515] rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[#1E3A5F]">
+            <div className="p-6 border-b border-[#1E3A5F]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">
-                  <div className="w-20 h-20 bg-[#D4AF37] rounded-full flex items-center justify-center">
-                    <span className="text-black font-bold text-2xl">{selectedStaff.avatar}</span>
+                  <div className="w-20 h-20 bg-[#087BEB] rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold text-2xl">{selectedStaff.avatar}</span>
                   </div>
                   <div>
                     <div className="flex items-center space-x-3">
@@ -3174,7 +3085,7 @@ const Trainers: React.FC<TrainersProps> = ({
                 {/* Personal Information */}
                 <div>
                   <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                    <User className="h-5 w-5 mr-2 text-[#D4AF37]" />
+                    <User className="h-5 w-5 mr-2 text-[#087BEB]" />
                     Personal Information
                   </h3>
                   <div className="space-y-4">
@@ -3212,7 +3123,7 @@ const Trainers: React.FC<TrainersProps> = ({
                 {/* Professional Information */}
                 <div>
                   <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                    <Award className="h-5 w-5 mr-2 text-[#D4AF37]" />
+                    <Award className="h-5 w-5 mr-2 text-[#087BEB]" />
                     Professional Details
                   </h3>
                   <div className="space-y-4">
@@ -3224,8 +3135,8 @@ const Trainers: React.FC<TrainersProps> = ({
                       <span className="text-gray-400 text-sm">Availability:</span>
                       <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {selectedStaff.availability.split(', ').map((timeSlot: string, index: number) => (
-                          <div key={index} className="flex items-center space-x-2 bg-[#242424] px-3 py-2 rounded-lg border border-[#D4AF37] border-opacity-30">
-                            <span className="text-[#D4AF37] font-medium">{timeSlot.split(': ')[0]}</span>
+                          <div key={index} className="flex items-center space-x-2 bg-[#0B1422] px-3 py-2 rounded-lg border border-[#1E3A5F]">
+                            <span className="text-[#087BEB] font-medium">{timeSlot.split(': ')[0]}</span>
                             <span className="text-gray-400">•</span>
                             <span className="text-white">{timeSlot.split(': ')[1]}</span>
                           </div>
@@ -3246,7 +3157,7 @@ const Trainers: React.FC<TrainersProps> = ({
                     setShowStaffModal(false);
                     openEditStaffModal(selectedStaff);
                   }}
-                  className="px-6 py-3 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-800 transition-colors duration-200"
+                  className="px-6 py-3 bg-[#111827] border border-[#1E3A5F] text-gray-300 rounded-lg hover:border-[#087BEB] hover:text-white hover:bg-[#172235] transition-all duration-200"
                 >
                   Edit Staff
                 </button>
@@ -3258,9 +3169,9 @@ const Trainers: React.FC<TrainersProps> = ({
 
       {/* Edit Staff Modal */}
       {showEditStaffModal && editStaff && (
-        <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4">
-          <div className="bg-[#1a1a1a] rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[#D4AF37] border-opacity-30">
-            <div className="p-6 border-b border-[#D4AF37] border-opacity-30">
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-[#151515] rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[#1E3A5F]">
+            <div className="p-6 border-b border-[#1E3A5F]">
               <div className="flex items-center justify-between">
                 <h2 className="text-2xl font-bold text-white">Edit Staff Member</h2>
                 <button
@@ -3277,7 +3188,7 @@ const Trainers: React.FC<TrainersProps> = ({
                 {/* Personal Information */}
                 <div>
                   <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                    <User className="h-5 w-5 mr-2 text-[#D4AF37]" />
+                    <User className="h-5 w-5 mr-2 text-[#087BEB]" />
                     Personal Information
                   </h3>
                   <div className="space-y-4">
@@ -3287,7 +3198,7 @@ const Trainers: React.FC<TrainersProps> = ({
                         type="text"
                         value={editStaff.name || ''}
                         onChange={(e) => setEditStaff({ ...editStaff, name: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                       />
                     </div>
 
@@ -3297,7 +3208,7 @@ const Trainers: React.FC<TrainersProps> = ({
                         type="email"
                         value={editStaff.email || ''}
                         onChange={(e) => setEditStaff({ ...editStaff, email: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                       />
                     </div>
 
@@ -3313,7 +3224,7 @@ const Trainers: React.FC<TrainersProps> = ({
                         }}
                         placeholder="10-digit number"
                         maxLength={10}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                       />
                       {editStaff.phone && editStaff.phone.length < 10 && (
                         <span className="text-red-500 text-xs mt-1">Phone number must be 10 digits</span>
@@ -3334,7 +3245,7 @@ const Trainers: React.FC<TrainersProps> = ({
                       <select
                         value={editStaff.gender || 'Male'}
                         onChange={(e) => setEditStaff({ ...editStaff, gender: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                       >
                         <option value="Male">Male</option>
                         <option value="Female">Female</option>
@@ -3355,7 +3266,7 @@ const Trainers: React.FC<TrainersProps> = ({
                             branch: selectedBranch ? selectedBranch.name : ''
                           });
                         }}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                       >
                         <option value="">Select a branch</option>
                         {branches.map((branch) => (
@@ -3369,7 +3280,7 @@ const Trainers: React.FC<TrainersProps> = ({
                 {/* Professional Information */}
                 <div>
                   <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                    <Award className="h-5 w-5 mr-2 text-[#D4AF37]" />
+                    <Award className="h-5 w-5 mr-2 text-[#087BEB]" />
                     Professional Details
                   </h3>
                   <div className="space-y-4">
@@ -3378,7 +3289,7 @@ const Trainers: React.FC<TrainersProps> = ({
                       <select
                         value={editStaff.role || 'Receptionist'}
                         onChange={(e) => setEditStaff({ ...editStaff, role: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                       >
                         <option value="Receptionist">Receptionist</option>
                         <option value="Admin">Admin</option>
@@ -3388,7 +3299,7 @@ const Trainers: React.FC<TrainersProps> = ({
 
                     <div className="flex flex-col">
                       <label className="text-gray-400 text-sm mb-3">Availability</label>
-                      <div className="bg-[#242424] border border-[#D4AF37] border-opacity-30 rounded-lg p-4">
+                      <div className="bg-[#0B1422] border border-[#1E3A5F] rounded-lg p-4">
                         <div className="space-y-3">
                           {editStaff.availabilityObj && Object.entries(editStaff.availabilityObj).map(([day, dayValue]: [string, any]) => (
                             <div key={day} className="flex flex-wrap items-center gap-3">
@@ -3412,7 +3323,7 @@ const Trainers: React.FC<TrainersProps> = ({
                                       availability: formatAvailability(updatedAvailability)
                                     });
                                   }}
-                                  className="rounded text-[#D4AF37] h-4 w-4 focus:ring-[#D4AF37] focus:ring-offset-gray-800 mr-2"
+                                  className="rounded text-[#087BEB] h-4 w-4 focus:ring-[#087BEB] focus:ring-offset-gray-800 mr-2"
                                 />
                                 {day.charAt(0).toUpperCase() + day.slice(1)}
                               </label>
@@ -3434,7 +3345,7 @@ const Trainers: React.FC<TrainersProps> = ({
                                         availability: formatAvailability(updatedAvailability)
                                       });
                                     }}
-                                    className="px-3 py-1.5 bg-[#1a1a1a] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent text-sm"
+                                    className="px-3 py-1.5 bg-[#151515] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent text-sm"
                                   >
                                     {Array.from({ length: 24 }).map((_, i) => (
                                       <option key={`start-${i}`} value={`${i.toString().padStart(2, '0')}:00`}>
@@ -3459,7 +3370,7 @@ const Trainers: React.FC<TrainersProps> = ({
                                         availability: formatAvailability(updatedAvailability)
                                       });
                                     }}
-                                    className="px-3 py-1.5 bg-[#1a1a1a] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent text-sm"
+                                    className="px-3 py-1.5 bg-[#151515] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent text-sm"
                                   >
                                     {Array.from({ length: 24 }).map((_, i) => (
                                       <option key={`end-${i}`} value={`${i.toString().padStart(2, '0')}:00`}>
@@ -3483,7 +3394,7 @@ const Trainers: React.FC<TrainersProps> = ({
                       <select
                         value={editStaff.status || 'Active'}
                         onChange={(e) => setEditStaff({ ...editStaff, status: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#242424] text-white border border-[#D4AF37] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent"
+                        className="w-full px-4 py-3 bg-[#0B1422] text-white border border-[#1E3A5F] rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
                       >
                         <option value="Active">Active</option>
                         <option value="OnLeave">On Leave</option>
@@ -3497,7 +3408,7 @@ const Trainers: React.FC<TrainersProps> = ({
               <div className="mt-8 flex justify-end space-x-4">
                 <button
                   onClick={() => setShowEditStaffModal(false)}
-                  className="px-6 py-3 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-800 transition-colors duration-200"
+                  className="px-6 py-3 bg-[#111827] border border-[#1E3A5F] text-gray-300 rounded-lg hover:border-[#087BEB] hover:text-white hover:bg-[#172235] transition-all duration-200"
                   disabled={isSavingStaffEdit}
                 >
                   Cancel
@@ -3505,9 +3416,9 @@ const Trainers: React.FC<TrainersProps> = ({
                 <button
                   onClick={handleEditStaff}
                   disabled={isSavingStaffEdit}
-                  className={`px-6 py-3 bg-[#D4AF37] text-black rounded-lg font-medium transition-all duration-200 flex items-center gap-2 ${isSavingStaffEdit
-                      ? 'opacity-80 cursor-not-allowed transform scale-95'
-                      : 'hover:bg-[#c9a02a] hover:scale-105'
+                  className={`px-6 py-3 bg-gradient-to-r from-[#087BEB] to-[#FF6500] text-white rounded-lg font-medium transition-all duration-200 flex items-center gap-2 shadow-lg shadow-[#087BEB]/10 ${isSavingStaffEdit
+                      ? 'opacity-70 cursor-not-allowed'
+                      : 'hover:brightness-110 hover:scale-[1.02]'
                     }`}
                 >
                   {isSavingStaffEdit && (
@@ -3523,11 +3434,11 @@ const Trainers: React.FC<TrainersProps> = ({
 
       {/* Trainer Schedule Modal */}
       {showScheduleModal && selectedTrainer && (
-        <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4">
-          <div className="bg-[#1a1a1a] rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[#D4AF37] border-opacity-30">
-            <div className="p-6 border-b border-[#D4AF37] border-opacity-30 flex justify-between items-center">
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-[#151515] rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[#1E3A5F]">
+            <div className="p-6 border-b border-[#1E3A5F] flex justify-between items-center">
               <h2 className="text-xl font-semibold text-white flex items-center">
-                <Calendar className="h-5 w-5 mr-2 text-[#D4AF37]" />
+                <Calendar className="h-5 w-5 mr-2 text-[#087BEB]" />
                 {selectedTrainer.name}'s Schedule
               </h2>
               <button
@@ -3541,10 +3452,10 @@ const Trainers: React.FC<TrainersProps> = ({
             </div>
 
             <div className="p-6">
-              <div className="bg-gradient-to-br from-[#242424] to-[#1d2126] p-5 rounded-lg border border-gray-800 shadow-lg mb-6">
+              <div className="bg-gradient-to-br from-[#1B293D] to-[#1d2126] p-5 rounded-lg border border-gray-800 shadow-lg mb-6">
                 <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 bg-[#D4AF37] rounded-full flex items-center justify-center mr-4">
-                    <User className="h-6 w-6 text-black" />
+                  <div className="w-12 h-12 bg-[#087BEB] rounded-full flex items-center justify-center mr-4">
+                    <User className="h-6 w-6 text-white" />
                   </div>
                   <div className="flex-grow">
                     <h3 className="text-lg font-medium text-white">{selectedTrainer.name}</h3>
@@ -3562,7 +3473,7 @@ const Trainers: React.FC<TrainersProps> = ({
               </div>
 
               <h3 className="text-lg font-medium text-white mb-4 flex items-center">
-                <Clock className="h-5 w-5 mr-2 text-[#D4AF37]" />
+                <Clock className="h-5 w-5 mr-2 text-[#087BEB]" />
                 Weekly Schedule
               </h3>
 
@@ -3573,11 +3484,11 @@ const Trainers: React.FC<TrainersProps> = ({
                   const isAvailable = availability[dayLower].selected;
 
                   return (
-                    <div key={day} className={`p-4 rounded-lg border ${isAvailable ? 'border-[#D4AF37] bg-[#2a3830]' : 'border-[#D4AF37] border-opacity-30 bg-[#242424]'}`}>
+                    <div key={day} className={`p-4 rounded-lg border ${isAvailable ? 'border-[#1E3A5F] bg-[#17251f]' : 'border-[#1E3A5F] bg-[#0B1422]'}`}>
                       <div className="flex justify-between items-center">
                         <h4 className="font-medium text-white">{day}</h4>
                         {isAvailable ? (
-                          <span className="text-[#D4AF37] text-sm flex items-center">
+                          <span className="text-[#087BEB] text-sm flex items-center">
                             <Clock className="h-4 w-4 mr-1" />
                             {availability[dayLower].startTime} - {availability[dayLower].endTime}
                           </span>
@@ -3590,18 +3501,18 @@ const Trainers: React.FC<TrainersProps> = ({
                 })}
               </div>
 
-              <div className="mt-8 border-t border-[#D4AF37] border-opacity-30 pt-6">
+              <div className="mt-8 border-t border-[#1E3A5F] pt-6">
                 <h3 className="text-lg font-medium text-white mb-4 flex items-center">
-                  <User className="h-5 w-5 mr-2 text-[#D4AF37]" />
+                  <User className="h-5 w-5 mr-2 text-[#087BEB]" />
                   Contact Information
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="flex items-center space-x-3 p-3 bg-[#242424] rounded-lg">
-                    <Phone className="h-5 w-5 text-[#D4AF37]" />
+                  <div className="flex items-center space-x-3 p-3 bg-[#0B1422] rounded-lg">
+                    <Phone className="h-5 w-5 text-[#087BEB]" />
                     <span className="text-gray-300">{selectedTrainer.phone}</span>
                   </div>
-                  <div className="flex items-center space-x-3 p-3 bg-[#242424] rounded-lg">
-                    <Mail className="h-5 w-5 text-[#D4AF37]" />
+                  <div className="flex items-center space-x-3 p-3 bg-[#0B1422] rounded-lg">
+                    <Mail className="h-5 w-5 text-[#087BEB]" />
                     <span className="text-gray-300">{selectedTrainer.email || 'N/A'}</span>
                   </div>
                 </div>
@@ -3610,7 +3521,7 @@ const Trainers: React.FC<TrainersProps> = ({
               <div className="mt-8 flex justify-end">
                 <button
                   onClick={() => setShowScheduleModal(false)}
-                  className="px-8 py-2.5 bg-[#D4AF37] text-black font-medium rounded-lg hover:bg-[#c9a02a] transition-all duration-200 shadow-md flex items-center justify-center"
+                  className="px-7 py-2.5 bg-[#111827] border border-[#334155] text-[#D1D5DB] font-medium rounded-xl hover:bg-[#172033] hover:border-[#475569] hover:text-white transition-all duration-200 flex items-center justify-center"
                 >
                   Close
                 </button>

@@ -103,11 +103,11 @@ const Activities: React.FC<ActivitiesProps> = ({ onBack }) => {
   const getActivityTypeColor = (type: string) => {
     switch (type) {
       case 'MEMBER':
-        return 'bg-[#D4AF37]';
+        return 'bg-[#087BEB]';
       case 'SUBSCRIPTION':
-        return 'bg-[#D4AF37]';
+        return 'bg-[#087BEB]';
       case 'CLASS':
-        return 'bg-orange-500';
+        return 'bg-[#FF6500]';
       case 'STAFF':
         return 'bg-purple-500';
       case 'PAYMENT':
@@ -123,9 +123,9 @@ const Activities: React.FC<ActivitiesProps> = ({ onBack }) => {
   const getActivityTypeBgColor = (type: string) => {
     switch (type) {
       case 'MEMBER':
-        return 'bg-[#D4AF37]/20 text-black';
+        return 'bg-[#087BEB]/20 text-white';
       case 'SUBSCRIPTION':
-        return 'bg-[#D4AF37]/20 text-[#D4AF37]';
+        return 'bg-[#087BEB]/20 text-[#60A5FA]';
       case 'CLASS':
         return 'bg-orange-100 text-orange-800';
       case 'STAFF':
@@ -160,17 +160,17 @@ const Activities: React.FC<ActivitiesProps> = ({ onBack }) => {
   };
 
   return (
-    <div className="bg-black min-h-screen p-4 md:p-6">
+    <div className="bg-[#080D18] min-h-screen p-4 md:p-6">
       {/* Header section */}
       <div className="mb-8">
-        <div className="flex items-center mb-6">
+        <div className="flex items-center mb-6 min-w-0">
           <button 
             onClick={onBack}
             className="mr-4 p-2 rounded-full hover:bg-gray-800 transition-colors"
           >
             <ArrowLeft className="h-5 w-5 text-gray-400" />
           </button>
-          <h1 className="text-2xl font-semibold text-white">Activity Logs</h1>
+          <h1 className="text-xl sm:text-2xl font-semibold text-white truncate">Activity Logs</h1>
         </div>
         
         {/* Search and Filter Bar */}
@@ -182,7 +182,7 @@ const Activities: React.FC<ActivitiesProps> = ({ onBack }) => {
             <input
               type="text"
               placeholder="Search activities..."
-              className="block w-full pl-10 pr-4 py-2 bg-[#2A3037] text-white border border-gray-700 rounded-lg focus:outline-none focus:border-[#D4AF37]"
+              className="block w-full pl-10 pr-4 py-2 bg-[#111827] text-white border border-gray-700 rounded-lg focus:outline-none focus:border-[#087BEB]"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -193,7 +193,7 @@ const Activities: React.FC<ActivitiesProps> = ({ onBack }) => {
               <Filter className="h-5 w-5 text-gray-400" />
             </div>
             <select
-              className="block w-full pl-10 pr-4 py-2 bg-[#2A3037] text-white border border-gray-700 rounded-lg focus:outline-none focus:border-[#D4AF37] appearance-none"
+              className="block w-full pl-10 pr-4 py-2 bg-[#111827] text-white border border-gray-700 rounded-lg focus:outline-none focus:border-[#087BEB] appearance-none"
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
             >
@@ -211,7 +211,7 @@ const Activities: React.FC<ActivitiesProps> = ({ onBack }) => {
       <div className="max-w-5xl mx-auto relative">
         {isLoading ? (
           <div className="flex justify-center items-center h-64">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#D4AF37]"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#087BEB]"></div>
           </div>
         ) : error ? (
           <div className="bg-red-900/50 border border-red-500 text-red-200 px-4 py-3 rounded-lg">
@@ -252,19 +252,19 @@ const Activities: React.FC<ActivitiesProps> = ({ onBack }) => {
                       className={`${isEven ? 'md:mr-8 md:pr-8' : 'md:ml-8 md:pl-8'} w-full md:w-1/2 mb-6 md:mb-0`}
                     >
                       <div 
-                        className="bg-[#1F2124] p-4 rounded-lg border border-gray-700 shadow-md 
+                        className="bg-[#111827] p-4 sm:p-5 rounded-xl border border-gray-700/80 shadow-md 
                                   hover:shadow-lg hover:scale-[1.02] transition-all duration-200"
                       >
                         <div className="text-xs text-gray-400 mb-2">{formattedDate}</div>
                         
-                        <div className="flex justify-between items-start mb-3">
+                        <div className="flex flex-wrap gap-2 justify-between items-start mb-3">
                           <div className="font-medium text-white">{activity.description}</div>
                           <div className={`ml-3 px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap ${getActivityTypeBgColor(activity.type)}`}>
                             {activity.type}
                           </div>
                         </div>
                         
-                        <div className="flex justify-between items-center">
+                        <div className="flex flex-wrap gap-2 justify-between items-center">
                           <div className="text-xs text-gray-400">By: {activity.createdByName}</div>
                           <div className="flex items-center">
                             <div className={`p-1 rounded ${getActivityTypeColor(activity.type)} text-white`}>
@@ -276,7 +276,7 @@ const Activities: React.FC<ActivitiesProps> = ({ onBack }) => {
                     </div>
                     
                     {/* Timeline dot */}
-                    <div className="hidden md:block flex-shrink-0 w-6 h-6 bg-[#1F2124] rounded-full border-2 border-gray-700 z-10">
+                    <div className="hidden md:block flex-shrink-0 w-6 h-6 bg-[#111827] rounded-full border-2 border-gray-700 z-10">
                       <div className={`w-full h-full rounded-full ${getActivityTypeColor(activity.type)}`}></div>
                     </div>
                     
@@ -294,9 +294,9 @@ const Activities: React.FC<ActivitiesProps> = ({ onBack }) => {
                   <button
                     onClick={loadMoreActivities}
                     disabled={loadingMore}
-                    className="px-6 py-3 bg-[#D4AF37] hover:bg-[#c9a02a] text-black font-medium rounded-lg
+                    className="px-6 py-3 bg-[#087BEB] hover:bg-[#0665C5] text-white font-medium rounded-lg
                             transition-all duration-200 flex items-center space-x-2 focus:outline-none focus:ring-2 
-                            focus:ring-[#b8931f] disabled:opacity-70 disabled:cursor-not-allowed shadow-md"
+                            focus:ring-[#044E9A] disabled:opacity-70 disabled:cursor-not-allowed shadow-md"
                   >
                     {loadingMore ? (
                       <>

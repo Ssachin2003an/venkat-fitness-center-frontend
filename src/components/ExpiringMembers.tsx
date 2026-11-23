@@ -107,7 +107,7 @@ const ExpiringMembers: React.FC<ExpiringMembersProps> = ({ selectedBranch }) => 
         if (days < 0) return 'text-red-400 bg-red-500/10';
         if (days === 0) return 'text-orange-400 bg-orange-500/10';
         if (days <= 3) return 'text-yellow-400 bg-yellow-500/10';
-        if (days <= 7) return 'text-[#D4AF37] bg-[#D4AF37]/20';
+        if (days <= 7) return 'text-[#00A6FF] bg-[#00A6FF]/15';
         return 'text-green-400 bg-green-500/10';
     };
 
@@ -325,462 +325,241 @@ const ExpiringMembers: React.FC<ExpiringMembersProps> = ({ selectedBranch }) => 
     };
 
     return (
-        <div className="flex flex-col h-full space-y-6">
-            {/* Top Stats Cards - Clickable for filtering */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 flex-shrink-0">
-                <div
-                    onClick={() => setFilterType(filterType === 'expired' ? 'all' : 'expired')}
-                    className={`bg-[#1a1a1a] rounded-xl p-4 border cursor-pointer transition-all duration-200 hover:shadow-lg ${
-                        filterType === 'expired' ? 'bg-[#D4AF37]/20 border-[#D4AF37]' : 'border-[#D4AF37]/20 hover:border-[#D4AF37]/50'
-                    }`}
-                >
-                    <div className="flex flex-col items-center justify-center text-center">
-                        <p className="text-gray-400 text-xs font-bold uppercase mb-1">Expired Members</p>
-                        <p className={`text-3xl font-bold ${filterType === 'expired' ? 'text-[#D4AF37]' : 'text-[#D4AF37]'}`}>{stats.expired}</p>
-                    </div>
-                </div>
-
-                <div
-                    onClick={() => setFilterType(filterType === 'today' ? 'all' : 'today')}
-                    className={`bg-[#1a1a1a] rounded-xl p-4 border cursor-pointer transition-all duration-200 hover:shadow-lg ${
-                        filterType === 'today' ? 'bg-[#D4AF37]/20 border-[#D4AF37]' : 'border-[#D4AF37]/20 hover:border-[#D4AF37]/50'
-                    }`}
-                >
-                    <div className="flex flex-col items-center justify-center text-center">
-                        <p className="text-gray-400 text-xs font-bold uppercase mb-1">Expiring Today</p>
-                        <p className={`text-3xl font-bold ${filterType === 'today' ? 'text-[#D4AF37]' : 'text-[#D4AF37]'}`}>{stats.today}</p>
-                    </div>
-                </div>
-
-                <div
-                    onClick={() => setFilterType(filterType === 'tomorrow' ? 'all' : 'tomorrow')}
-                    className={`bg-[#1a1a1a] rounded-xl p-4 border cursor-pointer transition-all duration-200 hover:shadow-lg ${
-                        filterType === 'tomorrow' ? 'bg-[#D4AF37]/20 border-[#D4AF37]' : 'border-[#D4AF37]/20 hover:border-[#D4AF37]/50'
-                    }`}
-                >
-                    <div className="flex flex-col items-center justify-center text-center">
-                        <p className="text-gray-400 text-xs font-bold uppercase mb-1">Expiring Tomorrow</p>
-                        <p className={`text-3xl font-bold ${filterType === 'tomorrow' ? 'text-[#D4AF37]' : 'text-[#D4AF37]'}`}>{stats.tomorrow}</p>
-                    </div>
-                </div>
-
-                <div
-                    onClick={() => setFilterType(filterType === 'week' ? 'all' : 'week')}
-                    className={`bg-[#1a1a1a] rounded-xl p-4 border cursor-pointer transition-all duration-200 hover:shadow-lg ${
-                        filterType === 'week' ? 'bg-[#D4AF37]/20 border-[#D4AF37]' : 'border-[#D4AF37]/20 hover:border-[#D4AF37]/50'
-                    }`}
-                >
-                    <div className="flex flex-col items-center justify-center text-center">
-                        <p className="text-gray-400 text-xs font-bold uppercase mb-1">Expiring This Week</p>
-                        <p className={`text-3xl font-bold ${filterType === 'week' ? 'text-[#D4AF37]' : 'text-[#D4AF37]'}`}>{stats.week}</p>
-                    </div>
-                </div>
-
-                <div
-                    onClick={() => setFilterType('all')}
-                    className={`bg-[#1a1a1a] rounded-xl p-4 border cursor-pointer transition-all duration-200 hover:shadow-lg ${
-                        filterType === 'all' ? 'bg-[#D4AF37]/20 border-[#D4AF37]' : 'border-[#D4AF37]/20 hover:border-[#D4AF37]/50'
-                    }`}
-                >
-                    <div className="flex flex-col items-center justify-center text-center">
-                        <p className="text-gray-400 text-xs font-bold uppercase mb-1">Expiring This Month</p>
-                        <p className={`text-3xl font-bold ${filterType === 'all' ? 'text-[#D4AF37]' : 'text-[#D4AF37]'}`}>{stats.month}</p>
-                    </div>
-                </div>
+        <div className="flex h-full min-h-0 w-full flex-col gap-5 overflow-y-auto text-white sm:gap-6">
+            {/* Expiry statistics */}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+                {[
+                    { key: 'expired', label: 'Expired Members', value: stats.expired },
+                    { key: 'today', label: 'Expiring Today', value: stats.today },
+                    { key: 'tomorrow', label: 'Expiring Tomorrow', value: stats.tomorrow },
+                    { key: 'week', label: 'Expiring This Week', value: stats.week },
+                    { key: 'all', label: 'Expiring This Month', value: stats.month },
+                ].map((item) => {
+                    const active = filterType === item.key;
+                    return (
+                        <button
+                            key={item.key}
+                            type="button"
+                            onClick={() => setFilterType(active && item.key !== 'all' ? 'all' : item.key as typeof filterType)}
+                            className={`min-w-0 rounded-xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#087BEB]/70 hover:shadow-lg hover:shadow-[#087BEB]/10 focus:outline-none focus:ring-2 focus:ring-[#00A6FF]/60 ${
+                                active
+                                    ? 'border-[#087BEB] bg-gradient-to-br from-[#087BEB]/20 to-[#071A3D]/70'
+                                    : 'border-[#087BEB]/25 bg-[#0B1220]'
+                            }`}
+                        >
+                            <p className="min-h-9 text-[10px] font-semibold uppercase leading-4 tracking-wider text-slate-400 sm:text-xs">{item.label}</p>
+                            <p className="mt-1 text-2xl font-bold tabular-nums text-[#00A6FF] sm:text-3xl">{item.value}</p>
+                        </button>
+                    );
+                })}
             </div>
 
-            {/* Follow-up Stats Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-shrink-0">
-                <div
-                    onClick={() => setFollowUpFilter(followUpFilter === 'today' ? 'all' : 'today')}
-                    className={`bg-[#1a1a1a] rounded-xl p-4 border cursor-pointer transition-all duration-200 hover:shadow-lg ${
-                        followUpFilter === 'today' ? 'bg-[#D4AF37]/20 border-[#D4AF37]' : 'border-[#D4AF37]/20 hover:border-[#D4AF37]/50'
-                    }`}
-                >
-                    <div className="flex flex-col items-center justify-center text-center">
-                        <p className="text-gray-400 text-xs font-bold uppercase mb-1">Followed Up Today</p>
-                        <p className={`text-3xl font-bold ${followUpFilter === 'today' ? 'text-[#D4AF37]' : 'text-[#D4AF37]'}`}>{stats.followedUpToday}</p>
-                    </div>
-                </div>
-
-                <div
-                    onClick={() => setFollowUpFilter(followUpFilter === 'week' ? 'all' : 'week')}
-                    className={`bg-[#1a1a1a] rounded-xl p-4 border cursor-pointer transition-all duration-200 hover:shadow-lg ${
-                        followUpFilter === 'week' ? 'bg-[#D4AF37]/20 border-[#D4AF37]' : 'border-[#D4AF37]/20 hover:border-[#D4AF37]/50'
-                    }`}
-                >
-                    <div className="flex flex-col items-center justify-center text-center">
-                        <p className="text-gray-400 text-xs font-bold uppercase mb-1">Followed Up This Week</p>
-                        <p className={`text-3xl font-bold ${followUpFilter === 'week' ? 'text-[#D4AF37]' : 'text-[#D4AF37]'}`}>{stats.followedUpThisWeek}</p>
-                    </div>
-                </div>
+            {/* Follow-up statistics */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {[
+                    { key: 'today', label: 'Followed Up Today', value: stats.followedUpToday },
+                    { key: 'week', label: 'Followed Up This Week', value: stats.followedUpThisWeek },
+                ].map((item) => {
+                    const active = followUpFilter === item.key;
+                    return (
+                        <button
+                            key={item.key}
+                            type="button"
+                            onClick={() => setFollowUpFilter(active ? 'all' : item.key as typeof followUpFilter)}
+                            className={`rounded-xl border p-4 text-left transition-all duration-200 hover:border-[#087BEB]/70 focus:outline-none focus:ring-2 focus:ring-[#00A6FF]/60 sm:p-5 ${
+                                active ? 'border-[#087BEB] bg-[#087BEB]/15' : 'border-[#087BEB]/25 bg-[#0B1220]'
+                            }`}
+                        >
+                            <div className="flex items-center justify-between gap-3">
+                                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 sm:text-sm">{item.label}</p>
+                                <span className="text-2xl font-bold tabular-nums text-[#00A6FF] sm:text-3xl">{item.value}</span>
+                            </div>
+                        </button>
+                    );
+                })}
             </div>
 
-            {/* Search Bar */}
-            <div className="flex-shrink-0">
-                <div className="relative">
-                    <input
-                        type="text"
-                        placeholder="Search by name, plan, or branch..."
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-[#1a1a1a] text-white py-3 pl-10 pr-4 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D4AF37] border border-[#D4AF37] border-opacity-20"
-                    />
-                    <Search className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
-                </div>
+            {/* Search */}
+            <div className="relative w-full flex-shrink-0">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+                <input
+                    type="text"
+                    placeholder="Search by name, plan, or branch..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full rounded-xl border border-[#087BEB]/40 bg-[#090F1B] py-3 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-[#00A6FF] focus:ring-2 focus:ring-[#087BEB]/20 sm:py-3.5 sm:text-base"
+                />
             </div>
 
-            {/* Table */}
-            <div className="flex-1 overflow-auto bg-[#1a1a1a] rounded-xl border border-[#D4AF37] border-opacity-20 flex flex-col">
-                <div className="flex-1 overflow-auto">
-                    <table className="w-full">
-                        <thead className="sticky top-0 bg-[#111827] z-10">
-                            <tr className="border-b border-gray-700">
-                                <th className="text-left py-4 px-6 text-sm font-semibold text-gray-400">Name</th>
-                                <th className="text-left py-4 px-6 text-sm font-semibold text-gray-400">Phone</th>
-                                <th className="text-left py-4 px-6 text-sm font-semibold text-gray-400">Email</th>
-                                <th className="text-left py-4 px-6 text-sm font-semibold text-gray-400">Gender</th>
-                                <th className="text-left py-4 px-6 text-sm font-semibold text-gray-400">Branch</th>
-                                <th className="text-left py-4 px-6 text-sm font-semibold text-gray-400">Plan</th>
-                                <th className="text-left py-4 px-6 text-sm font-semibold text-gray-400">Expiry Date</th>
-                                <th className="text-left py-4 px-6 text-sm font-semibold text-gray-400">Status</th>
-                                <th className="text-left py-4 px-6 text-sm font-semibold text-gray-400">Followed Up Date</th>
-                                <th className="text-left py-4 px-6 text-sm font-semibold text-gray-400">Notes</th>
-                                <th className="text-left py-4 px-6 text-sm font-semibold text-gray-400">History</th>
-                                <th className="text-left py-4 px-6 text-sm font-semibold text-gray-400">Actions</th>
+            {/* Desktop / tablet table */}
+            <div className="hidden min-h-0 flex-1 overflow-hidden rounded-xl border border-[#087BEB]/30 bg-[#090F1B] md:flex md:flex-col">
+                <div className="min-h-0 flex-1 overflow-auto">
+                    <table className="w-full min-w-[1120px] border-collapse text-left">
+                        <thead className="sticky top-0 z-10 bg-[#111C2E]">
+                            <tr className="border-b border-[#087BEB]/30">
+                                {['Name', 'Phone', 'Email', 'Gender', 'Branch', 'Plan', 'Expiry Date', 'Status', 'Followed Up Date', 'Notes', 'History', 'Actions'].map((heading) => (
+                                    <th key={heading} className="whitespace-nowrap px-4 py-4 text-xs font-semibold uppercase tracking-wide text-slate-400">{heading}</th>
+                                ))}
                             </tr>
                         </thead>
                         <tbody>
                             {isLoading ? (
-                                <tr>
-                                    <td colSpan={12} className="py-12 text-center text-gray-400">
-                                        <div className="flex items-center justify-center space-x-2">
-                                            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-orange-500"></div>
-                                            <span>Loading members...</span>
-                                        </div>
-                                    </td>
-                                </tr>
+                                <tr><td colSpan={12} className="py-16 text-center text-slate-400"><span className="inline-flex items-center gap-3"><span className="h-5 w-5 animate-spin rounded-full border-2 border-[#087BEB] border-t-transparent" />Loading members...</span></td></tr>
                             ) : error ? (
-                                <tr>
-                                    <td colSpan={12} className="py-12 text-center text-red-400">
-                                        <div className="flex flex-col items-center">
-                                            <AlertTriangle className="h-6 w-6 mb-2" />
-                                            <span>{error}</span>
-                                        </div>
-                                    </td>
-                                </tr>
+                                <tr><td colSpan={12} className="py-16 text-center text-red-400"><AlertTriangle className="mx-auto mb-2 h-6 w-6" />{error}</td></tr>
                             ) : paginatedMembers.length === 0 ? (
-                                <tr>
-                                    <td colSpan={12} className="py-12 text-center text-gray-400">
-                                        <div className="flex flex-col items-center">
-                                            <UserCheck className="h-8 w-8 mb-2 text-green-500" />
-                                            <span>No expiring members match the selected filter</span>
-                                            {(searchQuery || filterType !== 'all') && <span className="text-sm mt-1 text-gray-500">Try adjusting your search or filters</span>}
-                                        </div>
-                                    </td>
-                                </tr>
-                            ) : (
-                                paginatedMembers.map((member) => {
-                                    const daysRemaining = calculateDaysRemaining(member.expiryDate);
-                                    
-                                    // Get the latest follow-up record by createdAt (most recently created)
-                                    const latestFollowUp = member.followUpHistory && member.followUpHistory.length > 0 
-                                        ? [...member.followUpHistory].sort((a, b) => 
-                                            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-                                        )[0]
-                                        : null;
-                                    
-                                    return (
-                                        <tr
-                                            key={member.userId}
-                                            className="border-b border-gray-700 hover:bg-gray-700/30 transition-colors"
-                                        >
-                                            <td className="py-4 px-6 text-white font-medium">{member.memberName}</td>
-                                            <td className="py-4 px-6 text-gray-300">{member.phone}</td>
-                                            <td className="py-4 px-6 text-gray-300">{member.email || '-'}</td>
-                                            <td className="py-4 px-6 text-gray-300">{member.gender}</td>
-                                            <td className="py-4 px-6 text-gray-300">
-                                                <div className="flex items-center gap-2">
-                                                    <MapPin className="h-3 w-3 text-gray-500" />
-                                                    {member.branchName}
-                                                </div>
-                                            </td>
-                                            <td className="py-4 px-6 text-gray-300">
-                                                <div className="flex items-center gap-2">
-                                                    <Calendar className="h-3 w-3 text-gray-500" />
-                                                    {member.planName}
-                                                </div>
-                                            </td>
-                                            <td className="py-4 px-6 text-gray-300">
-                                                <div className="text-sm">
-                                                    {formatDate(member.expiryDate)}
-                                                </div>
-                                            </td>
-                                            <td className="py-4 px-6">
-                                                <span className={`px-3 py-1 rounded-full text-xs font-medium ${getDaysRemainingColor(daysRemaining)}`}>
-                                                    {getDaysRemainingText(daysRemaining)}
-                                                </span>
-                                            </td>
-                                            <td className="py-4 px-6 text-gray-300">
-                                                {latestFollowUp ? (
-                                                    <div className="text-sm">
-                                                        {formatDate(latestFollowUp.followedUpDate)}
-                                                    </div>
-                                                ) : (
-                                                    <span className="text-gray-500 text-sm">-</span>
-                                                )}
-                                            </td>
-                                            <td className="py-4 px-6 text-gray-300">
-                                                {latestFollowUp && latestFollowUp.notes ? (
-                                                    <div className="text-sm max-w-xs truncate" title={latestFollowUp.notes}>
-                                                        {latestFollowUp.notes}
-                                                    </div>
-                                                ) : (
-                                                    <span className="text-gray-500 text-sm">-</span>
-                                                )}
-                                            </td>
-                                            <td className="py-4 px-6 whitespace-nowrap">
-                                                <button
-                                                    onClick={() => {
-                                                        setSelectedHistory(member.followUpHistory || []);
-                                                        setSelectedMemberName(member.memberName);
-                                                        setHistoryModalOpen(true);
-                                                    }}
-                                                    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition-colors ${
-                                                        member.followUpHistory && member.followUpHistory.length > 0
-                                                            ? 'bg-[#D4AF37] hover:bg-[#B8860B] text-black'
-                                                            : 'bg-[#111827] text-gray-400'
-                                                    }`}
-                                                    title={member.followUpHistory && member.followUpHistory.length > 0 ? `${member.followUpHistory.length} follow-up record(s)` : 'No history'}
-                                                >
-                                                    <History className="h-4 w-4" />
-                                                    {member.followUpHistory && member.followUpHistory.length > 0 ? member.followUpHistory.length : '0'}
-                                                </button>
-                                            </td>
-                                            <td className="py-4 px-6 whitespace-nowrap">
-                                                <button
-                                                    onClick={() => handleUpdateClick(member.userId)}
-                                                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg transition-colors bg-[#D4AF37] hover:bg-[#B8860B] text-black"
-                                                    title="Record follow-up"
-                                                >
-                                                    <Edit2 className="h-4 w-4" />
-                                                    Update
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    );
-                                })
-                            )}
+                                <tr><td colSpan={12} className="py-16 text-center text-slate-400"><UserCheck className="mx-auto mb-2 h-8 w-8 text-emerald-400" />No expiring members match the selected filter{(searchQuery || filterType !== 'all') && <p className="mt-1 text-sm text-slate-500">Try adjusting your search or filters</p>}</td></tr>
+                            ) : paginatedMembers.map((member) => {
+                                const daysRemaining = calculateDaysRemaining(member.expiryDate);
+                                const latestFollowUp = member.followUpHistory?.length
+                                    ? [...member.followUpHistory].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())[0]
+                                    : null;
+                                return (
+                                    <tr key={member.userId} className="border-b border-slate-800/90 transition-colors hover:bg-[#111C2E]/70">
+                                        <td className="whitespace-nowrap px-4 py-4 text-sm font-semibold text-white">{member.memberName}</td>
+                                        <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-300">{member.phone}</td>
+                                        <td className="px-4 py-4 text-sm text-slate-300">{member.email || '-'}</td>
+                                        <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-300">{member.gender}</td>
+                                        <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-300"><span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-[#00A6FF]" />{member.branchName}</span></td>
+                                        <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-300"><span className="inline-flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5 text-[#00A6FF]" />{member.planName}</span></td>
+                                        <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-300">{formatDate(member.expiryDate)}</td>
+                                        <td className="whitespace-nowrap px-4 py-4"><span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${getDaysRemainingColor(daysRemaining)}`}>{getDaysRemainingText(daysRemaining)}</span></td>
+                                        <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-300">{latestFollowUp ? formatDate(latestFollowUp.followedUpDate) : <span className="text-slate-500">—</span>}</td>
+                                        <td className="max-w-[180px] px-4 py-4 text-sm text-slate-300"><span className="block truncate" title={latestFollowUp?.notes || ''}>{latestFollowUp?.notes || '—'}</span></td>
+                                        <td className="whitespace-nowrap px-4 py-4">
+                                            <button type="button" onClick={() => { setSelectedHistory(member.followUpHistory || []); setSelectedMemberName(member.memberName); setHistoryModalOpen(true); }} className="inline-flex items-center gap-2 rounded-lg border border-[#087BEB]/30 bg-[#087BEB]/10 px-3 py-2 text-sm font-medium text-[#48B5FF] transition hover:bg-[#087BEB]/20">
+                                                <History className="h-4 w-4" />{member.followUpHistory?.length || 0}
+                                            </button>
+                                        </td>
+                                        <td className="whitespace-nowrap px-4 py-4">
+                                            <button type="button" onClick={() => handleUpdateClick(member.userId)} className="inline-flex items-center gap-2 rounded-lg bg-[#087BEB] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#0665C5]">
+                                                <Edit2 className="h-4 w-4" />Update
+                                            </button>
+                                        </td>
+                                    </tr>
+                                );
+                            })}
                         </tbody>
                     </table>
                 </div>
-
-                {/* Pagination Controls */}
                 {!isLoading && !error && sortedMembers.length > 0 && (
-                    <div className="p-4 border-t border-[#D4AF37] border-opacity-20 bg-[#111827] flex items-center justify-between">
-                        <div className="text-sm text-gray-400">
-                            Showing {currentPage * membersPerPage + 1} to {Math.min((currentPage + 1) * membersPerPage, sortedMembers.length)} of {sortedMembers.length} members
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <button
-                                onClick={() => setCurrentPage(prev => Math.max(0, prev - 1))}
-                                disabled={currentPage === 0}
-                                className="p-2 bg-gray-700 hover:bg-gray-600 disabled:bg-gray-800 disabled:text-gray-600 text-white rounded-lg transition-colors"
-                            >
-                                <ChevronLeft className="h-5 w-5" />
-                            </button>
-                            <span className="text-gray-300 text-sm font-medium px-2">
-                                Page {currentPage + 1} of {totalPages || 1}
-                            </span>
-                            <button
-                                onClick={() => setCurrentPage(prev => Math.min(totalPages - 1, prev + 1))}
-                                disabled={currentPage >= totalPages - 1}
-                                className="p-2 bg-gray-700 hover:bg-gray-600 disabled:bg-gray-800 disabled:text-gray-600 text-white rounded-lg transition-colors"
-                            >
-                                <ChevronRight className="h-5 w-5" />
-                            </button>
+                    <div className="flex flex-col gap-3 border-t border-[#087BEB]/25 bg-[#0D1728] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                        <p className="text-xs text-slate-400 sm:text-sm">Showing {currentPage * membersPerPage + 1} to {Math.min((currentPage + 1) * membersPerPage, sortedMembers.length)} of {sortedMembers.length} members</p>
+                        <div className="flex items-center justify-between gap-3 sm:justify-end">
+                            <button type="button" onClick={() => setCurrentPage(prev => Math.max(0, prev - 1))} disabled={currentPage === 0} className="rounded-lg border border-slate-700 bg-slate-800 p-2 text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"><ChevronLeft className="h-5 w-5" /></button>
+                            <span className="text-sm text-slate-300">Page {currentPage + 1} of {totalPages || 1}</span>
+                            <button type="button" onClick={() => setCurrentPage(prev => Math.min(totalPages - 1, prev + 1))} disabled={currentPage >= totalPages - 1} className="rounded-lg border border-slate-700 bg-slate-800 p-2 text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"><ChevronRight className="h-5 w-5" /></button>
                         </div>
                     </div>
                 )}
             </div>
 
-            {/* Follow-up Modal */}
+            {/* Mobile member cards */}
+            <div className="flex flex-col gap-3 md:hidden">
+                {isLoading ? (
+                    <div className="rounded-xl border border-[#087BEB]/25 bg-[#0B1220] py-12 text-center text-slate-400"><span className="inline-flex items-center gap-3"><span className="h-5 w-5 animate-spin rounded-full border-2 border-[#087BEB] border-t-transparent" />Loading members...</span></div>
+                ) : error ? (
+                    <div className="rounded-xl border border-red-500/30 bg-[#0B1220] p-6 text-center text-red-400"><AlertTriangle className="mx-auto mb-2 h-6 w-6" />{error}</div>
+                ) : paginatedMembers.length === 0 ? (
+                    <div className="rounded-xl border border-[#087BEB]/25 bg-[#0B1220] px-4 py-12 text-center text-slate-400"><UserCheck className="mx-auto mb-2 h-8 w-8 text-emerald-400" />No expiring members match the selected filter<p className="mt-1 text-sm text-slate-500">Try adjusting your search or filters</p></div>
+                ) : paginatedMembers.map((member) => {
+                    const daysRemaining = calculateDaysRemaining(member.expiryDate);
+                    const latestFollowUp = member.followUpHistory?.length
+                        ? [...member.followUpHistory].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())[0]
+                        : null;
+                    return (
+                        <article key={member.userId} className="rounded-xl border border-[#087BEB]/30 bg-[#0B1220] p-4 shadow-lg shadow-black/10">
+                            <div className="flex items-start justify-between gap-3">
+                                <div className="min-w-0">
+                                    <h3 className="break-words text-base font-semibold text-white">{member.memberName}</h3>
+                                    <p className="mt-1 text-sm text-slate-400">{member.phone}</p>
+                                </div>
+                                <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${getDaysRemainingColor(daysRemaining)}`}>{getDaysRemainingText(daysRemaining)}</span>
+                            </div>
+                            <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4 border-t border-slate-800 pt-4">
+                                <div className="min-w-0"><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Email</p><p className="mt-1 break-all text-sm text-slate-300">{member.email || '—'}</p></div>
+                                <div><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Gender</p><p className="mt-1 text-sm text-slate-300">{member.gender || '—'}</p></div>
+                                <div className="min-w-0"><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Branch</p><p className="mt-1 break-words text-sm text-slate-300">{member.branchName}</p></div>
+                                <div className="min-w-0"><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Plan</p><p className="mt-1 break-words text-sm text-slate-300">{member.planName}</p></div>
+                                <div><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Expiry Date</p><p className="mt-1 text-sm text-slate-300">{formatDate(member.expiryDate)}</p></div>
+                                <div><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Followed Up</p><p className="mt-1 text-sm text-slate-300">{latestFollowUp ? formatDate(latestFollowUp.followedUpDate) : '—'}</p></div>
+                                <div className="col-span-2 min-w-0"><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Notes</p><p className="mt-1 break-words text-sm text-slate-300">{latestFollowUp?.notes || '—'}</p></div>
+                            </div>
+                            <div className="mt-4 flex gap-2 border-t border-slate-800 pt-4">
+                                <button type="button" onClick={() => { setSelectedHistory(member.followUpHistory || []); setSelectedMemberName(member.memberName); setHistoryModalOpen(true); }} className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#087BEB]/40 bg-[#087BEB]/10 px-3 py-2.5 text-sm font-semibold text-[#48B5FF]"><History className="h-4 w-4" />History ({member.followUpHistory?.length || 0})</button>
+                                <button type="button" onClick={() => handleUpdateClick(member.userId)} className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#087BEB] px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0665C5]"><Edit2 className="h-4 w-4" />Update</button>
+                            </div>
+                        </article>
+                    );
+                })}
+                {!isLoading && !error && sortedMembers.length > 0 && (
+                    <div className="flex flex-col gap-3 rounded-xl border border-[#087BEB]/25 bg-[#0D1728] p-3">
+                        <p className="text-center text-xs text-slate-400">Showing {currentPage * membersPerPage + 1} to {Math.min((currentPage + 1) * membersPerPage, sortedMembers.length)} of {sortedMembers.length} members</p>
+                        <div className="flex items-center justify-center gap-4">
+                            <button type="button" onClick={() => setCurrentPage(prev => Math.max(0, prev - 1))} disabled={currentPage === 0} className="rounded-lg border border-slate-700 bg-slate-800 p-2 text-white disabled:opacity-40"><ChevronLeft className="h-5 w-5" /></button>
+                            <span className="text-sm text-slate-300">Page {currentPage + 1} of {totalPages || 1}</span>
+                            <button type="button" onClick={() => setCurrentPage(prev => Math.min(totalPages - 1, prev + 1))} disabled={currentPage >= totalPages - 1} className="rounded-lg border border-slate-700 bg-slate-800 p-2 text-white disabled:opacity-40"><ChevronRight className="h-5 w-5" /></button>
+                        </div>
+                    </div>
+                )}
+            </div>
+
+            {/* Follow-up modal */}
             {editingUserId !== null && (
-                <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-                    <div className="bg-[#1f2933] rounded-xl shadow-2xl border border-gray-700 w-full max-w-md mx-4">
-                        <div className="p-6 border-b border-gray-700">
-                            <div className="flex items-center justify-between">
-                                <h3 className="text-xl font-semibold text-white">Record Follow-up</h3>
-                                <button
-                                    onClick={handleCancelEdit}
-                                    className="text-gray-400 hover:text-white transition-colors"
-                                >
-                                    <X className="h-5 w-5" />
-                                </button>
+                <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/75 p-3 backdrop-blur-sm sm:p-5" onMouseDown={(e) => { if (e.target === e.currentTarget && !isSaving) handleCancelEdit(); }}>
+                    <div className="my-auto w-full max-w-lg overflow-hidden rounded-2xl border border-[#087BEB]/35 bg-[#101827] shadow-2xl shadow-black/50">
+                        <div className="flex items-center justify-between border-b border-slate-700/80 px-5 py-4 sm:px-6">
+                            <div><p className="text-xs font-semibold uppercase tracking-widest text-[#00A6FF]">Member management</p><h3 className="mt-1 text-lg font-bold text-white sm:text-xl">Record Follow-up</h3></div>
+                            <button type="button" onClick={handleCancelEdit} className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-700 hover:text-white"><X className="h-5 w-5" /></button>
+                        </div>
+                        <div className="space-y-4 p-5 sm:p-6">
+                            <div>
+                                <label className="mb-2 block text-sm font-medium text-slate-300">Follow-up Date <span className="text-red-400">*</span></label>
+                                <input type="date" value={followedUpDate} onChange={(e) => setFollowedUpDate(e.target.value)} className="w-full rounded-xl border border-[#087BEB]/35 bg-[#080F1D] px-4 py-3 text-white outline-none focus:border-[#00A6FF] focus:ring-2 focus:ring-[#087BEB]/20" />
+                            </div>
+                            <div>
+                                <label className="mb-2 block text-sm font-medium text-slate-300">Notes</label>
+                                <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Add notes about the follow-up (optional)" rows={4} className="w-full resize-y rounded-xl border border-[#087BEB]/35 bg-[#080F1D] px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-[#00A6FF] focus:ring-2 focus:ring-[#087BEB]/20" />
                             </div>
                         </div>
-                        
-                        <div className="p-6 space-y-4">
-                            <div>
-                                <label className="block text-sm font-medium text-gray-300 mb-2">
-                                    Follow-up Date <span className="text-red-500">*</span>
-                                </label>
-                                <input
-                                    type="date"
-                                    value={followedUpDate}
-                                    onChange={(e) => setFollowedUpDate(e.target.value)}
-                                    className="w-full bg-[#1a1a1a] text-white px-4 py-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4AF37] border border-[#D4AF37]/30"
-                                />
-                            </div>
-                            
-                            <div>
-                                <label className="block text-sm font-medium text-gray-300 mb-2">
-                                    Notes
-                                </label>
-                                <textarea
-                                    value={notes}
-                                    onChange={(e) => setNotes(e.target.value)}
-                                    placeholder="Add notes about the follow-up (optional)"
-                                    rows={4}
-                                    className="w-full bg-[#1a1a1a] text-white px-4 py-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D4AF37] border border-[#D4AF37]/30 resize-none"
-                                />
-                            </div>
-                        </div>
-                        
-                        <div className="p-6 border-t border-gray-700 flex gap-3">
-                            <button
-                                onClick={handleCancelEdit}
-                                disabled={isSaving}
-                                className="flex-1 px-4 py-2.5 bg-gray-700 hover:bg-gray-600 disabled:bg-gray-800 disabled:cursor-not-allowed text-white rounded-lg transition-colors font-medium"
-                            >
-                                Cancel
-                            </button>
-                            <button
-                                onClick={() => handleSaveFollowUp(editingUserId)}
-                                disabled={isSaving || !followedUpDate}
-                                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#D4AF37] hover:bg-[#B8860B] text-black disabled:bg-gray-800 disabled:cursor-not-allowed text-white rounded-lg transition-colors font-medium"
-                                title={!followedUpDate ? 'Please select a follow-up date' : ''}
-                            >
-                                {isSaving ? (
-                                    <>
-                                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                                        Saving...
-                                    </>
-                                ) : (
-                                    <>
-                                        <Save className="h-4 w-4" />
-                                        Save
-                                    </>
-                                )}
+                        <div className="flex flex-col-reverse gap-3 border-t border-slate-700/80 p-5 sm:flex-row sm:justify-end sm:px-6">
+                            <button type="button" onClick={handleCancelEdit} disabled={isSaving} className="rounded-xl border border-slate-600 px-5 py-3 text-sm font-semibold text-slate-300 transition hover:bg-slate-800 disabled:opacity-50 sm:min-w-28">Cancel</button>
+                            <button type="button" onClick={() => handleSaveFollowUp(editingUserId)} disabled={isSaving || !followedUpDate} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#087BEB] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0665C5] disabled:cursor-not-allowed disabled:opacity-50 sm:min-w-36">
+                                {isSaving ? <><span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />Saving...</> : <><Save className="h-4 w-4" />Save</>}
                             </button>
                         </div>
                     </div>
                 </div>
             )}
 
-            {/* History Modal */}
+            {/* Follow-up history modal */}
             {historyModalOpen && (
-                <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-                    <div className="bg-[#1a1a1a] rounded-2xl shadow-2xl border border-[#D4AF37] border-opacity-20 w-full max-w-3xl flex flex-col overflow-hidden">
-                        <div className="px-6 py-5 border-b border-gray-700 bg-gradient-to-r from-[#D4AF37]/20 to-[#D4AF37]/10">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <h3 className="text-xl font-bold text-white mb-1">Follow-up History</h3>
-                                    <p className="text-sm text-gray-400">{selectedMemberName} • {selectedHistory.length} record(s)</p>
-                                </div>
-                                <button
-                                    onClick={() => setHistoryModalOpen(false)}
-                                    className="text-gray-400 hover:text-white transition-colors hover:bg-gray-700 rounded-lg p-2"
-                                >
-                                    <X className="h-5 w-5" />
-                                </button>
-                            </div>
+                <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/75 p-3 backdrop-blur-sm sm:p-5" onMouseDown={(e) => { if (e.target === e.currentTarget) setHistoryModalOpen(false); }}>
+                    <div className="my-auto flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#087BEB]/35 bg-[#0B1220] shadow-2xl shadow-black/50">
+                        <div className="flex items-center justify-between border-b border-slate-700/80 bg-[#101827] px-5 py-4 sm:px-6">
+                            <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-widest text-[#00A6FF]">Member activity</p><h3 className="mt-1 text-lg font-bold text-white sm:text-xl">Follow-up History</h3><p className="mt-1 truncate text-sm text-slate-400">{selectedMemberName} · {selectedHistory.length} record(s)</p></div>
+                            <button type="button" onClick={() => setHistoryModalOpen(false)} className="ml-3 rounded-lg p-2 text-slate-400 transition hover:bg-slate-700 hover:text-white"><X className="h-5 w-5" /></button>
                         </div>
-                        
-                        <div className="p-6 overflow-auto max-h-[500px] bg-[#0a0a0a]">
+                        <div className="flex-1 space-y-3 overflow-y-auto p-4 sm:p-6">
                             {selectedHistory.length === 0 ? (
-                                <div className="text-center py-16 text-gray-400">
-                                    <div className="bg-gray-800/50 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                                        <History className="h-10 w-10 opacity-50" />
+                                <div className="py-12 text-center text-slate-400"><History className="mx-auto mb-3 h-9 w-9 text-slate-500" /><p className="font-medium">No follow-up history found</p><p className="mt-1 text-sm text-slate-500">Records will appear here once follow-ups are logged</p></div>
+                            ) : [...selectedHistory].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).map((record, index) => (
+                                <article key={record.id} className="rounded-xl border border-slate-700/80 bg-[#101827] p-4 sm:p-5">
+                                    <div className="flex items-start justify-between gap-3">
+                                        <div className="flex items-center gap-2"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#087BEB]/20 text-sm font-bold text-[#48B5FF]">{selectedHistory.length - index}</span><div><p className="text-sm font-semibold text-white">{formatDate(record.followedUpDate)}</p><p className="text-xs text-slate-500">Follow-up Date</p></div></div>
+                                        <Calendar className="h-5 w-5 shrink-0 text-[#00A6FF]" />
                                     </div>
-                                    <p className="text-lg font-medium">No follow-up history found</p>
-                                    <p className="text-sm text-gray-500 mt-1">Records will appear here once follow-ups are logged</p>
-                                </div>
-                            ) : (
-                                <div className="space-y-4">
-                                    {[...selectedHistory]
-                                        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-                                        .map((record, index) => (
-                                        <div
-                                            key={record.id}
-                                            className="bg-[#23292F] rounded-xl p-5 border border-gray-700 hover:border-[#D4AF37]/50 transition-all hover:shadow-lg hover:shadow-[#D4AF37]/10 relative"
-                                        >
-                                            {/* Number Badge */}
-                                            <div className="absolute -top-3 -left-3 bg-gradient-to-br from-[#D4AF37] to-[#B8860B] text-black rounded-full w-10 h-10 flex items-center justify-center text-lg font-bold shadow-lg border-4 border-[#1a2027]">
-                                                {selectedHistory.length - index}
-                                            </div>
-                                            
-                                            <div className="ml-6">
-                                                <div className="flex items-start justify-between mb-4">
-                                                    <div>
-                                                        <div className="flex items-center gap-2 mb-1">
-                                                            <Calendar className="h-4 w-4 text-[#D4AF37]" />
-                                                            <p className="text-base text-white font-semibold">{formatDate(record.followedUpDate)}</p>
-                                                        </div>
-                                                        <p className="text-xs text-gray-500">Follow-up Date</p>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div className="space-y-3">
-                                                    <div>
-                                                        <p className="text-xs font-medium text-gray-400 mb-2 uppercase tracking-wide">Notes</p>
-                                                        <div className="text-gray-300 text-sm bg-[#111827] rounded-lg p-4 border border-[#D4AF37]/50">
-                                                            {record.notes ? (
-                                                                <p className="leading-relaxed">{record.notes}</p>
-                                                            ) : (
-                                                                <p className="italic text-gray-500">No notes provided</p>
-                                                            )}
-                                                        </div>
-                                                    </div>
-                                                    
-                                                    <div className="flex items-center gap-2 text-xs text-gray-500 pt-2 border-t border-gray-700/50">
-                                                        <div className="flex items-center gap-1.5">
-                                                            <div className="w-1.5 h-1.5 rounded-full bg-green-500"></div>
-                                                            <span>Recorded: {new Date(record.createdAt).toLocaleString('en-IN', {
-                                                                day: '2-digit',
-                                                                month: 'short',
-                                                                year: 'numeric',
-                                                                hour: '2-digit',
-                                                                minute: '2-digit'
-                                                            })}</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
+                                    <div className="mt-4 rounded-lg border border-slate-700/70 bg-[#080F1D] p-3 sm:p-4"><p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500">Notes</p><p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-300">{record.notes || <span className="italic text-slate-500">No notes provided</span>}</p></div>
+                                    <p className="mt-3 border-t border-slate-700/70 pt-3 text-xs text-slate-500">Recorded: {new Date(record.createdAt).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
+                                </article>
+                            ))}
                         </div>
-                        
-                        <div className="p-4 border-t border-gray-700">
-                            <button
-                                onClick={() => setHistoryModalOpen(false)}
-                                className="w-full px-4 py-2.5 bg-[#D4AF37] hover:bg-[#B8860B] text-black border border-[#D4AF37]/20 rounded-lg transition-colors font-medium"
-                            >
-                                Close
-                            </button>
-                        </div>
+                        <div className="border-t border-slate-700/80 p-4"><button type="button" onClick={() => setHistoryModalOpen(false)} className="w-full rounded-xl bg-[#087BEB] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0665C5]">Close</button></div>
                     </div>
                 </div>
             )}
-            
-            <Toast
-                message={toastMessage}
-                type={toastType}
-                isVisible={toastVisible}
-                onClose={() => setToastVisible(false)}
-            />
+
+            <Toast message={toastMessage} type={toastType} isVisible={toastVisible} onClose={() => setToastVisible(false)} />
         </div>
     );
 };

@@ -622,111 +622,174 @@ function App() {
           <Login onLogin={handleLogin} />
         )
       ) : (
-        <div className="min-h-screen bg-black flex">
+        <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#080D18] flex">
           {/* Sidebar Overlay (only for mobile screens) */}
           <div
-            className={`fixed inset-0 bg-black transition-opacity duration-300 lg:hidden ${sidebarOpen ? 'opacity-50 z-40' : 'opacity-0 -z-10'}`}
+            className={`fixed inset-0 bg-[#020711]/75 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden ${sidebarOpen ? 'z-40 opacity-100' : 'pointer-events-none -z-10 opacity-0'}`}
             onClick={() => setSidebarOpen(false)}
           />
 
           {/* Sidebar */}
-          <div className={`
-        fixed inset-y-0 left-0 z-50 bg-[#1a1a1a] text-white transform transition-all duration-300 ease-in-out flex flex-col
-        ${sidebarOpen ? 'w-72' : 'w-16'}
-      `}>
-            <div className={`flex items-center ${sidebarOpen ? 'justify-between h-56 px-6' : 'justify-center h-20 px-0'} border-b border-[#D4AF37] border-opacity-20 flex-shrink-0`}>
+          <aside
+            className={`
+              fixed inset-y-0 left-0 z-50 flex flex-col
+              bg-[#0D1626] text-white
+              border-r border-[#1E3550]
+              shadow-[12px_0_40px_rgba(0,0,0,0.22)]
+              transition-[width,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]
+              ${sidebarOpen
+                ? 'w-[288px] translate-x-0'
+                : 'w-[78px] -translate-x-full lg:translate-x-0'}
+              lg:translate-x-0
+            `}
+          >
+            {/* Brand */}
+            <div className={`
+              relative flex flex-shrink-0 items-center border-b border-[#1E3550]/80
+              ${sidebarOpen ? 'h-[128px] justify-center px-5' : 'h-[112px] justify-center px-2'}
+            `}>
               {sidebarOpen ? (
-                <>
-                  <div className="flex-1 flex justify-center">
-                    <img src={logoImage} alt="Future Fitness Logo" className="h-[100px] w-[120px] p-0" />
-                  </div>
-                  <button
-                    onClick={() => setSidebarOpen(false)}
-                    className="text-[#E7EFEA] hover:text-white lg:hidden"
-                  >
-                    <X className="h-6 w-6" />
-                  </button>
-                </>
-              ) : (
-                <div className="flex flex-col items-center justify-center">
-                  <img src={logoImage} alt="Future Fitness Logo" className="h-[40px] w-[48px]" />
+                <div className="flex h-full w-full items-center justify-center py-3">
+                  <img
+                    src={logoImage}
+                    alt="RC Fitness Studio"
+                    className="h-[104px] w-[142px] object-contain drop-shadow-[0_8px_18px_rgba(8,123,235,0.16)]"
+                  />
                 </div>
+              ) : (
+                <img
+                  src={logoImage}
+                  alt="RC Fitness"
+                  className="h-[48px] w-[54px] object-contain"
+                />
               )}
             </div>
 
-            <div className="flex flex-col flex-1 min-h-0"> {/* Use flex-1 and min-h-0 for proper flex behavior */}
-              <nav className={`${sidebarOpen ? 'mt-8 px-4' : 'mt-6'} text-sm flex-1 ${sidebarOpen ? 'overflow-y-auto' : 'overflow-visible'}`}>
-                {menuItems.map((group, index) => (
-                  <div key={index} className={`${sidebarOpen ? 'mb-10' : 'mb-4'}`}>
-                    {sidebarOpen && (
-                      <h4 className="text-gray-400 font-semibold mb-3 uppercase text-xs tracking-wide px-1">
+            {/* Navigation */}
+            <nav className={`
+              min-h-0 flex-1 overflow-y-auto overflow-x-hidden py-7
+              scrollbar-thin scrollbar-thumb-[#263B56] scrollbar-track-transparent
+              ${sidebarOpen ? 'px-4' : 'px-3'}
+            `}>
+              {menuItems.map((group, groupIndex) => (
+                <div
+                  key={group.section}
+                  className={groupIndex === menuItems.length - 1 ? 'mb-0' : 'mb-8'}
+                >
+                  {sidebarOpen && (
+                    <div className="mb-3 flex items-center gap-2 px-3">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.19em] text-slate-500">
                         {group.section}
-                      </h4>
-                    )}
+                      </span>
+                      <span className="h-px flex-1 bg-gradient-to-r from-[#087BEB]/30 to-transparent" />
+                    </div>
+                  )}
+
+                  <div className="space-y-1.5">
                     {group.items.map((item) => {
                       const Icon = item.icon;
+                      const isActive = activeMenu === item.id;
+
                       return (
                         <button
                           key={item.id}
                           onClick={() => {
                             setActiveMenu(item.id);
-                            // Don't close sidebar when clicking menu items
+                            if (window.innerWidth < 1024) setSidebarOpen(false);
                           }}
-                          className={`w-full ${sidebarOpen ? 'flex items-center space-x-3 px-4 py-3 text-left' : 'flex justify-center py-3'} mb-2 rounded-lg transition-colors duration-200
-                       ${activeMenu === item.id
-                              ? 'bg-[#D4AF37] text-[black] shadow-lg'
-                              : 'text-gray-300 hover:bg-[#D4AF37] hover:text-[black]'}
-                     `}
-                          title={!sidebarOpen ? item.label : ""}
+                          title={!sidebarOpen ? item.label : undefined}
+                          aria-current={isActive ? 'page' : undefined}
+                          className={`
+                            group relative flex w-full items-center rounded-xl
+                            transition-all duration-200 ease-out
+                            focus-visible:outline-none focus-visible:ring-2
+                            focus-visible:ring-[#168BFF] focus-visible:ring-offset-2
+                            focus-visible:ring-offset-[#0D1626]
+                            ${sidebarOpen
+                              ? 'min-h-[48px] gap-3.5 px-3.5 text-left'
+                              : 'mx-auto h-[48px] max-w-[52px] justify-center'}
+                            ${isActive
+                              ? 'border border-[#168BFF]/30 bg-gradient-to-r from-[#087BEB]/20 via-[#13243A] to-[#FF6500]/10 text-white shadow-[0_8px_22px_rgba(0,0,0,0.18)]'
+                              : 'border border-transparent text-slate-300 hover:border-[#244361] hover:bg-[#142238] hover:text-white'}
+                          `}
                         >
-                          <Icon className={`${sidebarOpen ? 'h-5 w-5' : 'h-6 w-6'}`} />
-                          {sidebarOpen && <span className="font-medium">{item.label}</span>}
+                          {isActive && (
+                            <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-gradient-to-b from-[#168BFF] to-[#FF6500]" />
+                          )}
+                          <span className={`
+                            flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg
+                            transition-all duration-200
+                            ${isActive
+                              ? 'bg-[#087BEB]/15 text-[#45A4FF]'
+                              : 'text-slate-400 group-hover:bg-[#087BEB]/10 group-hover:text-[#45A4FF]'}
+                          `}>
+                            <Icon className="h-[19px] w-[19px]" strokeWidth={1.9} />
+                          </span>
+                          {sidebarOpen && (
+                            <span className="min-w-0 flex-1 truncate text-[13px] font-medium tracking-[0.01em]">
+                              {item.label}
+                            </span>
+                          )}
+                          {isActive && sidebarOpen && (
+                            <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gradient-to-r from-[#168BFF] to-[#FF6500] shadow-[0_0_10px_rgba(22,139,255,0.55)]" />
+                          )}
                         </button>
                       );
                     })}
                   </div>
-                ))}
-              </nav>
+                </div>
+              ))}
+            </nav>
 
-              {/* Logout button placed at bottom of sidebar with proper margin */}
-              <div className={`${sidebarOpen ? 'px-4' : 'px-0'} py-4 border-t border-[#D4AF37] border-opacity-20 flex-shrink-0`}>
-                <button
-                  onClick={handleLogout}
-                  disabled={isLoggingOut}
-                  className={`w-full ${sidebarOpen ? 'flex items-center space-x-3 px-4 py-3 text-left' : 'flex justify-center py-3'} text-gray-300 hover:bg-[#D4AF37] hover:text-[black] rounded-lg transition-colors duration-200 ${isLoggingOut ? 'opacity-80 cursor-not-allowed' : ''}`}
-                  title={!sidebarOpen ? "Logout" : ""}
-                >
-                  {isLoggingOut ? (
-                    <>
-                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white" />
-                      {sidebarOpen && <span className="font-medium ml-3">Logging out...</span>}
-                    </>
-                  ) : (
-                    <>
-                      <LogOut className={`${sidebarOpen ? 'h-5 w-5' : 'h-6 w-6'}`} />
-                      {sidebarOpen && <span className="font-medium">Logout</span>}
-                    </>
-                  )}
-                </button>
-              </div>
+            {/* Sidebar footer */}
+            <div className={`
+              flex-shrink-0 border-t border-[#1E3550]/80 bg-[#0A1321]/70
+              ${sidebarOpen ? 'p-4' : 'px-3 py-4'}
+            `}>
+              <button
+                onClick={handleLogout}
+                disabled={isLoggingOut}
+                title={!sidebarOpen ? 'Logout' : undefined}
+                className={`
+                  group flex min-h-[48px] w-full items-center rounded-xl
+                  text-slate-300 transition-all duration-200
+                  hover:border-red-500/20 hover:bg-red-500/10 hover:text-red-300
+                  disabled:cursor-not-allowed disabled:opacity-60
+                  ${sidebarOpen ? 'gap-3.5 border border-transparent px-3.5 text-left' : 'justify-center'}
+                `}
+              >
+                {isLoggingOut ? (
+                  <>
+                    <span className="h-5 w-5 flex-shrink-0 animate-spin rounded-full border-2 border-slate-500 border-t-white" />
+                    {sidebarOpen && <span className="text-[13px] font-medium">Logging out...</span>}
+                  </>
+                ) : (
+                  <>
+                    <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors group-hover:bg-red-500/10 group-hover:text-red-300">
+                      <LogOut className="h-[19px] w-[19px]" />
+                    </span>
+                    {sidebarOpen && <span className="text-[13px] font-medium">Logout</span>}
+                  </>
+                )}
+              </button>
             </div>
-          </div>
+          </aside>
 
           {/* Main Content */}
-          <div className={`flex-1 flex flex-col overflow-hidden bg-black transition-all duration-300 ease-in-out ${sidebarOpen ? 'ml-16 lg:ml-72' : 'ml-16'}`}>
+          <div className={`min-w-0 flex-1 flex flex-col overflow-hidden bg-[#080D18] transition-[margin] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${sidebarOpen ? 'ml-0 lg:ml-[288px]' : 'ml-0 lg:ml-[78px]'}`}>
             {/* Header */}
-            <header className="bg-black shadow-sm h-20 flex items-center justify-between px-6">
+            <header className="sticky top-0 z-30 min-h-[76px] flex items-center justify-between gap-3 border-b border-[#1E3550]/50 bg-[#080D18]/95 px-3 shadow-[0_8px_24px_rgba(0,0,0,0.12)] backdrop-blur-xl sm:px-6">
               <div className="flex items-center space-x-4">
                 {/* Sidebar Toggle Button (visible on all screens) */}
                 <button
                   onClick={() => setSidebarOpen(!sidebarOpen)}
-                  className="text-gray-300 hover:text-white flex items-center justify-center p-2 rounded-lg hover:bg-[#2a2a2a] transition-colors"
+                  className="text-gray-300 hover:text-white flex items-center justify-center p-2 rounded-lg hover:bg-[#1B2638] transition-colors"
                   aria-label="Toggle Sidebar"
                   title={sidebarOpen ? "Collapse Sidebar" : "Expand Sidebar"}
                 >
                   <FiSidebar className="h-6 w-6 text-white" />
                 </button>
-                <h2 className="text-3xl font-bold text-white capitalize">
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white capitalize truncate">
                   {menuItems.flatMap(section => section.items).find(item => item.id === activeMenu)?.label || 'Dashboard'}
                 </h2>
               </div>
@@ -751,16 +814,16 @@ function App() {
                         // Dropdown button for all other cases
                         <button
                           onClick={() => setShowBranchDropdown(!showBranchDropdown)}
-                          className="flex items-center space-x-2 px-3 py-2 bg-[#1a1a1a] text-gray-300 text-sm rounded-lg hover:bg-[#2a2a2a] transition-colors border border-[#D4AF37] border-opacity-20"
+                          className="flex items-center space-x-2 px-3 py-2 bg-[#111827] text-gray-300 text-sm rounded-lg hover:bg-[#1B2638] transition-colors border border-[#087BEB] border-opacity-20"
                         >
-                          <MapPin className="h-4 w-4 text-[#D4AF37]" />
+                          <MapPin className="h-4 w-4 text-[#087BEB]" />
                           <span className="hidden sm:inline">{selectedBranch}</span>
                           <ChevronDown className="h-4 w-4" />
                         </button>
                       )}
 
                       {showBranchDropdown && !(activeMenu === 'dashboard' && dashboardHasSingleBranch) && (
-                        <div className="absolute right-0 z-10 mt-2 w-56 rounded-md shadow-lg bg-[#1a1a1a] ring-1 ring-[#D4AF37] ring-opacity-30">
+                        <div className="absolute right-0 z-10 mt-2 w-56 rounded-md shadow-lg bg-[#111827] ring-1 ring-[#087BEB] ring-opacity-30">
                           <div className="py-1" role="menu" aria-orientation="vertical">
                             {/* Show "All Branches" option only when appropriate */}
                             {((activeMenu !== 'payments' && activeMenu !== 'subscriptions') ||
@@ -774,8 +837,8 @@ function App() {
                                     setShowBranchDropdown(false);
                                   }}
                                   className={`block px-4 py-2 text-sm w-full text-left ${selectedBranch === 'All Branches'
-                                    ? 'bg-[#2a2a2a] text-[#D4AF37]'
-                                    : 'text-gray-300 hover:bg-[#2a2a2a] hover:text-[#D4AF37]'
+                                    ? 'bg-[#1B2638] text-[#00A6FF]'
+                                    : 'text-gray-300 hover:bg-[#1B2638] hover:text-[#00A6FF]'
                                     }`}
                                   role="menuitem"
                                 >
@@ -803,8 +866,8 @@ function App() {
                                       setShowBranchDropdown(false);
                                     }}
                                     className={`block px-4 py-2 text-sm w-full text-left ${selectedBranch === branch.name
-                                      ? 'bg-[#2a2a2a] text-[#D4AF37]'
-                                      : 'text-gray-300 hover:bg-[#2a2a2a] hover:text-[#D4AF37]'
+                                      ? 'bg-[#1B2638] text-[#00A6FF]'
+                                      : 'text-gray-300 hover:bg-[#1B2638] hover:text-[#00A6FF]'
                                       }`}
                                     role="menuitem"
                                   >
@@ -821,30 +884,37 @@ function App() {
 
                 <div className="hidden md:flex items-center space-x-2 text-sm text-gray-300 relative" ref={profileDropdownRef}>
                   <div
-                    className="flex items-center space-x-2 cursor-pointer"
                     onClick={() => setShowProfileDropdown(!showProfileDropdown)}
+                    className="group flex cursor-pointer items-center gap-2.5 rounded-full border border-[#1E3550] bg-[#101B2B] py-1.5 pl-1.5 pr-3 shadow-[0_4px_14px_rgba(0,0,0,0.16)] transition-all duration-200 hover:border-[#087BEB]/60 hover:bg-[#142238] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168BFF]/70"
                   >
-                    <div className="w-8 h-8 bg-[#D4AF37] rounded-full flex items-center justify-center">
-                      <span className="text-black font-medium">
-                        {currentUser?.name?.charAt(0) || currentUser?.fullName?.charAt(0) || 'A'}
-                      </span>
+                    <div className="relative flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#087BEB] via-[#168BFF] to-[#FF6500] p-[1.5px] shadow-[0_0_14px_rgba(8,123,235,0.22)]">
+                      <div className="flex h-full w-full items-center justify-center rounded-full bg-[#101B2B]">
+                        <span className="text-sm font-semibold text-white">
+                          {(currentUser?.fullName || currentUser?.name || 'User').charAt(0).toUpperCase()}
+                        </span>
+                      </div>
                     </div>
-                    <div className="flex flex-col">
-                      <span className="text-lg text-white">
+                    <div className="flex min-w-0 flex-col items-start leading-tight">
+                      <span className="max-w-[150px] truncate text-[13px] font-semibold tracking-[0.01em] text-slate-100 transition-colors group-hover:text-white">
                         {currentUser?.fullName || currentUser?.name || 'User'}
                       </span>
+                      <span className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-500">
+                        {currentUser?.roleTitle || currentUser?.role || 'Account'}
+                      </span>
                     </div>
-                    <ChevronDown className="h-4 w-4 text-gray-300" />
+                    <span className="ml-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full text-slate-400 transition-all duration-200 group-hover:bg-[#087BEB]/15 group-hover:text-[#45A4FF]">
+                      <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${showProfileDropdown ? 'rotate-180' : ''}`} />
+                    </span>
                   </div>
 
                   {/* Profile Dropdown Menu */}
                   {showProfileDropdown && (
-                    <div className="absolute right-0 top-full mt-2 min-w-[18rem] max-w-md w-auto rounded-xl shadow-lg bg-[#1a1a1a] border border-[#D4AF37] border-opacity-30 z-50 overflow-hidden">
+                    <div className="absolute right-0 top-full mt-2 min-w-[18rem] max-w-md w-auto rounded-xl shadow-lg bg-[#111827] border border-[#087BEB] border-opacity-30 z-50 overflow-hidden">
                       {/* Profile Section */}
-                      <div className="p-4 bg-[#242424]">
+                      <div className="p-4 bg-[#1B2638]">
                         <div className="flex items-center space-x-3">
-                          <div className="w-10 h-10 flex-shrink-0 bg-[#D4AF37] rounded-full flex items-center justify-center">
-                            <span className="text-black font-semibold text-lg">
+                          <div className="w-10 h-10 flex-shrink-0 bg-[#087BEB] rounded-full flex items-center justify-center">
+                            <span className="text-white font-semibold text-lg">
                               {currentUser?.name?.charAt(0) || currentUser?.fullName?.charAt(0) || 'A'}
                             </span>
                           </div>
@@ -862,7 +932,7 @@ function App() {
                       </div>
 
                       {/* Divider */}
-                      <div className="border-t border-[#D4AF37] border-opacity-20"></div>
+                      <div className="border-t border-[#087BEB] border-opacity-20"></div>
 
                       {/* Menu Options */}
                       <div className="py-2 whitespace-normal">
@@ -920,7 +990,7 @@ function App() {
             </header>
 
             {/* Page Content */}
-            <main className="flex-1 overflow-auto p-6 bg-black">
+            <main className="flex-1 min-w-0 overflow-auto p-3 sm:p-6 bg-[#080D18]">
               {renderContent()}
             </main>
           </div>
