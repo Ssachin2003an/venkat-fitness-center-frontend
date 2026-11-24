@@ -3206,38 +3206,53 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
                         {/* Calculate Stats */}
                         {(() => {
+                          // Use local calendar dates and mutually exclusive ranges so each
+                          // birthday is counted in exactly one card.
                           const today = new Date();
-                          const tomorrow = new Date(today);
-                          tomorrow.setDate(tomorrow.getDate() + 1);
+                          today.setHours(0, 0, 0, 0);
 
                           // Filter birthdays by selected branch
                           const filteredBirthdays = birthdays.filter(birthday =>
                             selectedBranch === 'All Branches' || birthday.branchName === selectedBranch
                           );
 
-                          // Helper to check if same day and month
-                          const isSameDate = (d1: Date, d2: Date) => {
-                            return d1.getDate() === d2.getDate() && d1.getMonth() === d2.getMonth();
+                          const getUpcomingBirthdayDays = (dateOfBirth: string): number | null => {
+                            const dob = new Date(dateOfBirth);
+                            if (Number.isNaN(dob.getTime())) return null;
+
+                            // Build this year's birthday using local date components.
+                            let upcoming = new Date(today.getFullYear(), dob.getMonth(), dob.getDate());
+                            upcoming.setHours(0, 0, 0, 0);
+
+                            // If this year's birthday has passed, use next year's birthday.
+                            if (upcoming < today) {
+                              upcoming = new Date(today.getFullYear() + 1, dob.getMonth(), dob.getDate());
+                              upcoming.setHours(0, 0, 0, 0);
+                            }
+
+                            return Math.round((upcoming.getTime() - today.getTime()) / 86400000);
                           };
 
-                          const todayCount = filteredBirthdays.filter(b => isSameDate(new Date(b.dateOfBirth), today)).length;
-                          const tomorrowCount = filteredBirthdays.filter(b => isSameDate(new Date(b.dateOfBirth), tomorrow)).length;
+                          const birthdayDayOffsets = filteredBirthdays.map(birthday =>
+                            getUpcomingBirthdayDays(birthday.dateOfBirth)
+                          );
 
-                          const weekCount = filteredBirthdays.filter(b => {
-                            const d = new Date(b.dateOfBirth);
-                            // Set year to current year for comparison using time
-                            const currentYearBirthday = new Date(today.getFullYear(), d.getMonth(), d.getDate());
-                            // If birthday has passed this year, check next year? No, we only look at "This Month" data usually, 
-                            // but logic should be robust.
-                            // However, since we strictly rely on 'birthdays' array which is fetched for CURRENT MONTH, 
-                            // we only care about days relative to now.
+                          const todayCount = birthdayDayOffsets.filter(days => days === 0).length;
+                          const tomorrowCount = birthdayDayOffsets.filter(days => days === 1).length;
 
-                            const timeDiff = currentYearBirthday.getTime() - today.getTime();
-                            const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
-                            return daysDiff >= 0 && daysDiff < 7;
-                          }).length;
+                          // Week excludes today and tomorrow: birthdays 2–7 days away.
+                          const weekCount = birthdayDayOffsets.filter(
+                            days => days !== null && days >= 2 && days <= 7
+                          ).length;
 
-                          const monthCount = filteredBirthdays.length;
+                          // Month excludes today, tomorrow, and the next 7 days.
+                          // This counts the remaining birthdays in the current-month API result.
+                          const daysRemainingInCurrentMonth = new Date(
+                            today.getFullYear(), today.getMonth() + 1, 0
+                          ).getDate() - today.getDate();
+                          const monthCount = birthdayDayOffsets.filter(
+                            days => days !== null && days >= 8 && days <= daysRemainingInCurrentMonth
+                          ).length;
 
                           return (
                             <>
@@ -4590,14 +4605,14 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
           {/* Enquiry Modal */}
           {
             showEnquiryModal && (
-              <div className="fixed inset-0 bg-[#080D18] bg-opacity-70 z-50 flex items-center justify-center p-4">
-                <div className="bg-[#111827] rounded-xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
-                  <div className="p-6 border-b border-[#087BEB] border-opacity-30 flex justify-between items-center">
+              <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                <div className="relative bg-[#151515] rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-[#343434] border-t-2 border-t-[#FF6500]">
+                  <div className="p-6 sm:p-7 border-b border-[#303030] flex justify-between items-center sticky top-0 bg-[#151515] z-10">
                     <div className="flex items-center space-x-3">
-                      <div className="bg-[#087BEB] bg-opacity-20 p-2 rounded-full">
-                        <Plus className="h-6 w-6 text-[#087BEB]" />
+                      <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-[#087BEB] to-[#FF6500] flex items-center justify-center shadow-lg">
+                        <Plus className="h-6 w-6 text-white" />
                       </div>
-                      <h2 className="text-2xl font-bold text-white">Add Enquiry</h2>
+                      <h2 className="text-2xl font-bold text-white">Create New Enquiry</h2>
                     </div>
                     <button
                       onClick={() => {
@@ -4611,16 +4626,16 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                     </button>
                   </div>
 
-                  <div className="p-6">
-                    <div className="space-y-4">
+                  <div className="p-6 sm:p-7">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
                       {/* Name */}
                       <div>
-                        <label className="block text-gray-400 text-sm mb-1">Name *</label>
+                        <label className="block text-[#A5A5A5] text-sm font-medium mb-2">Name *</label>
                         <input
                           type="text"
                           value={enquiryForm.name}
                           onChange={(e) => setEnquiryForm({ ...enquiryForm, name: e.target.value })}
-                          className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none"
+                          className="w-full h-14 bg-[#0D111B] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] placeholder:text-[#89919E]"
                           placeholder="Enter name"
                         />
                       </div>
@@ -4628,7 +4643,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                       {/* Branch - Hide if only one branch */}
                       {branches.length > 1 && (
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Branch *</label>
+                          <label className="block text-[#A5A5A5] text-sm font-medium mb-2">Branch *</label>
                           <select
                             value={enquiryForm.branchId}
                             onChange={async (e) => {
@@ -4654,7 +4669,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                 setEnquirySubscriptions([]);
                               }
                             }}
-                            className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none"
+                            className="w-full h-14 bg-[#0D111B] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] placeholder:text-[#89919E]"
                           >
                             <option value={0}>Select Branch</option>
                             {branches.map((branch) => (
@@ -4668,12 +4683,12 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
                       {/* Plan Dropdown */}
                       <div>
-                        <label className="block text-gray-400 text-sm mb-1">Plan *</label>
+                        <label className="block text-[#A5A5A5] text-sm font-medium mb-2">Plan *</label>
                         <select
                           value={enquiryForm.planId}
                           onChange={(e) => setEnquiryForm({ ...enquiryForm, planId: parseInt(e.target.value) })}
                           disabled={enquiryForm.branchId === 0 || isLoadingEnquirySubscriptions}
-                          className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none disabled:opacity-50"
+                          className="w-full h-14 bg-[#0D111B] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] disabled:opacity-50"
                         >
                           <option value={0}>
                             {enquiryForm.branchId === 0
@@ -4692,35 +4707,35 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
                       {/* Phone Number */}
                       <div>
-                        <label className="block text-gray-400 text-sm mb-1">Phone Number *</label>
+                        <label className="block text-[#A5A5A5] text-sm font-medium mb-2">Phone Number *</label>
                         <input
                           type="tel"
                           value={enquiryForm.phone}
                           onChange={(e) => setEnquiryForm({ ...enquiryForm, phone: e.target.value })}
-                          className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none"
+                          className="w-full h-14 bg-[#0D111B] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] placeholder:text-[#89919E]"
                           placeholder="Enter phone number"
                         />
                       </div>
 
                       {/* Email */}
                       <div>
-                        <label className="block text-gray-400 text-sm mb-1">Email (Optional)</label>
+                        <label className="block text-[#A5A5A5] text-sm font-medium mb-2">Email (Optional)</label>
                         <input
                           type="email"
                           value={enquiryForm.email}
                           onChange={(e) => setEnquiryForm({ ...enquiryForm, email: e.target.value })}
-                          className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none"
+                          className="w-full h-14 bg-[#0D111B] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] placeholder:text-[#89919E]"
                           placeholder="Enter email"
                         />
                       </div>
 
                       {/* Remarks */}
-                      <div>
-                        <label className="block text-gray-400 text-sm mb-1">Remarks (Optional)</label>
+                      <div className="md:col-span-2">
+                        <label className="block text-[#A5A5A5] text-sm font-medium mb-2">Remarks (Optional)</label>
                         <textarea
                           value={enquiryForm.remarks}
                           onChange={(e) => setEnquiryForm({ ...enquiryForm, remarks: e.target.value })}
-                          className="w-full bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none resize-none"
+                          className="w-full min-h-[112px] bg-[#0D111B] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] placeholder:text-[#89919E] resize-y"
                           placeholder="Enter any remarks"
                           rows={3}
                         />
@@ -4728,17 +4743,17 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
                       {/* Followed Up Date */}
                       <div>
-                        <label className="block text-gray-400 text-sm mb-1">Followed Up Date *</label>
+                        <label className="block text-[#A5A5A5] text-sm font-medium mb-2">Followed Up Date *</label>
                         <input
                           type="date"
                           value={enquiryForm.followedUpDate}
                           onChange={(e) => setEnquiryForm({ ...enquiryForm, followedUpDate: e.target.value })}
-                          className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none"
+                          className="w-full h-14 bg-[#0D111B] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] placeholder:text-[#89919E]"
                         />
                       </div>
 
                       {/* Submit Button */}
-                      <div className="pt-4">
+                      <div className="pt-3 md:col-span-2 flex justify-end">
                         <button
                           onClick={async () => {
                             try {
@@ -4778,7 +4793,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               setShowToast(true);
                             }
                           }}
-                          className="w-full bg-[#087BEB] hover:bg-[#FF8A00] text-white py-3 px-4 rounded-lg font-medium transition-all duration-200 hover:shadow-lg"
+                          className="w-full md:w-auto md:min-w-[190px] md:ml-auto bg-gradient-to-r from-[#087BEB] via-[#267DD8] to-[#FF6500] hover:brightness-110 text-white py-4 px-6 rounded-xl font-semibold transition-all duration-200 shadow-lg shadow-[#087BEB]/15"
                         >
                           Submit Enquiry
                         </button>
@@ -4858,14 +4873,14 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
               const paginatedData = filteredData.slice(startIndex, endIndex);
 
               return (
-                <div className="fixed inset-0 bg-[#080D18] bg-opacity-70 z-50 flex items-center justify-center p-4">
-                  <div className="bg-[#111827] rounded-xl shadow-2xl max-w-[95vw] w-fit max-h-[90vh] overflow-hidden flex flex-col">
-                    <div className="p-6 border-b border-[#087BEB] border-opacity-30 flex justify-between items-center">
+                <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                  <div className="bg-[#151515] rounded-2xl shadow-2xl border border-[#343434] border-t-2 border-t-[#FF6500] max-w-6xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+                    <div className="p-6 sm:p-7 border-b border-[#303030] flex justify-between items-center shrink-0">
                       <div className="flex items-center space-x-3">
-                        <div className="bg-[#087BEB] bg-opacity-20 p-2 rounded-full">
-                          <Users className="h-6 w-6 text-[#087BEB]" />
+                        <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-[#087BEB] to-[#FF6500] flex items-center justify-center shadow-lg">
+                          <Users className="h-6 w-6 text-white" />
                         </div>
-                        <h2 className="text-2xl font-bold text-white">Enquiry Status</h2>
+                        <h2 className="text-2xl font-bold text-white">View Enquiries</h2>
                       </div>
                       <button
                         onClick={() => {
@@ -4986,7 +5001,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             setSearchQuery(e.target.value);
                             setCurrentEnquiryPage(1);
                           }}
-                          className="bg-[#111827] text-white py-3 pl-10 pr-4 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30"
+                          className="w-full bg-[#0D111B] text-white py-3 pl-11 pr-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] placeholder:text-[#89919E]"
                         />
                         <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
                       </div>
@@ -5608,14 +5623,14 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
           {/* Enquiry Reports Modal */}
           {
             showEnquiryReportsModal && (
-              <div className="fixed inset-0 bg-[#080D18] bg-opacity-70 z-50 flex items-center justify-center p-4">
-                <div className="bg-[#111827] rounded-xl shadow-2xl max-w-6xl w-full max-h-[90vh] overflow-hidden flex flex-col">
-                  <div className="p-6 border-b border-[#087BEB] border-opacity-30 flex justify-between items-center">
+              <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                <div className="bg-[#151515] rounded-2xl shadow-2xl border border-[#343434] border-t-2 border-t-[#FF6500] max-w-6xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+                  <div className="p-6 sm:p-7 border-b border-[#303030] flex justify-between items-center shrink-0">
                     <div className="flex items-center space-x-3">
-                      <div className="bg-purple-600 bg-opacity-20 p-2 rounded-full">
-                        <TrendingUp className="h-6 w-6 text-purple-500" />
+                      <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-[#087BEB] to-[#FF6500] flex items-center justify-center shadow-lg">
+                        <TrendingUp className="h-6 w-6 text-white" />
                       </div>
-                      <h2 className="text-2xl font-bold text-white">Enquiry Reports</h2>
+                      <h2 className="text-2xl font-bold text-white">Enquiry Insights</h2>
                     </div>
                     <button
                       onClick={() => setShowEnquiryReportsModal(false)}
@@ -5625,9 +5640,9 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                     </button>
                   </div>
 
-                  <div className="p-8 overflow-y-auto flex-1">
+                  <div className="p-6 sm:p-7 overflow-y-auto flex-1">
                     {/* Upcoming Follow-ups Section */}
-                    <div className="bg-[#1f2933] rounded-xl border border-[#087BEB] border-opacity-30 p-6">
+                    <div className="bg-[#191919] rounded-xl border border-[#303030] p-5 sm:p-6">
                       <div className="flex items-center justify-between mb-4">
                         <h3 className="text-lg font-semibold text-white">Upcoming Follow-ups</h3>
                         <span className="text-sm text-gray-400">
