@@ -6,10 +6,10 @@ import { Toast, AccessDenied } from './ui/index';
 
 // Custom styles with fitness-themed gradients
 const customStyles = `
-  .subscription-dashboard-card { background: linear-gradient(145deg, #191919 0%, #111111 100%); border: 1px solid #292d35; }
-  .subscription-dashboard-input { background: #0d111b; border: 1px solid #30343d; color: #f5f5f5; }
-  .subscription-dashboard-input:focus { outline: none; border-color: #FF6500; box-shadow: 0 0 0 2px rgba(255,101,0,.16); }
-  .subscription-dashboard-modal { background: #151515; border: 1px solid #30343d; }
+  .subscription-dashboard-card { background: linear-gradient(145deg, #191919 0%, #111111 100%); border: 1px solid #252321; }
+  .subscription-dashboard-input { background: #101010; border: 1px solid #353535; color: #f5f5f5; }
+  .subscription-dashboard-input:focus { outline: none; border-color: #D5A64A; box-shadow: 0 0 0 2px rgba(255,101,0,.16); }
+  .subscription-dashboard-modal { background: #151515; border: 1px solid #353535; }
 
   @keyframes countUp {
     from {
@@ -25,25 +25,25 @@ const customStyles = `
   
   @keyframes glow {
     0%, 100% {
-      box-shadow: 0 0 5px rgba(8, 123, 235, 0.3);
+      box-shadow: 0 0 5px rgba(213, 166, 74, 0.3);
     }
     50% {
-      box-shadow: 0 0 20px rgba(8, 123, 235, 0.6), 0 0 30px rgba(0, 166, 255, 0.35);
+      box-shadow: 0 0 20px rgba(213, 166, 74, 0.55), 0 0 30px rgba(255, 196, 0, 0.25);
     }
   }
   
   .fitness-gradient-1 {
-    background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(51, 65, 85, 0.8) 100%);
+    background: linear-gradient(135deg, rgba(48, 40, 32, 0.8) 0%, rgba(23, 20, 17, 0.8) 100%);
   }
   
   .fitness-gradient-2 {
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(147, 51, 234, 0.1) 100%),
-                linear-gradient(45deg, rgba(42, 48, 55, 0.95) 0%, rgba(55, 65, 81, 0.95) 100%);
+    background: linear-gradient(135deg, rgba(213, 166, 74, 0.1) 0%, rgba(255, 196, 0, 0.06) 100%),
+                linear-gradient(45deg, rgba(23, 20, 17, 0.95) 0%, rgba(48, 40, 32, 0.95) 100%);
   }
   
   .fitness-gradient-3 {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%),
-                linear-gradient(45deg, rgba(42, 48, 55, 0.95) 0%, rgba(55, 65, 81, 0.95) 100%);
+    background: linear-gradient(135deg, rgba(213, 166, 74, 0.08) 0%, rgba(255, 196, 0, 0.05) 100%),
+                linear-gradient(45deg, rgba(23, 20, 17, 0.95) 0%, rgba(48, 40, 32, 0.95) 100%);
   }
   
   .animate-number {
@@ -62,7 +62,7 @@ const customStyles = `
   
   .card-hover-effect:hover {
     transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04), 0 0 20px rgba(8, 123, 235, 0.3);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04), 0 0 20px rgba(213, 166, 74, 0.3);
   }
   
   .discount-tag {
@@ -228,9 +228,9 @@ const Subscriptions: React.FC<SubscriptionsProps> = ({ selectedBranch: propSelec
           isActive: subscription.isActive,
           subscribers: subscription.memberCount || 0,
           color: subscription.planType.toLowerCase() === 'days' ? 'border-gray-300' :
-                 subscription.planType.toLowerCase() === 'weeks' ? 'border-[#087BEB]' :
-                 subscription.planType.toLowerCase() === 'months' ? 'border-[#087BEB]' :
-                 'border-[#087BEB]',
+                 subscription.planType.toLowerCase() === 'weeks' ? 'border-[#D5A64A]' :
+                 subscription.planType.toLowerCase() === 'months' ? 'border-[#D5A64A]' :
+                 'border-[#D5A64A]',
           branchName: subscription.branchName,
           branchId: subscription.branchId
         }));
@@ -764,12 +764,12 @@ const getSubscriptionStats = () => {
         : 0,
       color:
         type === 'Days'
-          ? 'linear-gradient(90deg, #087BEB 0%, #00A6FF 100%)'
+          ? 'linear-gradient(90deg, #D5A64A 0%, #FFC400 100%)'
           : type === 'Weeks'
-            ? 'linear-gradient(90deg, #00A6FF 0%, #38BDF8 100%)'
+            ? 'linear-gradient(90deg, #FFC400 0%, #E6B95C 100%)'
             : type === 'Months'
-              ? 'linear-gradient(90deg, #FF6500 0%, #FF8A00 100%)'
-              : 'linear-gradient(90deg, #FF8A00 0%, #FFC078 100%)'
+              ? 'linear-gradient(90deg, #D5A64A 0%, #FFC400 100%)'
+              : 'linear-gradient(90deg, #FFC400 0%, #F0D28A 100%)'
     };
   });
 
@@ -801,7 +801,7 @@ const getSubscriptionStats = () => {
       {/* Loading State */}
       {isLoadingSubscriptions && !error && (
         <div className="flex items-center justify-center py-12">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#087BEB]"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#D5A64A]"></div>
           <p className="ml-4 text-gray-400">Loading subscriptions...</p>
         </div>
       )}
@@ -810,7 +810,7 @@ const getSubscriptionStats = () => {
       {error === "You don't have permission to view Subscriptions" && (
         <AccessDenied 
           message="You don't have permission to view Subscriptions"
-          icon={<Package className="h-8 w-8 text-[#FF8A00]" />}
+          icon={<Package className="h-8 w-8 text-[#FFC400]" />}
         />
       )}
 
@@ -821,11 +821,11 @@ const getSubscriptionStats = () => {
       {/* Enhanced Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
         {/* Total Plans Card */}
-        <div className="bg-gradient-to-br from-[#111d2c] via-[#14191f] to-[#101010] rounded-xl shadow-lg border border-[#30343d] border-t-2 border-t-[#087BEB] p-6 transition-all duration-300 hover:border-[#087BEB] group">
+        <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 p-6 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-lg hover:from-[#302820] hover:to-[#151515] hover:border-opacity-80 group hover:shadow-xl">
           <div className="flex items-center justify-between">
             <div className="flex-1">
               <div className="flex items-center space-x-2 mb-3">
-                <div className="w-2 h-2 bg-[#087BEB] rounded-full animate-pulse"></div>
+                <div className="w-2 h-2 bg-[#D5A64A] rounded-full animate-pulse"></div>
                 <p className="text-gray-300 text-sm font-semibold tracking-wide uppercase">Total Plans</p>
               </div>
               <p className={`text-3xl font-black text-white mb-2 leading-none ${animateNumbers ? 'animate-number' : ''}`}>
@@ -833,17 +833,17 @@ const getSubscriptionStats = () => {
               </p>
               <p className="text-xs text-gray-400 font-medium">Active subscription types</p>
             </div>
-            <div className="p-3 bg-gradient-to-br from-[#087BEB] to-[#FF6500] rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+            <div className="p-3 bg-gradient-to-br from-[#D5A64A] to-[#D5A64A] rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-300">
               <Package className="h-5 w-5 text-black" />
             </div>
           </div>
         </div>
         
         {/* Subscription Duration Breakdown Card */}
-        <div className="bg-gradient-to-br from-[#26190f] via-[#191512] to-[#101010] rounded-xl shadow-lg border border-[#30343d] border-t-2 border-t-[#FF6500] p-6 transition-all duration-300 hover:border-[#FF8A00] group">
+        <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 p-6 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-lg hover:from-[#302820] hover:to-[#151515] hover:border-opacity-80 group hover:shadow-xl">
           <div className="mb-4">
             <div className="flex items-center space-x-2 mb-2">
-              <div className="w-2 h-2 bg-[#087BEB] rounded-full animate-pulse"></div>
+              <div className="w-2 h-2 bg-[#D5A64A] rounded-full animate-pulse"></div>
               <h3 className="text-gray-300 text-sm font-semibold tracking-wide uppercase">Subscription Breakdown</h3>
             </div>
             <p className="text-xs text-gray-400 font-medium">Distribution by duration</p>
@@ -869,7 +869,7 @@ const getSubscriptionStats = () => {
                   <div
                     className="relative h-2.5 w-full rounded-full overflow-hidden"
                     style={{
-                      background: '#263244',
+                      background: '#302820',
                       boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.35)',
                     }}
                     role="progressbar"
@@ -885,7 +885,7 @@ const getSubscriptionStats = () => {
                         minWidth: item.count > 0 ? '6px' : '0',
                         backgroundColor: 'transparent',
                         backgroundImage: item.color,
-                        boxShadow: item.count > 0 ? '0 0 10px rgba(8,123,235,0.28)' : 'none',
+                        boxShadow: item.count > 0 ? '0 0 10px rgba(213,166,74,0.28)' : 'none',
                       }}
                     />
                   </div>
@@ -896,11 +896,11 @@ const getSubscriptionStats = () => {
         </div>
         
         {/* Total Subscribers Card */}
-        <div className="bg-gradient-to-br from-[#111d2c] via-[#14191f] to-[#101010] rounded-xl shadow-lg border border-[#30343d] border-t-2 border-t-[#087BEB] p-6 transition-all duration-300 hover:border-[#087BEB] group">
+        <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 p-6 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-lg hover:from-[#302820] hover:to-[#151515] hover:border-opacity-80 group hover:shadow-xl">
           <div className="flex items-center justify-between">
             <div className="flex-1">
               <div className="flex items-center space-x-2 mb-3">
-                <div className="w-2 h-2 bg-[#087BEB] rounded-full animate-pulse"></div>
+                <div className="w-2 h-2 bg-[#D5A64A] rounded-full animate-pulse"></div>
                 <p className="text-gray-300 text-sm font-semibold tracking-wide uppercase">Total Subscribers</p>
               </div>
               <p className={`text-3xl font-black text-white mb-2 leading-none ${animateNumbers ? 'animate-number' : ''}`}>
@@ -908,7 +908,7 @@ const getSubscriptionStats = () => {
               </p>
               <p className="text-xs text-gray-400 font-medium">Across all plans</p>
             </div>
-            <div className="p-3 bg-gradient-to-br from-[#087BEB] to-[#FF6500] rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+            <div className="p-3 bg-gradient-to-br from-[#D5A64A] to-[#D5A64A] rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-300">
               <Users className="h-5 w-5 text-black" />
             </div>
           </div>
@@ -931,7 +931,7 @@ const getSubscriptionStats = () => {
           <div className="relative filter-dropdown">
             <button
               onClick={() => setShowFilterDropdown(!showFilterDropdown)}
-              className="flex items-center space-x-2 px-4 py-2 bg-[#151515] text-gray-300 rounded-lg hover:bg-[#242424] transition-all duration-200 border border-[#30343d]"
+              className="flex items-center space-x-2 px-4 py-2 bg-[#151515] text-gray-300 rounded-lg hover:bg-[#242424] transition-all duration-200 border border-[#353535]"
             >
               <Filter className="h-4 w-4" />
               <span>Filter</span>
@@ -958,8 +958,8 @@ const getSubscriptionStats = () => {
                       }}
                       className={`block px-4 py-3 text-sm w-full text-left transition-all duration-200 ${
                         filterBy === option.value 
-                          ? 'bg-gradient-to-r from-[#087BEB] to-[#006fd6] text-white font-medium' 
-                          : 'text-gray-300 hover:bg-[#242424] hover:text-[#087BEB]'
+                          ? 'bg-gradient-to-r from-[#D5A64A] to-[#B8892F] text-white font-medium' 
+                          : 'text-gray-300 hover:bg-[#242424] hover:text-[#D5A64A]'
                       }`}
                     >
                       {option.label}
@@ -972,7 +972,7 @@ const getSubscriptionStats = () => {
           
           <button 
             onClick={() => setShowCreateModal(true)}
-            className="bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:from-[#006fd6] hover:to-[#e85b00] text-black px-4 sm:px-6 py-3 rounded-xl font-semibold transition-all duration-200 flex items-center space-x-2 shadow-lg hover:shadow-xl"
+            className="bg-gradient-to-r from-[#D5A64A] to-[#D5A64A] hover:from-[#B8892F] hover:to-[#B8892F] text-black px-4 sm:px-6 py-3 rounded-xl font-semibold transition-all duration-200 flex items-center space-x-2 shadow-lg hover:shadow-xl"
           >
             <Plus className="h-5 w-5" />
             <span>Create New Plan</span>
@@ -984,20 +984,20 @@ const getSubscriptionStats = () => {
       {isLoadingSubscriptions ? (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
           {[...Array(6)].map((_, index) => (
-            <div key={index} className="bg-[#151515] rounded-xl border border-[#30343d] p-8 animate-pulse">
+            <div key={index} className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 p-8 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] animate-pulse">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex-1">
-                  <div className="h-6 bg-[#292d35] rounded mb-2 w-3/4"></div>
-                  <div className="h-4 bg-[#292d35] rounded w-1/2"></div>
+                  <div className="h-6 bg-[#252321] rounded mb-2 w-3/4"></div>
+                  <div className="h-4 bg-[#252321] rounded w-1/2"></div>
                 </div>
-                <div className="h-8 bg-[#292d35] rounded-full w-20"></div>
+                <div className="h-8 bg-[#252321] rounded-full w-20"></div>
               </div>
               <div className="space-y-3 mb-6">
-                <div className="h-4 bg-[#292d35] rounded w-full"></div>
-                <div className="h-4 bg-[#292d35] rounded w-2/3"></div>
-                <div className="h-4 bg-[#292d35] rounded w-3/4"></div>
+                <div className="h-4 bg-[#252321] rounded w-full"></div>
+                <div className="h-4 bg-[#252321] rounded w-2/3"></div>
+                <div className="h-4 bg-[#252321] rounded w-3/4"></div>
               </div>
-              <div className="h-12 bg-[#292d35] rounded w-full"></div>
+              <div className="h-12 bg-[#252321] rounded w-full"></div>
             </div>
           ))}
         </div>
@@ -1005,14 +1005,13 @@ const getSubscriptionStats = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
         {filteredPlans.map((plan, index) => {
           const planAccent = index % 2 === 0 ? 'blue' : 'orange';
-          const accentText = planAccent === 'blue' ? 'text-[#1595ff]' : 'text-[#FF8A00]';
-          const accentBorder = planAccent === 'blue' ? 'border-t-[#087BEB]' : 'border-t-[#FF6500]';
-          const accentSoftBg = planAccent === 'blue' ? 'bg-[#087BEB]/10' : 'bg-[#FF6500]/10';
-          const accentDot = planAccent === 'blue' ? 'bg-[#087BEB]' : 'bg-[#FF6500]';
+          const accentText = planAccent === 'blue' ? 'text-[#FFC400]' : 'text-[#FFC400]';
+          const accentSoftBg = planAccent === 'blue' ? 'bg-[#D5A64A]/10' : 'bg-[#D5A64A]/10';
+          const accentDot = planAccent === 'blue' ? 'bg-[#D5A64A]' : 'bg-[#D5A64A]';
           return (
             <div 
               key={plan.id} 
-              className={`bg-gradient-to-br ${planAccent === 'blue' ? 'from-[#111d2c] via-[#14191f] to-[#101010]' : 'from-[#26190f] via-[#191512] to-[#101010]'} rounded-xl shadow-lg border border-[#30343d] border-t-2 ${accentBorder} p-5 sm:p-6 card-hover-effect relative overflow-hidden transition-all duration-300 hover:shadow-xl ${planAccent === 'blue' ? 'hover:border-[#087BEB]' : 'hover:border-[#FF6500]'} ${!plan.isActive ? 'opacity-60' : ''}`}
+              className={`bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 p-5 sm:p-6 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-lg relative overflow-hidden hover:from-[#302820] hover:to-[#151515] hover:border-opacity-80 hover:shadow-xl ${!plan.isActive ? 'opacity-60' : ''}`}
             >
               {/* Plan Header */}
               <div className="flex items-center justify-between mb-6">
@@ -1028,8 +1027,8 @@ const getSubscriptionStats = () => {
                 </div>
                 <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
                   plan.isActive
-                    ? (planAccent === 'blue' ? 'bg-[#087BEB]/10 text-[#28a5ff] border border-[#087BEB]/60' : 'bg-[#FF6500]/10 text-[#FF8A00] border border-[#FF6500]/60')
-                    : 'bg-[#292d35] text-gray-300 border border-[#30343d]'
+                    ? (planAccent === 'blue' ? 'bg-[#D5A64A]/10 text-[#FFC400] border border-[#D5A64A]/60' : 'bg-[#D5A64A]/10 text-[#FFC400] border border-[#D5A64A]/60')
+                    : 'bg-[#252321] text-gray-300 border border-[#353535]'
                 }`}>
                   {plan.isActive ? '✓ Active' : '○ Inactive'}
                 </span>
@@ -1063,7 +1062,7 @@ const getSubscriptionStats = () => {
               </div>
 
               {/* Subscribers Info */}
-              <div className={`mb-6 p-4 ${accentSoftBg} rounded-lg border border-[#30343d]`}>
+              <div className={`mb-6 p-4 ${accentSoftBg} rounded-lg border border-[#353535]`}>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     <Users className={`h-5 w-5 ${accentText}`} />
@@ -1074,11 +1073,11 @@ const getSubscriptionStats = () => {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-between pt-4 border-t border-[#30343d]">
+              <div className="flex items-center justify-between pt-4 border-t border-[#353535]">
                 <div className="flex items-center space-x-2">
                   <button 
                     onClick={() => setSelectedPlan(plan)}
-                    className="group flex items-center justify-center p-2 bg-[#292d35] hover:bg-[#343434] text-gray-300 hover:text-white rounded-lg transition-all duration-200 hover:shadow-md"
+                    className="group flex items-center justify-center p-2 bg-[#252321] hover:bg-[#302820] text-gray-300 hover:text-white rounded-lg transition-all duration-200 hover:shadow-md"
                     title="Edit Plan"
                   >
                     <Edit className="h-4 w-4" />
@@ -1091,7 +1090,7 @@ const getSubscriptionStats = () => {
                         ? 'opacity-80 cursor-not-allowed transform scale-95'
                         : plan.isActive 
                           ? 'bg-red-600 hover:bg-red-500 hover:scale-105 text-white' 
-                          : 'bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:brightness-110 hover:scale-105 text-white'
+                          : 'bg-gradient-to-r from-[#D5A64A] to-[#D5A64A] hover:brightness-110 hover:scale-105 text-white'
                     }`}
                     title={plan.isActive ? 'Deactivate Plan' : 'Activate Plan'}
                   >
@@ -1114,11 +1113,11 @@ const getSubscriptionStats = () => {
       {/* Create/Edit Plan Modal */}
       {(showCreateModal || selectedPlan) && (
         <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#151515] rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-[#30343d] border-t-2 border-t-[#FF6500]">
-            <div className="p-6 border-b border-[#2b3039]">
+          <div className="bg-[#151515] rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-[#353535] border-t-2 border-t-[#D5A64A]">
+            <div className="p-6 border-b border-[#353535]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
-                  <div className="p-2 bg-gradient-to-br from-[#087BEB] to-[#FF6500] rounded-lg">
+                  <div className="p-2 bg-gradient-to-br from-[#D5A64A] to-[#D5A64A] rounded-lg">
                     <Plus className="h-6 w-6 text-black" />
                   </div>
                   <h2 className="text-2xl font-bold text-white">
@@ -1146,7 +1145,7 @@ const getSubscriptionStats = () => {
                     value={modalPlanCount}
                     onChange={(e) => setModalPlanCount(e.target.value === '' ? '' : Number(e.target.value))}
                     onFocus={(e) => e.target.value === '0' && setModalPlanCount('')}
-                    className="w-full px-4 py-3 bg-[#0d111b] text-white border border-[#2b3039] rounded-lg focus:ring-2 focus:ring-[#00A6FF] focus:border-[#FF6500]"
+                    className="w-full px-4 py-3 bg-[#101010] text-white border border-[#353535] rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-[#D5A64A]"
                     placeholder="0"
                     min="1"
                     required
@@ -1157,7 +1156,7 @@ const getSubscriptionStats = () => {
                   <select 
                     value={modalPlanType}
                     onChange={(e) => setModalPlanType(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#0d111b] text-white border border-[#2b3039] rounded-lg focus:ring-2 focus:ring-[#00A6FF] focus:border-[#FF6500]"
+                    className="w-full px-4 py-3 bg-[#101010] text-white border border-[#353535] rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-[#D5A64A]"
                     required
                   >
                     <option value="">Select type</option>
@@ -1175,7 +1174,7 @@ const getSubscriptionStats = () => {
                       value={modalSelectedBranch}
                       onChange={(e) => setModalSelectedBranch(e.target.value)}
                       disabled={isLoadingBranches}
-                      className="w-full px-4 py-3 bg-[#0d111b] text-white border border-[#2b3039] rounded-lg focus:ring-2 focus:ring-[#00A6FF] focus:border-[#FF6500] disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full px-4 py-3 bg-[#101010] text-white border border-[#353535] rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-[#D5A64A] disabled:opacity-50 disabled:cursor-not-allowed"
                       required
                     >
                       {isLoadingBranches ? (
@@ -1206,7 +1205,7 @@ const getSubscriptionStats = () => {
                     type="number"
                     value={modalPrice}
                     onChange={(e) => setModalPrice(e.target.value === '' ? '' : Number(e.target.value))}
-                    className="w-full px-4 py-3 bg-[#0d111b] text-white border border-[#2b3039] rounded-lg focus:ring-2 focus:ring-[#00A6FF] focus:border-[#FF6500]"
+                    className="w-full px-4 py-3 bg-[#101010] text-white border border-[#353535] rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-[#D5A64A]"
                     placeholder="Enter price"
                     required
                   />
@@ -1219,7 +1218,7 @@ const getSubscriptionStats = () => {
                   rows={3}
                   value={modalDescription}
                   onChange={(e) => setModalDescription(e.target.value)}
-                  className="w-full px-4 py-3 bg-[#0d111b] text-white border border-[#2b3039] rounded-lg focus:ring-2 focus:ring-[#00A6FF] focus:border-[#FF6500]"
+                  className="w-full px-4 py-3 bg-[#101010] text-white border border-[#353535] rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-[#D5A64A]"
                   placeholder="Enter plan description"
                 />
               </div>
@@ -1234,13 +1233,13 @@ const getSubscriptionStats = () => {
                     value={newFeature}
                     onChange={(e) => setNewFeature(e.target.value)}
                     onKeyPress={handleFeatureKeyPress}
-                    className="flex-1 px-4 py-3 bg-[#0d111b] text-white border border-[#2b3039] rounded-lg focus:ring-2 focus:ring-[#00A6FF] focus:border-[#FF6500]"
+                    className="flex-1 px-4 py-3 bg-[#101010] text-white border border-[#353535] rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-[#D5A64A]"
                     placeholder="Enter a feature name..."
                   />
                   <button
                     type="button"
                     onClick={addFeature}
-                    className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-5 rounded-xl border border-[#087BEB]/50 bg-[#087BEB]/10 text-[#55B8FF] text-sm font-semibold shadow-[0_4px_14px_rgba(8,123,235,0.12)] transition-all duration-200 hover:border-[#FF6500]/70 hover:bg-gradient-to-r hover:from-[#087BEB] hover:to-[#FF6500] hover:text-white hover:shadow-[0_6px_20px_rgba(8,123,235,0.24)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A6FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515]"
+                    className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-5 rounded-xl border border-[#D5A64A]/50 bg-[#D5A64A]/10 text-[#FFC400] text-sm font-semibold shadow-[0_4px_14px_rgba(213,166,74,0.12)] transition-all duration-200 hover:border-[#D5A64A]/70 hover:bg-gradient-to-r hover:from-[#D5A64A] hover:to-[#D5A64A] hover:text-white hover:shadow-[0_6px_20px_rgba(213,166,74,0.24)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC400] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515]"
                   >
                     <Plus className="h-4 w-4 transition-transform duration-200 group-hover:rotate-90" />
                     <span>Add Feature</span>
@@ -1248,14 +1247,14 @@ const getSubscriptionStats = () => {
                 </div>
 
                 {/* Feature Tags */}
-                <div className="flex flex-wrap gap-2 min-h-[60px] p-3 bg-[#0d111b] border border-[#2b3039] rounded-lg">
+                <div className="flex flex-wrap gap-2 min-h-[60px] p-3 bg-[#101010] border border-[#353535] rounded-lg">
                   {modalFeatures.length === 0 ? (
                     <span className="text-gray-500 text-sm italic">No features added yet. Add features using the input above.</span>
                   ) : (
                     modalFeatures.map((feature, index) => (
                       <span
                         key={index}
-                        className="inline-flex items-center gap-2 px-3 py-1 bg-gradient-to-r from-[#087BEB] to-[#006fd6] text-white text-sm font-medium rounded-full"
+                        className="inline-flex items-center gap-2 px-3 py-1 bg-gradient-to-r from-[#D5A64A] to-[#B8892F] text-white text-sm font-medium rounded-full"
                       >
                         {feature}
                         <button
@@ -1277,7 +1276,7 @@ const getSubscriptionStats = () => {
                   id="isActive"
                   checked={modalIsActive}
                   onChange={(e) => setModalIsActive(e.target.checked)}
-                  className="rounded border-[#30343d] bg-[#0d111b] text-[#087BEB] focus:ring-[#00A6FF]"
+                  className="rounded border-[#353535] bg-[#101010] text-[#D5A64A] focus:ring-[#D5A64A]"
                 />
                 <label htmlFor="isActive" className="ml-2 text-sm text-gray-400">
                   Plan is active and available for subscription
@@ -1290,7 +1289,7 @@ const getSubscriptionStats = () => {
                     setShowCreateModal(false);
                     setSelectedPlan(null);
                   }}
-                  className="px-6 py-3 border border-[#2b3039] text-gray-300 rounded-lg hover:bg-[#0d111b] transition-colors duration-200"
+                  className="px-6 py-3 border border-[#353535] text-gray-300 rounded-lg hover:bg-[#101010] transition-colors duration-200"
                   disabled={isCreatingPlan}
                 >
                   Cancel
@@ -1298,10 +1297,10 @@ const getSubscriptionStats = () => {
                 <button 
                   onClick={selectedPlan ? updateSubscriptionPlan : createSubscriptionPlan}
                   disabled={isCreatingPlan}
-                  className={`group min-h-[46px] min-w-[132px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#087BEB] via-[#087BEB] to-[#FF6500] text-white font-bold tracking-[0.01em] shadow-[0_8px_22px_rgba(8,123,235,0.22)] ring-1 ring-white/10 transition-all duration-200 flex items-center justify-center gap-2 hover:brightness-110 hover:shadow-[0_10px_28px_rgba(255,101,0,0.22)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] disabled:opacity-60 disabled:cursor-not-allowed ${
+                  className={`group min-h-[46px] min-w-[132px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#D5A64A] via-[#D5A64A] to-[#D5A64A] text-white font-bold tracking-[0.01em] shadow-[0_8px_22px_rgba(8,123,235,0.22)] ring-1 ring-white/10 transition-all duration-200 flex items-center justify-center gap-2 hover:brightness-110 hover:shadow-[0_10px_28px_rgba(213,166,74,0.22)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC400] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515] disabled:opacity-60 disabled:cursor-not-allowed ${
                     isCreatingPlan 
                       ? 'opacity-80 cursor-not-allowed transform scale-95' 
-                      : 'hover:bg-[#0665C5] hover:scale-105'
+                      : 'hover:bg-[#B8892F] hover:scale-105'
                   }`}
                 >
                   {isCreatingPlan && (
@@ -1323,11 +1322,11 @@ const getSubscriptionStats = () => {
       {/* Confirmation Modal */}
       {showConfirmModal && planToToggle && (
         <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#151515] rounded-xl shadow-2xl max-w-md w-full border border-[#30343d] border-t-2 border-t-[#087BEB]">
+          <div className="bg-[#151515] rounded-xl shadow-2xl max-w-md w-full border border-[#353535] border-t-2 border-t-[#D5A64A]">
             <div className="p-6">
               <div className="text-center">
-                <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-[#FF6500]/15 mb-4">
-                  <svg className="h-6 w-6 text-[#FF8A00]" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
+                <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-[#D5A64A]/15 mb-4">
+                  <svg className="h-6 w-6 text-[#FFC400]" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
                   </svg>
                 </div>
@@ -1337,7 +1336,7 @@ const getSubscriptionStats = () => {
                 <p className="text-sm text-gray-400 mb-6">
                   Are you sure you want to {planToToggle.isActive ? 'deactivate' : 'activate'} the "{planToToggle.name}" subscription plan?
                   {planToToggle.isActive && (
-                    <span className="block mt-2 text-[#FF8A00]">
+                    <span className="block mt-2 text-[#FFC400]">
                       Deactivating will prevent new subscriptions to this plan.
                     </span>
                   )}
@@ -1347,7 +1346,7 @@ const getSubscriptionStats = () => {
               <div className="flex space-x-4">
                 <button
                   onClick={cancelToggle}
-                  className="flex-1 px-4 py-2 border border-[#30343d] text-gray-300 rounded-lg hover:bg-[#0d111b] transition-colors duration-200"
+                  className="flex-1 px-4 py-2 border border-[#353535] text-gray-300 rounded-lg hover:bg-[#101010] transition-colors duration-200"
                   disabled={isTogglingStatus}
                 >
                   Cancel
@@ -1360,7 +1359,7 @@ const getSubscriptionStats = () => {
                       ? 'opacity-80 cursor-not-allowed transform scale-95'
                       : planToToggle.isActive
                         ? 'bg-red-600 hover:bg-red-500 hover:scale-105 text-white'
-                        : 'bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:brightness-110 hover:scale-105 text-white'
+                        : 'bg-gradient-to-r from-[#D5A64A] to-[#D5A64A] hover:brightness-110 hover:scale-105 text-white'
                   }`}
                 >
                   {isTogglingStatus && (

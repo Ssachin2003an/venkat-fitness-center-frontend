@@ -98,182 +98,183 @@ const ChangePasswordModal: React.FC<ChangePasswordModalProps> = memo(({ isOpen, 
 
   if (!isOpen) return null;
 
+  const strengthLabel =
+    formData.newPassword.length < 3 ? 'Weak' : formData.newPassword.length < 5 ? 'Moderate' : 'Strong';
+  const strengthText =
+    formData.newPassword.length < 3 ? 'text-red-400' : formData.newPassword.length < 5 ? 'text-vfc-warning' : 'text-vfc-yellow';
+  const strengthBar =
+    formData.newPassword.length < 3 ? 'bg-red-400 w-1/3' : formData.newPassword.length < 5 ? 'bg-vfc-warning w-2/3' : 'bg-vfc-yellow w-full';
+
+  const eyeButton = 'absolute inset-y-0 right-0 flex items-center pr-3.5 text-vfc-grey transition-colors hover:text-vfc-yellow';
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 backdrop-blur-sm">
-      <div className={`bg-[#23292F] rounded-2xl shadow-2xl w-full max-w-md p-8 relative border border-gray-700 transition-all duration-300 ${animateIn ? 'opacity-100 transform-none' : 'opacity-0 -translate-y-4'}`}>
+    <div className="vfc-overlay z-50">
+      <div
+        className={`vfc-modal max-w-md ${animateIn ? '' : 'opacity-0'}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Change Password"
+      >
         {/* Header with close button */}
-        <div className="flex justify-between items-center mb-3 pb-1">
-          <div className="flex items-center">
-            <div className="bg-[#D4AF37]/20 p-2 rounded-lg mr-3">
-              <Lock className="h-6 w-6 text-[#D4AF37]" />
+        <div className="vfc-modal-header">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-vfc-yellow/10 text-vfc-yellow">
+              <Lock className="h-5 w-5" />
             </div>
-            <h2 className="text-2xl font-bold text-white">
-              Change Password
-            </h2>
+            <h2 className="vfc-modal-title leading-none">Change Password</h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="text-gray-400 hover:text-white text-xl font-bold p-1.5 rounded-full hover:bg-gray-700 transition-all"
+            className="vfc-btn vfc-btn-icon vfc-btn-sm"
             aria-label="Close"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <p className="text-gray-400 text-sm mb-6 border-b border-gray-700 pb-4">
-          For your security, please enter your current password before setting a new one.
-        </p>
+        <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+          <div className="vfc-modal-body scrollbar-thin space-y-5">
+            <p className="text-sm text-vfc-muted">
+              For your security, please enter your current password before setting a new one.
+            </p>
 
-        {/* Error message */}
-        {error && (
-          <div className="mb-6 p-4 bg-red-500/20 border border-red-500/40 rounded-lg text-red-400 text-sm flex items-start animate-fadeIn">
-            <AlertCircle className="h-5 w-5 mr-3 mt-0.5 text-red-400 flex-shrink-0" />
-            <div>{error}</div>
-          </div>
-        )}
+            {/* Error message */}
+            {error && (
+              <div role="alert" className="animate-fade-in flex items-start rounded-lg border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-400">
+                <AlertCircle className="mr-3 mt-0.5 h-5 w-5 flex-shrink-0 text-red-400" />
+                <div>{error}</div>
+              </div>
+            )}
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Current Password Field */}
-          <div>
-            <label htmlFor="currentPassword" className="block text-sm font-medium text-gray-300 mb-2">
-              Current Password
-            </label>
-            <div className="relative">
-              <input
-                type={showCurrentPassword ? 'text' : 'password'}
-                id="currentPassword"
-                name="currentPassword"
-                value={formData.currentPassword}
-                onChange={handleInputChange}
-                className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600 text-white rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent transition-colors"
-                placeholder="Enter your current password"
-              />
-              <button
-                type="button"
-                onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center hover:text-[#D4AF37] transition-colors"
-              >
-                {showCurrentPassword ? (
-                  <EyeOff className="h-5 w-5 text-gray-400" />
-                ) : (
-                  <Eye className="h-5 w-5 text-gray-400" />
-                )}
-              </button>
+            {/* Current Password Field */}
+            <div>
+              <label htmlFor="currentPassword" className="vfc-label">
+                Current Password
+              </label>
+              <div className="relative">
+                <input
+                  type={showCurrentPassword ? 'text' : 'password'}
+                  id="currentPassword"
+                  name="currentPassword"
+                  value={formData.currentPassword}
+                  onChange={handleInputChange}
+                  className="vfc-input !pr-12"
+                  placeholder="Enter your current password"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                  aria-label={showCurrentPassword ? 'Hide current password' : 'Show current password'}
+                  className={eyeButton}
+                >
+                  {showCurrentPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                </button>
+              </div>
             </div>
-          </div>
 
-          {/* New Password Field */}
-          <div>
-            <label htmlFor="newPassword" className="block text-sm font-medium text-gray-300 mb-2">
-              New Password
-            </label>
-            <div className="relative">
-              <input
-                type={showNewPassword ? 'text' : 'password'}
-                id="newPassword"
-                name="newPassword"
-                value={formData.newPassword}
-                onChange={handleInputChange}
-                maxLength={6}
-                className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600 text-white rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent transition-colors"
-                placeholder="Enter your new password (max 6 chars)"
-              />
-              <button
-                type="button"
-                onClick={() => setShowNewPassword(!showNewPassword)}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center hover:text-[#D4AF37] transition-colors"
-              >
-                {showNewPassword ? (
-                  <EyeOff className="h-5 w-5 text-gray-400" />
-                ) : (
-                  <Eye className="h-5 w-5 text-gray-400" />
-                )}
-              </button>
-            </div>
-            <div className="flex items-center justify-between mt-2">
-              <p className="text-xs text-gray-400">Maximum 6 characters</p>
-              {formData.newPassword && (
-                <div className="flex items-center">
-                  <span className={`text-xs font-medium ${formData.newPassword.length < 3 ? 'text-red-400' : formData.newPassword.length < 5 ? 'text-yellow-400' : 'text-[#D4AF37]'}`}>
-                    {formData.newPassword.length < 3 ? 'Weak' : formData.newPassword.length < 5 ? 'Moderate' : 'Strong'}
-                  </span>
-                  <div className="ml-2 w-8 h-1.5 rounded-full overflow-hidden bg-gray-700">
-                    <div
-                      className={`h-full ${formData.newPassword.length < 3 ? 'bg-red-400 w-1/3' : formData.newPassword.length < 5 ? 'bg-yellow-400 w-2/3' : 'bg-[#D4AF37] w-full'}`}
-                    ></div>
+            {/* New Password Field */}
+            <div>
+              <label htmlFor="newPassword" className="vfc-label">
+                New Password
+              </label>
+              <div className="relative">
+                <input
+                  type={showNewPassword ? 'text' : 'password'}
+                  id="newPassword"
+                  name="newPassword"
+                  value={formData.newPassword}
+                  onChange={handleInputChange}
+                  maxLength={6}
+                  className="vfc-input !pr-12"
+                  placeholder="Enter your new password (max 6 chars)"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowNewPassword(!showNewPassword)}
+                  aria-label={showNewPassword ? 'Hide new password' : 'Show new password'}
+                  className={eyeButton}
+                >
+                  {showNewPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                </button>
+              </div>
+              <div className="mt-2 flex items-center justify-between">
+                <p className="text-xs text-vfc-grey">Maximum 6 characters</p>
+                {formData.newPassword && (
+                  <div className="flex items-center">
+                    <span className={`text-xs font-semibold ${strengthText}`}>{strengthLabel}</span>
+                    <div className="ml-2 h-1.5 w-12 overflow-hidden rounded-full bg-vfc-elevated">
+                      <div className={`h-full rounded-full transition-all duration-300 ${strengthBar}`}></div>
+                    </div>
                   </div>
-                </div>
+                )}
+              </div>
+            </div>
+
+            {/* Confirm Password Field */}
+            <div>
+              <label htmlFor="confirmPassword" className="vfc-label">
+                Confirm Password
+              </label>
+              <div className="relative">
+                <input
+                  type={showConfirmPassword ? 'text' : 'password'}
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  value={formData.confirmPassword}
+                  onChange={handleInputChange}
+                  maxLength={6}
+                  className={`vfc-input !pr-12 ${!passwordsMatch ? 'is-invalid' : ''}`}
+                  placeholder="Confirm your new password (max 6 chars)"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                  aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                  className={eyeButton}
+                >
+                  {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                </button>
+              </div>
+              {formData.confirmPassword && (
+                passwordsMatch ? (
+                  <div className="mt-2 flex items-center">
+                    <CheckCircle className="mr-1.5 h-4 w-4 text-[#5FD16F]" />
+                    <p className="text-xs text-[#5FD16F]">Passwords match</p>
+                  </div>
+                ) : (
+                  <div className="mt-2 flex items-center">
+                    <AlertCircle className="mr-1.5 h-4 w-4 text-red-400" />
+                    <p className="text-xs text-red-400">Passwords do not match</p>
+                  </div>
+                )
               )}
             </div>
           </div>
 
-          {/* Confirm Password Field */}
-          <div>
-            <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-300 mb-2">
-              Confirm Password
-            </label>
-            <div className="relative">
-              <input
-                type={showConfirmPassword ? 'text' : 'password'}
-                id="confirmPassword"
-                name="confirmPassword"
-                value={formData.confirmPassword}
-                onChange={handleInputChange}
-                maxLength={6}
-                className={`w-full px-4 py-3 bg-gray-800/50 border text-white rounded-lg focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent ${!passwordsMatch ? 'border-red-500' : 'border-gray-600'
-                  }`}
-                placeholder="Confirm your new password (max 6 chars)"
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center hover:text-[#D4AF37] transition-colors"
-              >
-                {showConfirmPassword ? (
-                  <EyeOff className="h-5 w-5 text-gray-400" />
-                ) : (
-                  <Eye className="h-5 w-5 text-gray-400" />
-                )}
-              </button>
-            </div>
-            {formData.confirmPassword && (
-              passwordsMatch ? (
-                <div className="flex items-center mt-2">
-                  <CheckCircle className="h-4 w-4 text-[#D4AF37] mr-1.5" />
-                  <p className="text-[#D4AF37] text-xs">Passwords match</p>
-                </div>
-              ) : (
-                <div className="flex items-center mt-2">
-                  <AlertCircle className="h-4 w-4 text-red-400 mr-1.5" />
-                  <p className="text-red-400 text-xs">Passwords do not match</p>
-                </div>
-              )
-            )}
-          </div>
-
           {/* Action Buttons */}
-          <div className="flex justify-end pt-5 mt-2 border-t border-gray-700">
+          <div className="vfc-modal-footer">
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2 mr-3 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-colors flex items-center shadow-sm"
+              className="vfc-btn vfc-btn-secondary"
               disabled={isLoading}
             >
-              <X className="h-4 w-4 mr-2" /> Cancel
+              <X className="h-4 w-4" /> Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-[#D4AF37] text-black rounded-lg hover:bg-[#c9a02a] transition-all flex items-center font-medium disabled:opacity-50 disabled:cursor-not-allowed shadow-lg transform hover:scale-[1.02] active:scale-[0.98]"
+              className="vfc-btn vfc-btn-primary"
               disabled={isLoading}
             >
               {isLoading ? (
                 <>
-                  <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin mr-2"></div>
+                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-black border-t-transparent"></div>
                   Updating...
                 </>
               ) : (
                 <>
-                  <Save className="h-4 w-4 mr-2" /> Update Password
+                  <Save className="h-4 w-4" /> Update Password
                 </>
               )}
             </button>

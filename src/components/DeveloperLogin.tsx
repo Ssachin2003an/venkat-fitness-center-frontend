@@ -1,6 +1,34 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 
-import { Code, Eye, EyeOff, Terminal, Zap, Database, UserPlus, LogIn, Key, Mail } from 'lucide-react';
+import {
+
+  Code,
+
+  Eye,
+
+  EyeOff,
+
+  Terminal,
+
+  Zap,
+
+  Database,
+
+  UserPlus,
+
+  LogIn,
+
+  Key,
+
+  Mail,
+
+  User,
+
+  ArrowLeft,
+
+  ShieldCheck,
+
+} from 'lucide-react';
 
 import { loginDeveloper, registerDeveloper } from '../utils/apiConfig';
 
@@ -10,25 +38,15 @@ import './ButtonAnimations.css';
 
 import Toast from './ui/Toast';
 
-
-
 interface DeveloperLoginProps {
 
   onLogin: (userData: any) => void;
 
 }
 
-
-
 const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
-  // Toggle between login and signup modes
-
   const [isLoginMode, setIsLoginMode] = useState(true);
-
-
-
-  // Form data for both login and signup
 
   const [formData, setFormData] = useState({
 
@@ -38,13 +56,11 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
     password: '',
 
-    confirmPassword: '', // Only used in signup mode
+    confirmPassword: '',
 
-    accessToken: ''  // Only used in signup mode
+    accessToken: '',
 
   });
-
-
 
   const [showPassword, setShowPassword] = useState(false);
 
@@ -68,17 +84,15 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
     message: '',
 
-    type: 'success'
+    type: 'success',
 
   });
-
-  // Function to create ripple effect on button click
 
   const createRipple = (event: React.MouseEvent<HTMLButtonElement>) => {
 
     const button = event.currentTarget;
 
-    const circle = document.createElement("span");
+    const circle = document.createElement('span');
 
     const diameter = Math.max(button.clientWidth, button.clientHeight);
 
@@ -90,25 +104,21 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
     circle.style.top = `${event.clientY - button.getBoundingClientRect().top - radius}px`;
 
-    circle.classList.add("ripple");
+    circle.classList.add('ripple');
 
-    // Remove existing ripples
+    const existingRipples = button.getElementsByClassName('ripple');
 
-    const ripples = button.getElementsByClassName("ripple");
+    if (existingRipples.length > 0) {
 
-    if (ripples.length > 0) {
-
-      ripples[0].remove();
+      existingRipples[0].remove();
 
     }
 
     button.appendChild(circle);
 
-    // Auto-remove ripple after animation completes
-
     setTimeout(() => {
 
-      if (circle && circle.parentNode === button) {
+      if (circle.parentNode === button) {
 
         button.removeChild(circle);
 
@@ -118,8 +128,6 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
   };
 
-
-
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 
     const { name, value } = e.target;
@@ -128,7 +136,7 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
       ...prev,
 
-      [name]: value
+      [name]: value,
 
     }));
 
@@ -136,15 +144,9 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
   };
 
-
-
-  // Toggle between login and signup modes
-
   const toggleMode = (mode: boolean) => {
 
     setIsLoginMode(mode);
-
-    // Reset form data and errors when switching modes
 
     setFormData({
 
@@ -156,21 +158,51 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
       confirmPassword: '',
 
-      accessToken: ''
+      accessToken: '',
 
     });
 
     setError('');
 
+    setShowPassword(false);
+
   };
 
+  const showToast = (
 
+    message: string,
+
+    type: 'success' | 'error' | 'info' = 'success'
+
+  ) => {
+
+    setToast({
+
+      isVisible: true,
+
+      message,
+
+      type,
+
+    });
+
+  };
+
+  const hideToast = () => {
+
+    setToast(prev => ({
+
+      ...prev,
+
+      isVisible: false,
+
+    }));
+
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
 
     e.preventDefault();
-
-
 
     if (isLoginMode && (!formData.username || !formData.password)) {
 
@@ -180,19 +212,31 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
     }
 
+    if (
 
+      !isLoginMode &&
 
-    if (!isLoginMode && (!formData.username || !formData.email || !formData.password || !formData.confirmPassword || !formData.accessToken)) {
+      (
+
+        !formData.username ||
+
+        !formData.email ||
+
+        !formData.password ||
+
+        !formData.confirmPassword ||
+
+        !formData.accessToken
+
+      )
+
+    ) {
 
       setError('Please fill in all required fields');
 
       return;
 
     }
-
-
-
-    // Additional validation for signup mode
 
     if (!isLoginMode && formData.password !== formData.confirmPassword) {
 
@@ -202,33 +246,23 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
     }
 
-
-
     setIsLoading(true);
 
     setError('');
-
-
 
     try {
 
       if (isLoginMode) {
 
-        // Login mode (using email)
-
         const credentials = {
 
-          username: formData.username, // This will now be the email value in login mode
+          username: formData.username,
 
-          password: formData.password
+          password: formData.password,
 
         };
 
-
-
         const response = await loginDeveloper(credentials);
-
-
 
         const userData = {
 
@@ -236,11 +270,9 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
           role: 'Developer',
 
-          isDeveloper: true
+          isDeveloper: true,
 
         };
-
-
 
         localStorage.setItem('user', JSON.stringify(userData));
 
@@ -248,15 +280,9 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
         localStorage.setItem('isDeveloper', 'true');
 
-
-
-        // Directly log in without showing success toast
-
         onLogin(userData);
 
       } else {
-
-        // Signup mode
 
         if (formData.password.length < 8) {
 
@@ -268,8 +294,6 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
         }
 
-
-
         if (!formData.accessToken) {
 
           setError('Access token is required for developer signup');
@@ -279,10 +303,6 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
           return;
 
         }
-
-
-
-        // Validate email format
 
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
 
@@ -294,8 +314,6 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
         }
 
-
-
         const credentials = {
 
           username: formData.username,
@@ -304,15 +322,11 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
           password: formData.password,
 
-          accessToken: formData.accessToken
+          accessToken: formData.accessToken,
 
         };
 
-
-
         const response = await registerDeveloper(credentials);
-
-
 
         const userData = {
 
@@ -320,21 +334,15 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
           role: 'Developer',
 
-          isDeveloper: true
+          isDeveloper: true,
 
         };
-
-
 
         localStorage.setItem('user', JSON.stringify(userData));
 
         localStorage.setItem('token', response.token);
 
         localStorage.setItem('isDeveloper', 'true');
-
-
-
-        // Directly log in without showing success toast
 
         onLogin(userData);
 
@@ -343,8 +351,6 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
     } catch (err: any) {
 
       setError(err.message || 'Authentication failed');
-
-      // Also show toast for errors
 
       showToast(err.message || 'Authentication failed', 'error');
 
@@ -356,237 +362,117 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
   };
 
-
-
-  // Add useEffect for animated stars and button pulse
-
-  useEffect(() => {
-
-    // Create random stars in the background
-
-    const createStars = () => {
-
-      const starContainer = document.querySelector('.comet-container');
-
-      if (!starContainer) return;
-
-
-
-      // Clear existing stars
-
-      const existingStars = starContainer.querySelectorAll('.star');
-
-      existingStars.forEach(star => star.remove());
-
-
-
-      // Create new stars
-
-      for (let i = 0;i < 20;i++) {
-
-        const star = document.createElement('div');
-
-        star.classList.add('star');
-
-        star.style.top = `${Math.random() * 100}%`;
-
-        star.style.left = `${Math.random() * 100}%`;
-
-        star.style.width = `${1 + Math.random() * 2}px`;
-
-        star.style.height = star.style.width;
-
-        star.style.opacity = `${0.3 + Math.random() * 0.7}`;
-
-        star.style.animationDelay = `${Math.random() * 5}s`;
-
-        starContainer.appendChild(star);
-
-      }
-
-    };
-
-
-
-    createStars();
-
-    // Add pulse animation to button when component mounts
-
-    if (buttonRef.current) {
-
-      buttonRef.current.classList.add('btn-pulse');
-
-      // Remove pulse after a short delay
-
-      setTimeout(() => {
-
-        if (buttonRef.current) {
-
-          buttonRef.current.classList.remove('btn-pulse');
-
-        }
-
-      }, 3000);
-
-    }
-
-
-
-    // Clean up
-
-    return () => {
-
-      const starContainer = document.querySelector('.comet-container');
-
-      if (starContainer) {
-
-        const existingStars = starContainer.querySelectorAll('.star');
-
-        existingStars.forEach(star => star.remove());
-
-      }
-
-    };
-
-  }, []);
-
-
-
-  const showToast = (message: string, type: 'success' | 'error' | 'info' = 'success') => {
-
-    setToast({
-
-      isVisible: true,
-
-      message,
-
-      type
-
-    });
-
-  };
-
-
-
-  const hideToast = () => {
-
-    setToast(prev => ({ ...prev, isVisible: false }));
-
-  };
-
-
-
   const handleBackToMain = () => {
 
     window.location.href = '/';
 
   };
 
+  const inputClass =
 
+    'w-full rounded-xl border border-[#514638] bg-[#211B16] px-4 py-3.5 text-sm text-white placeholder-[#A69A88] outline-none transition-all duration-300 hover:border-[#8F8066] focus:border-[#D5A64A] focus:ring-2 focus:ring-[#D5A64A]/15';
+
+  const labelClass =
+
+    'mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#F5F0E7]';
 
   return (
 
-    <div className="relative isolate min-h-screen overflow-hidden bg-[#080D18] flex items-center justify-center p-4 sm:p-6">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#171411] px-4 py-10 sm:px-6">
 
-      {/* Background Effects */}
+      {/* Background atmosphere \*/}
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
 
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-[#087BEB]/15 rounded-full blur-3xl"></div>
+        <div className="absolute -left-40 -top-40 h-[450px] w-[450px] rounded-full bg-[#D5A64A]/[0.07] blur-[130px]" />
 
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-[#FF6500]/15 rounded-full blur-3xl"></div>
+        <div className="absolute -bottom-40 -right-40 h-[500px] w-[500px] rounded-full bg-[#D5A64A]/[0.05] blur-[140px]" />
 
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#087BEB]/10 rounded-full blur-3xl"></div>
+        <div
+
+          className="absolute inset-0 opacity-[0.035]"
+
+          style={{
+
+            backgroundImage:
+
+              'linear-gradient(rgba(213,166,74,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(213,166,74,0.35) 1px, transparent 1px)',
+
+            backgroundSize: '55px 55px',
+
+          }}
+
+        />
+
+        <div className="absolute left-1/2 top-0 h-px w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#D5A64A]/50 to-transparent" />
 
       </div>
 
+      <div className="relative z-10 w-full max-w-[460px]">
 
+        {/* Brand heading \*/}
 
-      <div className="relative z-10 w-full max-w-[440px]">
+        <div className="mb-8 text-center">
 
-        {/* Developer Badge */}
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#D5A64A]/30 bg-[#D5A64A]/10 shadow-[0_0_35px_rgba(213,166,74,0.12)]">
 
-        <div className="text-center mb-7">
-
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#168BFF]/30 bg-[#111B2B] px-4 py-2 text-xs font-semibold tracking-wide text-[#DCEBFF] shadow-[0_0_24px_rgba(8,123,235,0.14)] mb-4">
-
-            <Code className="w-4 h-4 mr-2" />
-
-            Developer Access Portal
+            <Code className="h-8 w-8 text-[#D5A64A]" strokeWidth={1.8} />
 
           </div>
 
-          <h1 className="text-3xl font-bold text-white mb-2">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D5A64A]/25 bg-[#D5A64A]/[0.07] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#D5A64A]">
 
-            Dev Console
+            <ShieldCheck className="h-3.5 w-3.5" />
+
+            Authorized Personnel Only
+
+          </div>
+
+          <h1 className="font-display text-4xl font-bold uppercase tracking-wide text-white sm:text-5xl">
+
+            Developer <span className="text-[#D5A64A]">Console</span>
 
           </h1>
 
-          <p className="text-gray-300">
+          <p className="mt-3 text-sm text-[#B9AFA1]">
 
-            Secure developer authentication required
+            Secure access to Venkat Fitness Center systems
 
           </p>
 
         </div>
 
+        {/* Authentication card \*/}
 
+        <div className="relative overflow-hidden rounded-2xl border border-[#514638] bg-[#211B16]/95 shadow-[0_25px_90px_rgba(0,0,0,0.65)] backdrop-blur-xl">
 
-        {/* Login Card with Comet Animation */}
+          <div className="absolute left-8 right-8 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#D5A64A] to-transparent" />
 
-        <div className="relative isolate overflow-hidden rounded-2xl border border-[#1D3553] bg-[#101927]/95 p-6 sm:p-8 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl before:pointer-events-none before:absolute before:left-8 before:right-8 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#168BFF] before:to-[#FF6500]">
+          <div className="p-6 sm:p-8">
 
-          {/* Comet Animation */}
+            {/* Mode selector \*/}
 
-          <div className="comet-container pointer-events-none absolute inset-0 z-0 overflow-hidden">
-
-            <div className="comet comet-1"></div>
-
-            <div className="comet comet-2"></div>
-
-            <div className="comet comet-3"></div>
-
-            <div className="nebula nebula-1"></div>
-
-            <div className="nebula nebula-2"></div>
-
-            <div className="glow"></div>
-
-          </div>
-
-          <div className="relative z-10">
-
-            {/* Toggle Buttons */}
-
-            <div className="flex rounded-lg bg-[#080F1B] border border-[#24364D] p-1 mb-6">
+            <div className="mb-7 grid grid-cols-2 gap-1 rounded-xl border border-[#514638] bg-[#211B16] p-1.5">
 
               <button
 
                 type="button"
 
-                className={`flex-1 py-2 px-4 rounded-md text-sm font-medium transition-all duration-200 flex items-center justify-center btn-click ${isLoginMode
+                onClick={() => toggleMode(true)}
 
-                  ? 'bg-gradient-to-r from-[#087BEB] via-[#168BFF] to-[#FF6500] text-white shadow-lg btn-animated'
+                className={`flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold transition-all duration-300 ${
 
-                  : 'text-slate-400 hover:text-white hover:bg-[#17263A]'
+                  isLoginMode
 
-                  }`}
+                    ? 'bg-gradient-to-r from-[#E6BC68] to-[#B98732] text-black shadow-[0_4px_18px_rgba(213,166,74,0.18)]'
 
-                onClick={(e) => {
+                    : 'text-[#B9AFA1] hover:bg-[#302820] hover:text-white'
 
-                  if (!isLoginMode) {
-
-                    createRipple(e as React.MouseEvent<HTMLButtonElement>);
-
-                    toggleMode(true);
-
-                  }
-
-                }}
+                }`}
 
               >
 
-                <LogIn className="w-4 h-4 mr-2" />
+                <LogIn className="h-4 w-4" />
 
                 Login
 
@@ -596,29 +482,21 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
                 type="button"
 
-                className={`flex-1 py-2 px-4 rounded-md text-sm font-medium transition-all duration-200 flex items-center justify-center btn-click ${!isLoginMode
+                onClick={() => toggleMode(false)}
 
-                  ? 'bg-gradient-to-r from-[#087BEB] via-[#168BFF] to-[#FF6500] text-white shadow-lg btn-animated'
+                className={`flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold transition-all duration-300 ${
 
-                  : 'text-slate-400 hover:text-white hover:bg-[#17263A]'
+                  !isLoginMode
 
-                  }`}
+                    ? 'bg-gradient-to-r from-[#E6BC68] to-[#B98732] text-black shadow-[0_4px_18px_rgba(213,166,74,0.18)]'
 
-                onClick={(e) => {
+                    : 'text-[#B9AFA1] hover:bg-[#302820] hover:text-white'
 
-                  if (isLoginMode) {
-
-                    createRipple(e as React.MouseEvent<HTMLButtonElement>);
-
-                    toggleMode(false);
-
-                  }
-
-                }}
+                }`}
 
               >
 
-                <UserPlus className="w-4 h-4 mr-2" />
+                <UserPlus className="h-4 w-4" />
 
                 Signup
 
@@ -626,43 +504,87 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
             </div>
 
+            {/* Console identity \*/}
 
+            <div className="mb-7 flex items-center gap-4 rounded-xl border border-[#514638] bg-[#211B16] p-4">
 
-            {/* Header Icons */}
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#D5A64A]/10 text-[#D5A64A]">
 
-            <div className="flex justify-center space-x-4 mb-6">
-
-              <div className="bg-[#087BEB]/15 p-3 rounded-lg">
-
-                <Terminal className="w-6 h-6 text-[#FF8A00]" />
+                <Terminal className="h-5 w-5" />
 
               </div>
 
-              <div className="bg-[#FF6500]/15 p-3 rounded-lg">
+              <div className="min-w-0 flex-1">
 
-                <Database className="w-6 h-6 text-[#FF8A00]" />
+                <h2 className="text-sm font-bold text-white">
+
+                  {isLoginMode ? 'Developer Authentication' : 'Create Developer Account'}
+
+                </h2>
+
+                <p className="mt-1 text-xs text-[#B9AFA1]">
+
+                  {isLoginMode
+
+                    ? 'Sign in with your developer credentials'
+
+                    : 'Register using your authorized access token'}
+
+                </p>
 
               </div>
 
-              <div className="bg-[#087BEB]/15 p-3 rounded-lg">
-
-                <Zap className="w-6 h-6 text-[#168BFF]" />
-
-              </div>
+              <div className="h-2 w-2 rounded-full bg-[#D5A64A] shadow-[0_0_12px_rgba(213,166,74,0.8)]" />
 
             </div>
 
+            {/* Feature indicators \*/}
 
+            <div className="mb-7 grid grid-cols-3 gap-3">
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+              {[
 
-              {/* Email/Username Field - shows Email label in login mode, Username in signup mode */}
+                { icon: Terminal, label: 'Console' },
+
+                { icon: Database, label: 'Systems' },
+
+                { icon: Zap, label: 'Secure' },
+
+              ].map(({ icon: Icon, label }) => (
+
+                <div
+
+                  key={label}
+
+                  className="flex flex-col items-center gap-2 rounded-xl border border-[#514638] bg-[#302820]/60 py-3 transition-all duration-300 hover:border-[#D5A64A]/40 hover:bg-[#D5A64A]/[0.05]"
+
+                >
+
+                  <Icon className="h-5 w-5 text-[#D5A64A]" />
+
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#B9AFA1]">
+
+                    {label}
+
+                  </span>
+
+                </div>
+
+              ))}
+
+            </div>
+
+            {/* Form \*/}
+
+            <form onSubmit={handleSubmit} className="space-y-5">
+
+              {/* Username / Email \*/}
 
               <div>
 
-                <label htmlFor="username" className="block text-sm font-semibold text-white mb-2">
+                <label htmlFor="username" className={labelClass}>
 
-                  {isLoginMode ? 'Email' : 'Username'}
+                  {isLoginMode ? 'Email Address' : 'Username'}
 
                 </label>
 
@@ -670,7 +592,7 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
                   <input
 
-                    type={isLoginMode ? "email" : "text"}
+                    type={isLoginMode ? 'email' : 'text'}
 
                     id="username"
 
@@ -680,9 +602,9 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
                     onChange={handleInputChange}
 
-                    className={`w-full px-4 py-3 ${isLoginMode ? 'bg-[#0A1220] border border-[#26374D]' : 'bg-[#1a1a1a]/20 border-2 border-[#087BEB]/40'} rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#168BFF] focus:border-transparent transition-all duration-200`}
+                    className={`${inputClass} pr-12`}
 
-                    placeholder={isLoginMode ? "Enter your email" : "Choose a username"}
+                    placeholder={isLoginMode ? 'Enter your email address' : 'Choose a username'}
 
                     required
 
@@ -690,35 +612,35 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
                   />
 
-                  <span className={`absolute right-3 top-1/2 transform -translate-y-1/2 ${isLoginMode ? 'text-slate-400' : 'text-[#FF8A00]'}`}>
+                  {isLoginMode ? (
 
-                    {isLoginMode ?
+                    <Mail className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B9AFA1]" />
 
-                      <Mail className="w-4 h-4" /> :
+                  ) : (
 
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+                    <User className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B9AFA1]" />
 
-                    }
-
-                  </span>
+                  )}
 
                 </div>
 
-                {!isLoginMode && <p className="text-xs text-[#FF8A00] mt-1">This will be your developer identification</p>}
+                {!isLoginMode && (
+
+                  <p className="mt-2 text-xs text-[#B9AFA1]">
+
+                    This will be your developer identification.
+
+                  </p>
+
+                )}
 
               </div>
 
-
-
-
-
-
-
-              {/* Password Field */}
+              {/* Password \*/}
 
               <div>
 
-                <label htmlFor="password" className="block text-sm font-medium text-slate-300 mb-2">
+                <label htmlFor="password" className={labelClass}>
 
                   Password
 
@@ -738,7 +660,7 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
                     onChange={handleInputChange}
 
-                    className="w-full px-4 py-3 bg-[#0A1220] border border-[#26374D] rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#168BFF] focus:border-transparent transition-all duration-200 pr-12"
+                    className={`${inputClass} pr-12`}
 
                     placeholder="Enter your password"
 
@@ -752,11 +674,21 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
                     onClick={() => setShowPassword(!showPassword)}
 
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-white transition-colors"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#B9AFA1] transition-colors hover:text-[#D5A64A]"
+
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
 
                   >
 
-                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    {showPassword ? (
+
+                      <EyeOff className="h-5 w-5" />
+
+                    ) : (
+
+                      <Eye className="h-5 w-5" />
+
+                    )}
 
                   </button>
 
@@ -764,9 +696,7 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
               </div>
 
-
-
-              {/* Confirm Password Field - Only shown in signup mode */}
+              {/* Signup-only fields \*/}
 
               {!isLoginMode && (
 
@@ -774,7 +704,7 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
                   <div>
 
-                    <label htmlFor="confirmPassword" className="block text-sm font-medium text-slate-300 mb-2">
+                    <label htmlFor="confirmPassword" className={labelClass}>
 
                       Confirm Password
 
@@ -794,7 +724,7 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
                         onChange={handleInputChange}
 
-                        className="w-full px-4 py-3 bg-[#0A1220] border border-[#26374D] rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#168BFF] focus:border-transparent transition-all duration-200 pr-12"
+                        className={`${inputClass} pr-12`}
 
                         placeholder="Confirm your password"
 
@@ -802,17 +732,15 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
                       />
 
+                      <LockIcon />
+
                     </div>
 
                   </div>
 
-
-
-                  {/* Email Field - Only for signup */}
-
                   <div>
 
-                    <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-2">
+                    <label htmlFor="email" className={labelClass}>
 
                       Email Address
 
@@ -832,7 +760,7 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
                         onChange={handleInputChange}
 
-                        className="w-full px-4 py-3 bg-[#0A1220] border border-[#26374D] rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#168BFF] focus:border-transparent transition-all duration-200"
+                        className={`${inputClass} pr-12`}
 
                         placeholder="Enter your email address"
 
@@ -840,27 +768,23 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
                       />
 
-                      <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400">
-
-                        <Mail className="w-4 h-4" />
-
-                      </span>
+                      <Mail className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B9AFA1]" />
 
                     </div>
 
-                    <p className="text-xs text-slate-400 mt-1">Required for account verification</p>
+                    <p className="mt-2 text-xs text-[#B9AFA1]">
+
+                      Required for account verification.
+
+                    </p>
 
                   </div>
 
-
-
-                  {/* Access Token Field - Only for signup */}
-
                   <div>
 
-                    <label htmlFor="accessToken" className="block text-sm font-medium text-slate-300 mb-2">
+                    <label htmlFor="accessToken" className={labelClass}>
 
-                      Access Token
+                      Developer Access Token
 
                     </label>
 
@@ -878,7 +802,7 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
                         onChange={handleInputChange}
 
-                        className="w-full px-4 py-3 bg-[#0A1220] border border-[#26374D] rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#168BFF] focus:border-transparent transition-all duration-200"
+                        className={`${inputClass} pr-12`}
 
                         placeholder="Enter developer access token"
 
@@ -886,11 +810,15 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
                       />
 
-                      <Key className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400" />
+                      <Key className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#D5A64A]" />
 
                     </div>
 
-                    <p className="text-xs text-slate-400 mt-1">Required for developer account creation</p>
+                    <p className="mt-2 text-xs text-[#B9AFA1]">
+
+                      Required for developer account creation.
+
+                    </p>
 
                   </div>
 
@@ -898,23 +826,27 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
               )}
 
-
-
-              {/* Error Display */}
+              {/* Error \*/}
 
               {error && (
 
-                <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-3">
+                <div
 
-                  <p className="text-red-400 text-sm">{error}</p>
+                  role="alert"
+
+                  className="flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/[0.08] p-4"
+
+                >
+
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+
+                  <p className="text-sm text-red-400">{error}</p>
 
                 </div>
 
               )}
 
-
-
-              {/* Submit Button */}
+              {/* Submit \*/}
 
               <button
 
@@ -926,29 +858,33 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
                 onClick={createRipple}
 
-                className="w-full bg-gradient-to-r from-[#087BEB] via-[#168BFF] to-[#FF6500] hover:from-[#0668CC] hover:via-[#087BEB] hover:to-[#E85B00] text-white font-semibold py-3 px-4 rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center btn-animated btn-glow-blue btn-click btn-shine"
+                className="btn-animated btn-click btn-shine group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-gradient-to-r from-[#E6BC68] via-[#D5A64A] to-[#B98732] px-5 py-4 text-sm font-bold text-black shadow-[0_8px_25px_rgba(213,166,74,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_35px_rgba(213,166,74,0.28)] disabled:cursor-not-allowed disabled:opacity-50"
 
               >
 
                 {isLoading ? (
 
-                  <div className="flex items-center">
+                  <>
 
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-black/30 border-t-black" />
 
                     {isLoginMode ? 'Authenticating...' : 'Creating account...'}
 
-                  </div>
+                  </>
 
                 ) : (
 
-                  <div className="flex items-center">
+                  <>
 
-                    <Code className="w-5 h-5 mr-2" />
+                    <Code className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
 
-                    {isLoginMode ? 'Access Developer Console' : 'Create Developer Account'}
+                    {isLoginMode
 
-                  </div>
+                      ? 'Access Developer Console'
+
+                      : 'Create Developer Account'}
+
+                  </>
 
                 )}
 
@@ -956,21 +892,17 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
             </form>
 
+            {/* Footer \*/}
 
+            <div className="mt-7 border-t border-[#514638] pt-5 text-center">
 
-            {/* Footer */}
-
-            <div className="mt-6 text-center">
-
-              <p className="text-xs text-slate-400">
+              <p className="text-xs leading-relaxed text-[#B9AFA1]">
 
                 {isLoginMode
 
-                  ? "Developer access for authorized personnel only"
+                  ? 'Developer access for authorized personnel only.'
 
-                  : "Sign up for developer access to Future Fitness systems"
-
-                }
+                  : 'Sign up for authorized developer access to Venkat Fitness Center systems.'}
 
               </p>
 
@@ -980,31 +912,35 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
         </div>
 
+        {/* Back to login \*/}
 
-
-        {/* Back to Main Login */}
-
-        <div className="text-center mt-6">
+        <div className="mt-7 text-center">
 
           <button
 
+            type="button"
+
             onClick={handleBackToMain}
 
-            className="text-gray-300 hover:text-white text-sm transition-colors duration-200"
+            className="group inline-flex items-center gap-2 text-sm font-medium text-[#B9AFA1] transition-colors duration-200 hover:text-[#D5A64A]"
 
           >
 
-            ← Back to Main Login
+            <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" />
+
+            Back to Main Login
 
           </button>
 
         </div>
 
+        <p className="mt-8 text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8F8066]">
+
+          VENKAT FITNESS CENTER · DEVELOPER PORTAL
+
+        </p>
+
       </div>
-
-
-
-      {/* Toast Component */}
 
       <Toast
 
@@ -1024,6 +960,10 @@ const DeveloperLogin: React.FC<DeveloperLoginProps> = ({ onLogin }) => {
 
 };
 
+const LockIcon = () => (
 
+  <Key className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B9AFA1]" />
+
+);
 
 export default DeveloperLogin;

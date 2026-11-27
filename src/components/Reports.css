@@ -1,7 +1,30 @@
+
 /* Reports.css */
+
+/* Match the same black page background as Subscription Plans */
+.body-garage-reports {
+  background: transparent !important;
+  color: #F5F0E7;
+}
+
+/* Remove the large grey outer panel around report tabs and content */
+.body-garage-reports > div:first-child {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Keep a subtle divider below the report tabs */
+.body-garage-reports > div:first-child > div:first-child {
+  border-bottom-color: rgba(213, 166, 74, 0.18) !important;
+}
+
+/* Subtle gold background pattern for individual cards */
 .bg-grid-pattern {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-image:
+    linear-gradient(rgba(213, 166, 74, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(213, 166, 74, 0.025) 1px, transparent 1px);
   background-size: 20px 20px;
-  background-position: center center;
+  background-position: center;
 }

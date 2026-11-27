@@ -6,41 +6,42 @@ import { AccessDenied } from './ui/index';
 
 const bodyGarageReportsStyles = `
   .body-garage-reports {
-    --bg: #101114;
-    --surface: #18191d;
-    --surface-raised: #202126;
-    --gold: #FF8A00;
-    --gold-soft: rgba(212, 175, 55, .14);
+    background: transparent !important;
+    --bg: #080808;
+    --surface: #171411;
+    --surface-raised: #211C15;
+    --gold: #D5A64A;
+    --gold-soft: rgba(213, 166, 74, .14);
     color: #f4f4f5;
   }
   .body-garage-reports .bg-\\[\\#1a1a1a\\],
-  .body-garage-reports .bg-\\[\\#151A24\\],
-  .body-garage-reports .bg-\\[\\#151a24\\] {
-    background: linear-gradient(145deg, #1b1c20, #141518) !important;
+  .body-garage-reports .bg-\\[\\#171411\\],
+  .body-garage-reports .bg-\\[\\#171411\\] {
+    background: linear-gradient(145deg, #302820, #171411) !important;
   }
-  .body-garage-reports .bg-\\[\\#242424\\],
-  .body-garage-reports .bg-\\[\\#111722\\],
-  .body-garage-reports .bg-\\[\\#202939\\] {
-    background-color: #222328 !important;
+  .body-garage-reports .bg-\\[\\#302820\\],
+  .body-garage-reports .bg-\\[\\#302820\\],
+  .body-garage-reports .bg-\\[\\#302820\\] {
+    background-color: #211C15 !important;
   }
-  .body-garage-reports .border-\\[\\#FF8A00\\] {
-    border-color: rgba(212,175,55,.38) !important;
+  .body-garage-reports .border-\\[\\#D5A64A\\] {
+    border-color: #D5A64A !important;
   }
-  .body-garage-reports .text-\\[\\#FF8A00\\] {
-    color: #FF8A00 !important;
+  .body-garage-reports .text-\\[\\#D5A64A\\] {
+    color: #D5A64A !important;
   }
   .body-garage-reports button {
     transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
   }
   .body-garage-reports button:focus-visible,
   .body-garage-reports select:focus-visible {
-    outline: 2px solid #FF8A00;
+    outline: 2px solid #D5A64A;
     outline-offset: 3px;
   }
   .body-garage-reports select {
-    background-color: #202126 !important;
+    background-color: #211C15 !important;
     color: #f4f4f5 !important;
-    border-color: rgba(212,175,55,.38) !important;
+    border-color: rgba(213,166,74,.60) !important;
   }
   .body-garage-reports .rounded-xl {
     border-radius: 16px;
@@ -50,19 +51,11 @@ const bodyGarageReportsStyles = `
   .body-garage-reports .shadow-2xl {
     box-shadow: 0 14px 34px rgba(0,0,0,.24);
   }
-  .body-garage-reports .hover\\\\:border-gray-600:hover {
-    border-color: rgba(212,175,55,.48) !important;
+  .body-garage-reports .hover\\\\:border-[#D5A64A]/60:hover {
+    border-color: rgba(213,166,74,.48) !important;
   }
-  .body-garage-reports .bg-\\\\[\\\\#FF8A00\\\\] {
-    background-color: #FF8A00 !important;
-  }
-  .body-garage-reports .text-purple-400,
-  .body-garage-reports .text-purple-300 {
-    color: #20A45A !important;
-  }
-  .body-garage-reports .bg-purple-500,
-  .body-garage-reports .bg-purple-400 {
-    background-color: #20A45A !important;
+  .body-garage-reports .bg-\\\\[\\\\#D5A64A\\\\] {
+    background-color: #D5A64A !important;
   }
   .body-garage-reports .text-orange-400,
   .body-garage-reports .text-orange-300 {
@@ -74,133 +67,6 @@ const bodyGarageReportsStyles = `
   }
   .body-garage-reports .bg-grid-pattern {
     opacity: .035 !important;
-  }
-  /* RC Fitness dashboard palette: blue cards alternate with warm orange cards. */
-  .body-garage-reports .rc-blue-card {
-    background: linear-gradient(145deg, rgba(20,31,46,.98), rgba(15,20,29,.98)) !important;
-    border: 1px solid rgba(8,123,235,.34) !important;
-    border-top: 2px solid #087BEB !important;
-  }
-  .body-garage-reports .rc-orange-card {
-    background: linear-gradient(145deg, rgba(39,25,15,.96), rgba(17,19,23,.98)) !important;
-    border: 1px solid rgba(255,101,0,.30) !important;
-    border-top: 2px solid #FF6500 !important;
-  }
-  .body-garage-reports .rc-icon-tile {
-    background: linear-gradient(135deg, #087BEB 0%, #71839a 52%, #FF6500 100%) !important;
-    border: 0 !important;
-    border-radius: 12px !important;
-    color: #07111f !important;
-    box-shadow: 0 5px 14px rgba(0,0,0,.22);
-  }
-  .body-garage-reports .rc-icon-tile svg { color: #07111f !important; stroke: #07111f !important; }
-  .body-garage-reports .rc-blue-card .rc-value { color: #1593ff !important; }
-  .body-garage-reports .rc-orange-card .rc-value { color: #FF8A00 !important; }
-  .body-garage-reports .rc-section-panel {
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-  .body-garage-reports .rc-section-heading svg { color: #1593ff !important; }
-
-  /* Payments & Billing + Membership Reports only. Member Reports is intentionally untouched. */
-  .body-garage-reports .rc-payments-ux,
-  .body-garage-reports .rc-membership-ux {
-    color: #e5edf8;
-  }
-  .body-garage-reports .rc-payments-ux [class*="border-[#FF8A00]"],
-  .body-garage-reports .rc-membership-ux [class*="border-[#FF8A00]"],
-  .body-garage-reports .rc-payments-ux [class*="border-orange-"],
-  .body-garage-reports .rc-membership-ux [class*="border-orange-"] {
-    border-color: rgba(255,101,0,.34) !important;
-  }
-  .body-garage-reports .rc-payments-ux [class*="text-[#FF8A00]"],
-  .body-garage-reports .rc-membership-ux [class*="text-[#FF8A00]"],
-  .body-garage-reports .rc-payments-ux [class*="text-orange-"],
-  .body-garage-reports .rc-membership-ux [class*="text-orange-"] {
-    color: #ff8a00 !important;
-  }
-  .body-garage-reports .rc-payments-ux [class*="bg-[#FF8A00]"],
-  .body-garage-reports .rc-membership-ux [class*="bg-[#FF8A00]"],
-  .body-garage-reports .rc-payments-ux [class*="bg-orange-"] ,
-  .body-garage-reports .rc-membership-ux [class*="bg-orange-"] {
-    background-color: rgba(255,101,0,.16) !important;
-  }
-  .body-garage-reports .rc-payments-ux [class*="focus:ring-[#FF8A00]"],
-  .body-garage-reports .rc-membership-ux [class*="focus:ring-[#FF8A00]"] {
-    --tw-ring-color: #ff6500 !important;
-  }
-  .body-garage-reports .rc-payments-ux > .space-y-8 > .bg-[#0b101b],
-  .body-garage-reports .rc-membership-ux > .space-y-8 > .bg-[#0b101b] {
-    background: #101827 !important;
-    border-color: rgba(8,123,235,.30) !important;
-  }
-  .body-garage-reports .rc-payments-ux button,
-  .body-garage-reports .rc-membership-ux button,
-  .body-garage-reports .rc-payments-ux select,
-  .body-garage-reports .rc-membership-ux select {
-    border-radius: 9px;
-  }
-  .body-garage-reports .rc-payments-ux button:focus-visible,
-  .body-garage-reports .rc-membership-ux button:focus-visible,
-  .body-garage-reports .rc-payments-ux select:focus-visible,
-  .body-garage-reports .rc-membership-ux select:focus-visible {
-    outline-color: #087BEB;
-  }
-  .body-garage-reports .rc-payments-ux [class*="bg-[#111722]"],
-  .body-garage-reports .rc-membership-ux [class*="bg-[#111722]"],
-  .body-garage-reports .rc-payments-ux [class*="bg-[#151A24]"],
-  .body-garage-reports .rc-membership-ux [class*="bg-[#151A24]"] {
-    background-color: #151f2e !important;
-  }
-  .body-garage-reports .rc-payments-ux [class*="border-[#26364a]"],
-  .body-garage-reports .rc-membership-ux [class*="border-[#26364a]"] {
-    border-color: #243b56 !important;
-  }
-  .body-garage-reports .rc-payments-ux .grid > div:nth-child(odd),
-  .body-garage-reports .rc-membership-ux .grid > div:nth-child(odd) {
-    border-color: rgba(8,123,235,.38) !important;
-  }
-  .body-garage-reports .rc-payments-ux .grid > div:nth-child(even),
-  .body-garage-reports .rc-membership-ux .grid > div:nth-child(even) {
-    border-color: rgba(255,101,0,.38) !important;
-  }
-  .body-garage-reports .rc-payments-ux .grid > div:nth-child(odd) [class*="text-[#FF8A00]"],
-  .body-garage-reports .rc-membership-ux .grid > div:nth-child(odd) [class*="text-[#FF8A00]"] {
-    color: #1593ff !important;
-  }
-  .body-garage-reports .rc-payments-ux .grid > div:nth-child(even) [class*="text-[#087BEB]"],
-  .body-garage-reports .rc-membership-ux .grid > div:nth-child(even) [class*="text-[#087BEB]"] {
-    color: #ff8a00 !important;
-  }
-  .body-garage-reports .rc-payments-ux [class*="text-yellow-"],
-  .body-garage-reports .rc-membership-ux [class*="text-yellow-"],
-  .body-garage-reports .rc-payments-ux [class*="bg-yellow-"],
-  .body-garage-reports .rc-membership-ux [class*="bg-yellow-"] {
-    color: #ff8a00 !important;
-  }
-  /* RC Fitness alternating card treatment for Payments & Billing and Membership Reports. */
-  .body-garage-reports .rc-member-distribution-panel {
-    background: linear-gradient(145deg, rgba(20,31,46,.98), rgba(15,20,29,.98)) !important;
-    border: 1px solid rgba(8,123,235,.34) !important;
-    border-top: 2px solid #087BEB !important;
-    box-shadow: 0 14px 34px rgba(0,0,0,.24) !important;
-  }
-  .body-garage-reports .rc-payment-metric-grid > div:nth-child(odd),
-  .body-garage-reports .rc-membership-key-metrics > div:nth-child(odd),
-  .body-garage-reports .rc-membership-summary-grid > div:nth-child(odd),
-  .body-garage-reports .rc-membership-plan-grid > div:nth-child(odd) {
-    background: linear-gradient(145deg, rgba(20,31,46,.98), rgba(15,20,29,.98)) !important;
-    border: 1px solid rgba(8,123,235,.34) !important;
-    border-top: 2px solid #087BEB !important;
-  }
-  .body-garage-reports .rc-payment-metric-grid > div:nth-child(even),
-  .body-garage-reports .rc-membership-key-metrics > div:nth-child(even),
-  .body-garage-reports .rc-membership-summary-grid > div:nth-child(even),
-  .body-garage-reports .rc-membership-plan-grid > div:nth-child(even) {
-    background: linear-gradient(145deg, rgba(39,25,15,.96), rgba(17,19,23,.98)) !important;
-    border: 1px solid rgba(255,101,0,.30) !important;
-    border-top: 2px solid #FF6500 !important;
   }
   @media (max-width: 640px) {
     .body-garage-reports .overflow-x-auto { -webkit-overflow-scrolling: touch; }
@@ -724,7 +590,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
         amount: currentMonth.cashPayments?.totalAmount || 0,
         count: currentMonth.cashPayments?.count || 0,
         percentage: (((currentMonth.cashPayments?.totalAmount || 0) / total) * 100).toFixed(1),
-        color: "#F97316",
+        color: "#D5A64A",
         icon: Banknote
       },
       {
@@ -732,7 +598,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
         amount: currentMonth.upiPayments?.totalAmount || 0,
         count: currentMonth.upiPayments?.count || 0,
         percentage: (((currentMonth.upiPayments?.totalAmount || 0) / total) * 100).toFixed(1),
-        color: "#FF8A00",
+        color: "#D5A64A",
         icon: Smartphone
       },
       {
@@ -740,7 +606,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
         amount: currentMonth.cardPayments?.totalAmount || 0,
         count: currentMonth.cardPayments?.count || 0,
         percentage: (((currentMonth.cardPayments?.totalAmount || 0) / total) * 100).toFixed(1),
-        color: "#3B82F6",
+        color: "#B88622",
         icon: Card
       },
       {
@@ -748,7 +614,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
         amount: currentMonth.onlinePayments?.totalAmount || 0,
         count: currentMonth.onlinePayments?.count || 0,
         percentage: (((currentMonth.onlinePayments?.totalAmount || 0) / total) * 100).toFixed(1),
-        color: "#8B5CF6",
+        color: "#E8C878",
         icon: CreditCard
       }
     ].filter(method => method.amount > 0);
@@ -815,8 +681,8 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
   return (
     <div className="body-garage-reports space-y-6">
       {/* Report Type Tabs */}
-      <div className="bg-[#0b101b] rounded-xl shadow-sm border border-[#087BEB]/20">
-        <div className="border-b border-[#26364a]">
+      <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-sm border border-[#D5A64A]/60">
+        <div className="border-b border-[#D5A64A]/60">
           <div className="flex justify-between items-center px-6">
             <nav className="flex space-x-8">
               {[
@@ -830,8 +696,8 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                     key={tab.id}
                     onClick={() => setReportType(tab.id)}
                     className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors duration-200 flex items-center space-x-2 ${reportType === tab.id
-                      ? "border-[#087BEB] text-[#1593ff]"
-                      : "border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-600"
+                      ? "border-[#D5A64A] text-[#D5A64A]"
+                      : "border-transparent text-gray-400 hover:text-gray-200 hover:border-[#D5A64A]/60"
                       }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -847,7 +713,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                 <select
                   value={selectedBranch}
                   onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setSelectedBranch(e.target.value)}
-                  className="px-3 py-2 bg-[#242424] border border-[#FF8A00] border-opacity-30 text-gray-200 rounded-lg focus:ring-2 focus:ring-[#FF8A00] focus:border-transparent text-sm"
+                  className="px-3 py-2 bg-[#302820] border border-[#D5A64A]/60 text-gray-200 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent text-sm"
                   disabled={loading}
                 >
                   <option value="all">All Branches</option>
@@ -868,7 +734,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
               {/* Member Stats Cards */}
               {loading && (
                 <div className="text-center py-8">
-                  <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#FF8A00]"></div>
+                  <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#D5A64A]"></div>
                   <p className="text-gray-400 mt-2">Loading member data...</p>
                 </div>
               )}
@@ -880,14 +746,14 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
               )}
 
               {error && error !== "You don't have access" && (
-                <div className="bg-red-900/20 border border-red-500 rounded-lg p-4">
+                <div className="bg-red-900/20 border border-red-500 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4">
                   <div className="flex items-center gap-2">
                     <AlertTriangle className="h-5 w-5 text-red-400" />
                     <p className="text-red-400">Error: {error}</p>
                   </div>
                   <button
                     onClick={fetchMemberCounts}
-                    className="mt-2 px-4 py-2 bg-[#FF8A00] text-black rounded hover:bg-[#E65C00] transition-colors"
+                    className="mt-2 px-4 py-2 bg-[#D5A64A] text-black rounded hover:bg-[#B88622] transition-colors"
                   >
                     Retry
                   </button>
@@ -896,20 +762,20 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
 
               {/* No Data Message for Selected Branch */}
               {!loading && !error && memberCounts && currentCounts && currentCounts.totalMembers === 0 && selectedBranch !== "all" && (
-                <div className="bg-[#1a1a1a] border border-[#FF8A00] rounded-lg p-6 text-center">
+                <div className="bg-[#1a1a1a] border border-[#D5A64A] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-6 text-center">
                   <div className="flex flex-col items-center gap-4">
-                    <div className="p-3 bg-[#FF8A00]/20 rounded-full">
-                      <Users className="h-8 w-8 text-[#FF8A00]" />
+                    <div className="p-3 bg-[#D5A64A]/20 rounded-full">
+                      <Users className="h-8 w-8 text-[#D5A64A]" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-[#FF8A00] mb-2">No Data Available</h3>
+                      <h3 className="text-lg font-semibold text-[#D5A64A] mb-2">No Data Available</h3>
                       <p className="text-gray-300">
                         The selected branch "{memberCounts.branchCounts?.find(branch => branch.branchId.toString() === selectedBranch)?.branchName}" has no member data
                       </p>
-                      <p className="text-[#FF8A00]/70 text-sm mt-1">This branch might be inactive or newly created</p>
+                      <p className="text-[#D5A64A]/70 text-sm mt-1">This branch might be inactive or newly created</p>
                       <button
                         onClick={() => setSelectedBranch("all")}
-                        className="mt-4 px-4 py-2 bg-[#FF8A00] text-white rounded hover:bg-[#E65C00] transition-colors text-sm"
+                        className="mt-4 px-4 py-2 bg-[#D5A64A] text-white rounded hover:bg-[#B88622] transition-colors text-sm"
                       >
                         View All Branches Data
                       </button>
@@ -920,7 +786,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
 
               {/* No Data Message for All Branches */}
               {!loading && !error && memberCounts && currentCounts && currentCounts.totalMembers === 0 && selectedBranch === "all" && (
-                <div className="bg-gray-900/20 border border-gray-500 rounded-lg p-6 text-center">
+                <div className="bg-gray-900/20 border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-6 text-center">
                   <div className="flex flex-col items-center gap-4">
                     <div className="p-3 bg-gray-500/10 rounded-full">
                       <Users className="h-8 w-8 text-gray-400" />
@@ -937,35 +803,35 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
               {currentCounts && !error && currentCounts.totalMembers > 0 && (
                 <div className="space-y-8">
                   {/* Main Stats Overview */}
-                  <div className="rc-section-panel rounded-xl shadow-lg p-6">
+                  <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-lg border border-[#D5A64A]/60 p-6">
                     <div className="mb-5">
                       <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-                        <Users className="h-5 w-5 text-[#087BEB]" />
+                        <Users className="h-5 w-5 text-[#D5A64A]" />
                         Member Statistics
-                        <span className="ml-2 px-2 py-0.5 bg-[#111722] text-xs text-[#FF8A00] rounded-md border border-[#FF8A00]/20">
+                        <span className="ml-2 px-2 py-0.5 bg-[#302820] text-xs text-[#D5A64A] rounded-md border border-[#D5A64A]/60">
                           {memberCounts?.updatedAt ? new Date(memberCounts.updatedAt).toLocaleDateString() : 'Current'}
                         </span>
                       </h3>
-                      <div className="h-0.5 w-32 bg-gradient-to-r from-[#087BEB] to-transparent mt-2"></div>
+                      <div className="h-0.5 w-32 bg-gradient-to-r from-[#D5A64A] to-transparent mt-2"></div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                       {/* Primary Stats Group */}
                       <div className="col-span-1 flex flex-col space-y-6">
                         {/* Total Members - Main Card */}
-                        <div className="rc-blue-card rounded-xl shadow-md p-6 relative overflow-hidden h-full">
+                        <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-md border border-[#D5A64A]/60 p-6 relative overflow-hidden h-full">
                           <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                           <div className="relative flex items-center justify-between">
                             <div>
                               <p className="text-gray-400 text-sm font-medium uppercase tracking-wide">Total Members</p>
-                              <p className="rc-value text-3xl font-bold mt-2">{currentCounts.totalMembers.toLocaleString()}</p>
+                              <p className="text-3xl font-bold text-[#D5A64A] mt-2">{currentCounts.totalMembers.toLocaleString()}</p>
                               <div className="flex items-center mt-3">
-                                <span className="inline-block h-2 w-2 rounded-full bg-[#FF8A00] mr-2"></span>
+                                <span className="inline-block h-2 w-2 rounded-full bg-[#D5A64A] mr-2"></span>
                                 <p className="text-sm text-gray-300">All registered members</p>
                               </div>
                             </div>
-                            <div className="rc-icon-tile p-3 rounded-xl">
-                              <Users className="h-7 w-7" />
+                            <div className="p-3 bg-[#1a1a1a]/80 rounded-lg">
+                              <Users className="h-10 w-10 text-[#D5A64A]" />
                             </div>
                           </div>
                         </div>
@@ -974,40 +840,40 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                       {/* Status Group */}
                       <div className="col-span-1 lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6">
                         {/* Active Members */}
-                        <div className="rc-orange-card rounded-xl shadow-md p-5 relative overflow-hidden">
+                        <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-md border border-[#D5A64A]/60 p-5 relative overflow-hidden">
                           <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                           <div className="relative flex items-center justify-between">
                             <div>
                               <p className="text-gray-400 text-xs font-medium uppercase tracking-wide">Active Members</p>
-                              <p className="rc-value text-2xl font-bold mt-1">{currentCounts.activeMembers.toLocaleString()}</p>
+                              <p className="text-2xl font-bold text-[#D5A64A] mt-1">{currentCounts.activeMembers.toLocaleString()}</p>
                               <div className="flex items-center mt-2">
                                 <div className="w-full bg-gray-700/50 h-1.5 rounded-full mt-1 overflow-hidden">
                                   <div
-                                    className="h-full bg-[#FF8A00] rounded-full"
+                                    className="h-full bg-[#D5A64A] rounded-full"
                                     style={{ width: `${currentCounts.totalMembers > 0 ? (currentCounts.activeMembers / currentCounts.totalMembers) * 100 : 0}%` }}
                                   ></div>
                                 </div>
                               </div>
-                              <p className="text-xs text-[#FF8A00] mt-1 font-medium">
+                              <p className="text-xs text-[#D5A64A] mt-1 font-medium">
                                 {currentCounts.totalMembers > 0 ?
                                   `${((currentCounts.activeMembers / currentCounts.totalMembers) * 100).toFixed(1)}% of total` :
                                   '0% of total'
                                 }
                               </p>
                             </div>
-                            <div className="rc-icon-tile p-2 rounded-xl">
-                              <UserCheck className="h-7 w-7" />
+                            <div className="p-2 bg-[#1a1a1a]/80 rounded-lg">
+                              <UserCheck className="h-7 w-7 text-[#D5A64A]" />
                             </div>
                           </div>
                         </div>
 
                         {/* Inactive Members */}
-                        <div className="rc-blue-card rounded-xl shadow-md p-5 relative overflow-hidden">
+                        <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-md border border-[#D5A64A]/60 p-5 relative overflow-hidden">
                           <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                           <div className="relative flex items-center justify-between">
                             <div>
                               <p className="text-gray-400 text-xs font-medium uppercase tracking-wide">Inactive Members</p>
-                              <p className="rc-value text-2xl font-bold mt-1">{currentCounts.inactiveMembers.toLocaleString()}</p>
+                              <p className="text-2xl font-bold text-gray-400 mt-1">{currentCounts.inactiveMembers.toLocaleString()}</p>
                               <div className="flex items-center mt-2">
                                 <div className="w-full bg-gray-700/50 h-1.5 rounded-full mt-1 overflow-hidden">
                                   <div
@@ -1023,36 +889,36 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                 }
                               </p>
                             </div>
-                            <div className="rc-icon-tile p-2 rounded-xl">
-                              <UserX className="h-7 w-7" />
+                            <div className="p-2 bg-[#1a1a1a]/80 rounded-lg">
+                              <UserX className="h-7 w-7 text-gray-400" />
                             </div>
                           </div>
                         </div>
 
                         {/* Expired Members */}
-                        <div className="rc-orange-card rounded-xl shadow-md p-5 relative overflow-hidden">
+                        <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-md border border-[#D5A64A]/60 p-5 relative overflow-hidden">
                           <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                           <div className="relative flex items-center justify-between">
                             <div>
                               <p className="text-gray-400 text-xs font-medium uppercase tracking-wide">Expired Members</p>
-                              <p className="rc-value text-2xl font-bold mt-1">{currentCounts.expiredMembers.toLocaleString()}</p>
+                              <p className="text-2xl font-bold text-red-400 mt-1">{currentCounts.expiredMembers.toLocaleString()}</p>
                               <div className="flex items-center mt-2">
                                 <div className="w-full bg-gray-700/50 h-1.5 rounded-full mt-1 overflow-hidden">
                                   <div
-                                    className="h-full bg-[#FF8A00] rounded-full"
+                                    className="h-full bg-red-400 rounded-full"
                                     style={{ width: `${currentCounts.totalMembers > 0 ? (currentCounts.expiredMembers / currentCounts.totalMembers) * 100 : 0}%` }}
                                   ></div>
                                 </div>
                               </div>
-                              <p className="text-xs text-[#FF8A00] mt-1 font-medium">
+                              <p className="text-xs text-red-300 mt-1 font-medium">
                                 {currentCounts.totalMembers > 0 ?
                                   `${((currentCounts.expiredMembers / currentCounts.totalMembers) * 100).toFixed(1)}% of total` :
                                   '0% of total'
                                 }
                               </p>
                             </div>
-                            <div className="rc-icon-tile p-2 rounded-xl">
-                              <Calendar className="h-7 w-7" />
+                            <div className="p-2 bg-[#1a1a1a]/80 rounded-lg">
+                              <Calendar className="h-7 w-7 text-red-400" />
                             </div>
                           </div>
                         </div>
@@ -1061,58 +927,58 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                   </div>
 
                   {/* Secondary Stats */}
-                  <div className="rc-section-panel rounded-xl shadow-lg p-6">
+                  <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-lg border border-[#D5A64A]/60 p-6">
                     <div className="mb-5">
                       <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-                        <Activity className="h-5 w-5 text-[#087BEB]" />
+                        <Activity className="h-5 w-5 text-[#D5A64A]" />
                         Member Activity
                       </h3>
-                      <div className="h-0.5 w-32 bg-gradient-to-r from-[#087BEB] to-transparent mt-2"></div>
+                      <div className="h-0.5 w-32 bg-gradient-to-r from-[#D5A64A] to-transparent mt-2"></div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                       {/* Pending Members */}
-                      <div className="rc-blue-card rounded-xl shadow-md p-5 relative overflow-hidden">
+                      <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-md border border-[#D5A64A]/60 p-5 relative overflow-hidden">
                         <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                         <div className="relative flex items-center justify-between">
                           <div>
                             <p className="text-gray-400 text-xs font-medium uppercase tracking-wide">Pending Member Count</p>
-                            <p className="text-2xl font-bold text-[#FF8A00] mt-1">{currentCounts.pendingMembers.toLocaleString()}</p>
+                            <p className="text-2xl font-bold text-yellow-400 mt-1">{currentCounts.pendingMembers.toLocaleString()}</p>
                             <div className="flex items-center mt-2 space-x-1">
-                              <Clock className="h-4 w-4 text-[#FF8A00]" />
-                              <p className="text-xs text-[#FF8A00] font-medium">
+                              <Clock className="h-4 w-4 text-yellow-400" />
+                              <p className="text-xs text-yellow-300 font-medium">
                                 waiting for customers to pay
                               </p>
                             </div>
                           </div>
-                          <div className="rc-icon-tile p-2 rounded-xl">
-                            <Clock className="h-7 w-7" />
+                          <div className="p-2 bg-[#1a1a1a]/80 rounded-lg">
+                            <Clock className="h-7 w-7 text-yellow-400" />
                           </div>
                         </div>
                       </div>
 
                       {/* New Members This Month */}
-                      <div className="rc-orange-card rounded-xl shadow-md p-5 relative overflow-hidden">
+                      <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-md border border-[#D5A64A]/60 p-5 relative overflow-hidden">
                         <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                         <div className="relative flex items-center justify-between">
                           <div>
                             <p className="text-gray-400 text-xs font-medium uppercase tracking-wide">New This Month</p>
-                            <p className="text-2xl font-bold text-purple-400 mt-1">{currentCounts.newMembersThisMonth.toLocaleString()}</p>
+                            <p className="text-2xl font-bold text-[#D5A64A] mt-1">{currentCounts.newMembersThisMonth.toLocaleString()}</p>
                             <div className="flex items-center mt-2 space-x-1">
-                              <TrendingUp className="h-4 w-4 text-purple-400" />
-                              <p className="text-xs text-purple-300 font-medium">
+                              <TrendingUp className="h-4 w-4 text-[#D5A64A]" />
+                              <p className="text-xs text-[#D5A64A] font-medium">
                                 Recent registrations
                               </p>
                             </div>
                           </div>
-                          <div className="rc-icon-tile p-2 rounded-xl">
-                            <TrendingUp className="h-7 w-7" />
+                          <div className="p-2 bg-[#1a1a1a]/80 rounded-lg">
+                            <TrendingUp className="h-7 w-7 text-[#D5A64A]" />
                           </div>
                         </div>
                       </div>
 
                       {/* Overdue Members */}
-                      <div className="rc-blue-card rounded-xl shadow-md p-5 relative overflow-hidden">
+                      <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-md border border-[#D5A64A]/60 p-5 relative overflow-hidden">
                         <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                         <div className="relative flex items-center justify-between">
                           <div>
@@ -1125,8 +991,8 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                               </p>
                             </div>
                           </div>
-                          <div className="rc-icon-tile p-2 rounded-xl">
-                            <AlertTriangle className="h-7 w-7" />
+                          <div className="p-2 bg-[#1a1a1a]/80 rounded-lg">
+                            <AlertTriangle className="h-7 w-7 text-orange-400" />
                           </div>
                         </div>
                       </div>
@@ -1139,7 +1005,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
               {currentCounts && !error && (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 {/* Donut Chart */}
-                <div className="lg:col-span-4 rc-member-distribution-panel rounded-xl shadow-xl p-6 relative overflow-hidden">
+                <div className="lg:col-span-4 bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-xl border border-[#D5A64A]/60 p-6 relative overflow-hidden">
                   {/* Professional pattern background */}
                   <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
 
@@ -1148,13 +1014,13 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                     <div className="flex items-center justify-between">
                       <div>
                         <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-                          <Activity className="h-5 w-5 text-[#087BEB]" />
+                          <Activity className="h-5 w-5 text-[#D5A64A]" />
                           Member Distribution
                         </h3>
-                        <div className="h-0.5 w-24 bg-gradient-to-r from-[#087BEB] to-transparent mt-2"></div>
+                        <div className="h-0.5 w-24 bg-gradient-to-r from-[#D5A64A] to-transparent mt-2"></div>
                       </div>
-                      <div className="px-3 py-1 bg-[#111722] border-l-2 border-[#FF8A00] rounded-r-md flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-[#FF8A00] animate-pulse"></span>
+                      <div className="px-3 py-1 bg-[#302820] border-l-2 border-[#D5A64A] rounded-r-md flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-[#D5A64A] animate-pulse"></span>
                         <span className="text-xs text-gray-200 font-medium">Live</span>
                       </div>
                     </div>
@@ -1176,16 +1042,16 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                         <defs>
                           {/* Professional gradient definitions */}
                           <linearGradient id="activeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#FF8A00" />
-                            <stop offset="100%" stopColor="#E65C00" />
+                            <stop offset="0%" stopColor="#D5A64A" />
+                            <stop offset="100%" stopColor="#B88622" />
                           </linearGradient>
                           <linearGradient id="inactiveGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stopColor="#64748B" />
                             <stop offset="100%" stopColor="#475569" />
                           </linearGradient>
                           <linearGradient id="overdueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#F97316" />
-                            <stop offset="100%" stopColor="#EA580C" />
+                            <stop offset="0%" stopColor="#D5A64A" />
+                            <stop offset="100%" stopColor="#B88622" />
                           </linearGradient>
                           <linearGradient id="expiredGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stopColor="#EF4444" />
@@ -1217,7 +1083,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                           cy="50"
                           r="38"
                           fill="none"
-                          stroke="#1E2535"
+                          stroke="#211C15"
                           strokeWidth="12"
                           className="opacity-60"
                         />
@@ -1332,8 +1198,8 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                           cx="50"
                           cy="50"
                           r="26"
-                          fill="#151A24"
-                          stroke="#1E2535"
+                          fill="#171411"
+                          stroke="#211C15"
                           strokeWidth="1"
                           filter="url(#shadow)"
                         />
@@ -1341,7 +1207,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                           cx="50"
                           cy="50"
                           r="24"
-                          fill="#1A2028"
+                          fill="#211C15"
                           filter="url(#glow)"
                           className="opacity-80"
                         />
@@ -1354,8 +1220,8 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             {currentCounts?.totalMembers.toLocaleString() || 0}
                           </div>
                           <div className="text-xs text-gray-400 uppercase tracking-wider font-medium">Total Members</div>
-                          <div className="mt-2 px-3 py-0.5 bg-[#202939] rounded-sm">
-                            <span className="text-xs text-[#FF8A00] font-medium">
+                          <div className="mt-2 px-3 py-0.5 bg-[#302820] rounded-sm">
+                            <span className="text-xs text-[#D5A64A] font-medium">
                               {currentCounts && currentCounts.totalMembers > 0 ?
                                 `${((currentCounts.activeMembers / currentCounts.totalMembers) * 100).toFixed(0)}% Active` :
                                 '0% Active'}
@@ -1374,9 +1240,9 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                           transform: 'translate(-50%, -100%)',
                         }}
                       >
-                        <div className="bg-[#151A24] border-l-2 border-t border-r border-b border-l-[#FF8A00] border-gray-700 rounded-md shadow-2xl px-4 py-2.5">
+                        <div className="bg-[#171411] border-l-2 border-t border-r border-b border-l-[#D5A64A] border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-2xl px-4 py-2.5">
                           <div className="flex items-center space-x-3">
-                            <div className={`w-2.5 h-2.5 rounded-sm ${hoveredSegment.type === 'Active Members' ? 'bg-[#FF8A00]' :
+                            <div className={`w-2.5 h-2.5 rounded-sm ${hoveredSegment.type === 'Active Members' ? 'bg-[#D5A64A]' :
                                 hoveredSegment.type === 'Inactive Members' ? 'bg-[#64748B]' :
                                   hoveredSegment.type === 'Overdue Members' ? 'bg-[#F97316]' :
                                     hoveredSegment.type === 'Expired Members' ? 'bg-[#EF4444]' :
@@ -1395,11 +1261,11 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                     )}
 
                     {/* Professional legend with clean design */}
-                    <div className="w-full bg-[#151A24] rounded-lg p-4 border border-gray-700/50">
+                    <div className="w-full bg-[#171411] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4 border border-[#D5A64A]/60">
                       <div className="space-y-2.5">
                         <div className="flex items-center justify-between px-1 py-1.5 hover:bg-[#1a1a1a] rounded transition-colors duration-200">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-3 h-3 bg-[#FF8A00] rounded-sm"></div>
+                            <div className="w-3 h-3 bg-[#D5A64A] rounded-sm"></div>
                             <span className="text-sm text-gray-300 font-medium">Active</span>
                           </div>
                           <div className="flex items-center gap-3">
@@ -1407,7 +1273,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                               {currentCounts?.activeMembers?.toLocaleString() || 0}
                             </span>
                             <div className="w-12 text-right">
-                              <span className="text-xs text-[#FF8A00] font-medium px-1.5 py-0.5 bg-[#FF8A00]/10 rounded">
+                              <span className="text-xs text-[#D5A64A] font-medium px-1.5 py-0.5 bg-[#D5A64A]/10 rounded">
                                 {currentCounts && currentCounts.totalMembers > 0 ?
                                   `${((currentCounts.activeMembers / currentCounts.totalMembers) * 100).toFixed(0)}%` : '0%'}
                               </span>
@@ -1498,13 +1364,13 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
           )}
 
           {reportType === "payments-billing" && (
-            <div className="space-y-8 rc-payments-ux">
+            <div className="space-y-8">
               {/* Branch Indicator - Only show when a specific branch is selected and there are multiple branches */}
               {selectedBranch !== "all" && memberCounts?.branchCounts && memberCounts.branchCounts.length > 1 && (
-                <div className="bg-[#0b101b] p-4 rounded-xl border border-[#26364a] flex items-center justify-between">
+                <div className="bg-[#1a1a1a] p-4 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] border border-[#D5A64A]/60 flex items-center justify-between">
                   <div className="flex items-center">
-                    <div className="bg-[#FF8A00] bg-opacity-20 p-2 rounded-full mr-3">
-                      <BarChart3 className="h-5 w-5 text-[#FF8A00]" />
+                    <div className="bg-[#D5A64A] bg-opacity-20 p-2 rounded-full mr-3">
+                      <BarChart3 className="h-5 w-5 text-[#D5A64A]" />
                     </div>
                     <div>
                       <p className="text-gray-400 text-xs">Currently Viewing Payment Analytics For</p>
@@ -1515,7 +1381,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                   </div>
                   <div className="text-right">
                     <p className="text-gray-400 text-xs">Branch Specific Data</p>
-                    <p className="text-[#FF8A00] text-sm font-medium">Filtered Results</p>
+                    <p className="text-[#D5A64A] text-sm font-medium">Filtered Results</p>
                   </div>
                 </div>
               )}
@@ -1523,7 +1389,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
               {/* Loading and Error States */}
               {paymentLoading && (
                 <div className="text-center py-8">
-                  <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#FF8A00]"></div>
+                  <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#D5A64A]"></div>
                   <p className="text-gray-400 mt-2">Loading payment analytics...</p>
                 </div>
               )}
@@ -1538,11 +1404,11 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
               )}
 
               {paymentError && paymentError !== "You don't have access" && paymentError !== "You don't have permission to view payments and billing" && (
-                <div className="bg-red-900/20 border border-red-500 rounded-lg p-4">
+                <div className="bg-red-900/20 border border-red-500 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4">
                   <p className="text-red-400">Error: {paymentError}</p>
                   <button
                     onClick={fetchPaymentReportsData}
-                    className="mt-2 px-4 py-2 bg-[#FF8A00] text-black rounded hover:bg-[#E65C00] transition-colors"
+                    className="mt-2 px-4 py-2 bg-[#D5A64A] text-black rounded hover:bg-[#B88622] transition-colors"
                   >
                     Retry
                   </button>
@@ -1553,12 +1419,12 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
               {!paymentLoading && !paymentError && (
                 <div className="space-y-8">
                 {/* Key Metrics Overview */}
-                <div className="bg-[#0b101b] rounded-xl shadow-lg border border-[#26364a] p-6">
+                <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-lg border border-[#D5A64A]/60 p-6">
                   <div className="mb-6">
                     <div className="flex items-center justify-between">
                       <div>
                         <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-                          <IndianRupee className="h-5 w-5 text-[#FF8A00]" />
+                          <IndianRupee className="h-5 w-5 text-[#D5A64A]" />
                           Payment Analytics Dashboard
                           {selectedBranch !== "all" && memberCounts?.branchCounts && (
                             <span className="text-sm font-normal text-gray-400">
@@ -1566,18 +1432,18 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             </span>
                           )}
                         </h3>
-                        <div className="h-0.5 w-32 bg-gradient-to-r from-[#FF8A00] to-transparent mt-2"></div>
+                        <div className="h-0.5 w-32 bg-gradient-to-r from-[#D5A64A] to-transparent mt-2"></div>
                       </div>
                       <div className="flex items-center gap-4">
                         <button
                           onClick={fetchPaymentReportsData}
-                          className="px-3 py-1 bg-[#111722] border border-[#087BEB]/30 text-[#FF8A00] rounded-md text-sm hover:bg-[#FF8A00]/10 transition-colors"
+                          className="px-3 py-1 bg-[#302820] border border-[#D5A64A]/60 text-[#D5A64A] rounded-md text-sm hover:bg-[#D5A64A]/10 transition-colors"
                         >
                           <RefreshCw className="h-4 w-4 inline mr-1" />
                           Refresh
                         </button>
-                        <div className="px-3 py-1 bg-[#111722] border-l-2 border-[#FF8A00] rounded-r-md flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-[#FF8A00] animate-pulse"></span>
+                        <div className="px-3 py-1 bg-[#302820] border-l-2 border-[#D5A64A] rounded-r-md flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-[#D5A64A] animate-pulse"></span>
                           <span className="text-xs text-gray-200 font-medium">Live</span>
                         </div>
                       </div>
@@ -1585,7 +1451,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                   </div>
 
                   {/* Time Period Selection */}
-                  <div className="mb-6 bg-[#151A24] rounded-lg p-4 border border-gray-700/50">
+                  <div className="mb-6 bg-[#171411] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4 border border-[#D5A64A]/60">
                     <div className="flex items-center justify-between">
                       <div>
                         <h4 className="text-sm font-medium text-white mb-1">Time Period</h4>
@@ -1605,8 +1471,8 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                           }}
                           className={`px-3 py-2 text-sm rounded-md transition-colors ${
                             !selectedYear || !selectedMonth
-                              ? "bg-[#FF8A00] text-black font-medium"
-                              : "bg-[#0b101b] text-gray-300 hover:bg-[#242424] border border-[#26364a]"
+                              ? "bg-[#D5A64A] text-black font-medium"
+                              : "bg-[#1a1a1a] text-gray-300 hover:bg-[#302820] border border-[#D5A64A]/60"
                           }`}
                         >
                           Today's Summary
@@ -1619,7 +1485,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             id="year-select"
                             value={selectedYear}
                             onChange={(e) => setSelectedYear(e.target.value)}
-                            className="px-3 py-2 bg-[#0b101b] border border-[#26364a] text-gray-200 rounded-md focus:ring-2 focus:ring-[#FF8A00] focus:border-transparent text-sm min-w-[80px]"
+                            className="px-3 py-2 bg-[#1a1a1a] border border-[#D5A64A]/60 text-gray-200 rounded-md focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent text-sm min-w-[80px]"
                             disabled={paymentLoading || !paymentReports}
                           >
                             <option value="">Select Year</option>
@@ -1638,7 +1504,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             id="month-select"
                             value={selectedMonth}
                             onChange={(e) => setSelectedMonth(e.target.value)}
-                            className="px-3 py-2 bg-[#0b101b] border border-[#26364a] text-gray-200 rounded-md focus:ring-2 focus:ring-[#FF8A00] focus:border-transparent text-sm min-w-[100px]"
+                            className="px-3 py-2 bg-[#1a1a1a] border border-[#D5A64A]/60 text-gray-200 rounded-md focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent text-sm min-w-[100px]"
                             disabled={paymentLoading || !paymentReports || !selectedYear}
                           >
                             <option value="">Select Month</option>
@@ -1668,19 +1534,19 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                   </div>
 
                   {/* Primary Metrics Cards */}
-                  <div className="rc-payment-metric-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
                     {/* Total Revenue */}
-                    <div className="bg-[#111722] rounded-xl shadow-md border border-[#26364a] p-6 relative overflow-hidden">
+                    <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-md border border-[#D5A64A]/60 p-6 relative overflow-hidden">
                       <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                       <div className="relative flex items-center justify-between">
                         <div>
                           <p className="text-gray-400 text-xs font-medium uppercase tracking-wide">Total Revenue</p>
-                          <p className="text-2xl font-bold text-[#FF8A00] mt-1">
+                          <p className="text-2xl font-bold text-[#D5A64A] mt-1">
                             ₹{currentMonthData ? formatNumber(currentMonthData.totalAmount) : '0'}
                           </p>
                           <div className="flex items-center mt-2">
-                            <ArrowUpRight className="h-3 w-3 text-[#FF8A00] mr-1" />
-                            <p className="text-xs text-[#FF8A00] font-medium">
+                            <ArrowUpRight className="h-3 w-3 text-[#D5A64A] mr-1" />
+                            <p className="text-xs text-[#D5A64A] font-medium">
                               {!selectedYear || !selectedMonth ? 
                                 `Today: ${paymentReports?.todaySummary?.date ? new Date(paymentReports.todaySummary.date).toLocaleDateString() : 'Current'}` :
                                 `${getMonthName(selectedMonth)} ${selectedYear}`
@@ -1688,36 +1554,36 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             </p>
                           </div>
                         </div>
-                        <div className="rc-icon-tile p-2 rounded-xl">
-                          <IndianRupee className="h-7 w-7 text-[#FF8A00]" />
+                        <div className="p-2 bg-[#1a1a1a]/80 rounded-lg">
+                          <IndianRupee className="h-7 w-7 text-[#D5A64A]" />
                         </div>
                       </div>
                     </div>
 
                     {/* Total Transactions */}
-                    <div className="bg-[#111722] rounded-xl shadow-md border border-[#26364a] p-6 relative overflow-hidden">
+                    <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-md border border-[#D5A64A]/60 p-6 relative overflow-hidden">
                       <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                       <div className="relative flex items-center justify-between">
                         <div>
                           <p className="text-gray-400 text-xs font-medium uppercase tracking-wide">Transactions</p>
-                          <p className="text-2xl font-bold text-[#FF8A00] mt-1">
+                          <p className="text-2xl font-bold text-[#D5A64A] mt-1">
                             {currentMonthData ? currentMonthData.totalTransactions.toLocaleString() : '0'}
                           </p>
                           <div className="flex items-center mt-2">
-                            <Activity className="h-3 w-3 text-[#FF8A00] mr-1" />
-                            <p className="text-xs text-[#FF8A00] font-medium">
+                            <Activity className="h-3 w-3 text-[#D5A64A] mr-1" />
+                            <p className="text-xs text-[#D5A64A] font-medium">
                               {!selectedYear || !selectedMonth ? 'Today' : `${getMonthName(selectedMonth)} ${selectedYear}`}
                             </p>
                           </div>
                         </div>
-                        <div className="rc-icon-tile p-2 rounded-xl">
-                          <CreditCard className="h-7 w-7 text-[#FF8A00]" />
+                        <div className="p-2 bg-[#1a1a1a]/80 rounded-lg">
+                          <CreditCard className="h-7 w-7 text-[#D5A64A]" />
                         </div>
                       </div>
                     </div>
 
                     {/* Outstanding Amount */}
-                    <div className="bg-[#111722] rounded-xl shadow-md border border-[#26364a] p-6 relative overflow-hidden">
+                    <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-md border border-[#D5A64A]/60 p-6 relative overflow-hidden">
                       <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                       <div className="relative flex items-center justify-between">
                         <div>
@@ -1732,31 +1598,31 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             </p>
                           </div>
                         </div>
-                        <div className="rc-icon-tile p-2 rounded-xl">
+                        <div className="p-2 bg-[#1a1a1a]/80 rounded-lg">
                           <AlertTriangle className="h-7 w-7 text-red-400" />
                         </div>
                       </div>
                     </div>
 
                     {/* Collection Rate */}
-                    <div className="bg-[#111722] rounded-xl shadow-md border border-[#26364a] p-6 relative overflow-hidden">
+                    <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-md border border-[#D5A64A]/60 p-6 relative overflow-hidden">
                       <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                       <div className="relative flex items-center justify-between">
                         <div>
                           <p className="text-gray-400 text-xs font-medium uppercase tracking-wide">Collection Rate</p>
-                          <p className="text-2xl font-bold text-purple-400 mt-1">{collectionRate.toFixed(1)}%</p>
+                          <p className="text-2xl font-bold text-[#D5A64A] mt-1">{collectionRate.toFixed(1)}%</p>
                           <div className="w-full bg-gray-700/50 h-1.5 rounded-full mt-2 overflow-hidden">
-                            <div className="h-full bg-purple-400 rounded-full" style={{ width: `${collectionRate}%` }}></div>
+                            <div className="h-full bg-[#D5A64A] rounded-full" style={{ width: `${collectionRate}%` }}></div>
                           </div>
                         </div>
-                        <div className="rc-icon-tile p-2 rounded-xl">
-                          <Target className="h-7 w-7 text-purple-400" />
+                        <div className="p-2 bg-[#1a1a1a]/80 rounded-lg">
+                          <Target className="h-7 w-7 text-[#D5A64A]" />
                         </div>
                       </div>
                     </div>
 
                     {/* Average Transaction */}
-                    <div className="bg-[#111722] rounded-xl shadow-md border border-[#26364a] p-6 relative overflow-hidden">
+                    <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-md border border-[#D5A64A]/60 p-6 relative overflow-hidden">
                       <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                       <div className="relative flex items-center justify-between">
                         <div>
@@ -1769,7 +1635,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             <p className="text-xs text-orange-300 font-medium">Per transaction</p>
                           </div>
                         </div>
-                        <div className="rc-icon-tile p-2 rounded-xl">
+                        <div className="p-2 bg-[#1a1a1a]/80 rounded-lg">
                           <BarChart3 className="h-7 w-7 text-orange-400" />
                         </div>
                       </div>
@@ -1780,17 +1646,17 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                 {/* Payment Methods Analytics */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                   {/* Payment Methods Distribution */}
-                  <div className="lg:col-span-5 bg-[#0b101b] rounded-xl shadow-xl border border-[#26364a] p-6 relative overflow-hidden">
+                  <div className="lg:col-span-5 bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-xl border border-[#D5A64A]/60 p-6 relative overflow-hidden">
                     <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
 
                     <div className="relative mb-6">
                       <div className="flex items-center justify-between">
                         <div>
                           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-                            <Wallet className="h-5 w-5 text-[#FF8A00]" />
+                            <Wallet className="h-5 w-5 text-[#D5A64A]" />
                             Payment Methods
                           </h3>
-                          <div className="h-0.5 w-24 bg-gradient-to-r from-[#FF8A00] to-transparent mt-2"></div>
+                          <div className="h-0.5 w-24 bg-gradient-to-r from-[#D5A64A] to-transparent mt-2"></div>
                         </div>
                       </div>
                     </div>
@@ -1801,20 +1667,20 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                         <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
                           <defs>
                             <linearGradient id="upiGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                              <stop offset="0%" stopColor="#FF8A00" />
+                              <stop offset="0%" stopColor="#D5A64A" />
                               <stop offset="100%" stopColor="#5EA32F" />
                             </linearGradient>
                             <linearGradient id="cardGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                              <stop offset="0%" stopColor="#3B82F6" />
-                              <stop offset="100%" stopColor="#1D4ED8" />
+                              <stop offset="0%" stopColor="#E8C878" />
+                              <stop offset="100%" stopColor="#B88622" />
                             </linearGradient>
                             <linearGradient id="cashGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                              <stop offset="0%" stopColor="#F97316" />
-                              <stop offset="100%" stopColor="#EA580C" />
+                              <stop offset="0%" stopColor="#D5A64A" />
+                              <stop offset="100%" stopColor="#B88622" />
                             </linearGradient>
                           </defs>
 
-                          <circle cx="50" cy="50" r="35" fill="none" stroke="#1E2535" strokeWidth="10" className="opacity-60" />
+                          <circle cx="50" cy="50" r="35" fill="none" stroke="#211C15" strokeWidth="10" className="opacity-60" />
 
                           {/* Dynamic Payment Method Segments */}
                           {paymentMethods.map((method, index) => {
@@ -1850,7 +1716,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             );
                           })}
 
-                          <circle cx="50" cy="50" r="20" fill="#1A2028" />
+                          <circle cx="50" cy="50" r="20" fill="#211C15" />
                         </svg>
 
                         <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -1863,7 +1729,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
 
                       {/* Tooltip */}
                       {hoveredPaymentSegment && (
-                        <div className="absolute z-50 bg-[#151A24] border border-[#26364a] rounded-lg shadow-2xl px-4 py-3 pointer-events-none">
+                        <div className="absolute z-50 bg-[#171411] border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-2xl px-4 py-3 pointer-events-none">
                           <div className="text-sm font-medium text-white">{hoveredPaymentSegment.type}</div>
                           <div className="text-xs text-gray-400">
                             ₹{hoveredPaymentSegment.amount.toLocaleString()} ({hoveredPaymentSegment.percentage}%)
@@ -1873,12 +1739,12 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                       )}
 
                       {/* Dynamic Legend */}
-                      <div className="w-full bg-[#151A24] rounded-lg p-4 border border-gray-700/50">
+                      <div className="w-full bg-[#171411] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4 border border-[#D5A64A]/60">
                         <div className="space-y-3">
                           {paymentMethods.map((method) => {
                             const Icon = method.icon;
                             return (
-                              <div key={method.method} className="flex items-center justify-between px-1 py-2 hover:bg-[#0b101b] rounded transition-colors">
+                              <div key={method.method} className="flex items-center justify-between px-1 py-2 hover:bg-[#1a1a1a] rounded transition-colors">
                                 <div className="flex items-center gap-3">
                                   <Icon className="h-4 w-4" style={{ color: method.color }} />
                                   <span className="text-sm text-gray-300 font-medium">{method.method}</span>
@@ -1911,20 +1777,20 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                   </div>
 
                   {/* Revenue Trends */}
-                  <div className="lg:col-span-7 bg-[#0b101b] rounded-xl shadow-xl border border-[#26364a] p-6 relative overflow-hidden">
+                  <div className="lg:col-span-7 bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-xl border border-[#D5A64A]/60 p-6 relative overflow-hidden">
                     <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
 
                     <div className="relative mb-6">
                       <div className="flex items-center justify-between">
                         <div>
                           <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-                            <TrendingUp className="h-5 w-5 text-[#FF8A00]" />
+                            <TrendingUp className="h-5 w-5 text-[#D5A64A]" />
                             Monthly Revenue Trends
                             {selectedYear && (
                               <span className="text-sm font-normal text-gray-400">- {selectedYear}</span>
                             )}
                           </h3>
-                          <div className="h-0.5 w-24 bg-gradient-to-r from-[#FF8A00] to-transparent mt-2"></div>
+                          <div className="h-0.5 w-24 bg-gradient-to-r from-[#D5A64A] to-transparent mt-2"></div>
                           {selectedYear ? (
                             <p className="text-xs text-gray-500 mt-1">
                               Showing all months for {selectedYear}
@@ -1991,7 +1857,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                 {monthData.totalAmount > 0 ? (
                                   <>
                                     <div
-                                      className={`w-full bg-[#FF8A00] transition-all duration-700 hover:bg-[#E65C00] cursor-pointer ${
+                                      className={`w-full bg-[#D5A64A] transition-all duration-700 hover:bg-[#B88622] cursor-pointer ${
                                         monthData.outstandingAmount > 0 ? 'rounded-t-md' : 'rounded-md'
                                       }`}
                                       style={{ height: `${Math.max((collected / maxAmount) * 160, 4)}px` }}
@@ -2051,9 +1917,9 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                       })()}
                     </div>
 
-                    <div className="flex justify-center space-x-8 mt-6 pt-4 border-t border-gray-700/50">
+                    <div className="flex justify-center space-x-8 mt-6 pt-4 border-t border-[#D5A64A]/60">
                       <div className="flex items-center space-x-2">
-                        <div className="w-3 h-3 bg-[#FF8A00] rounded-sm"></div>
+                        <div className="w-3 h-3 bg-[#D5A64A] rounded-sm"></div>
                         <span className="text-sm text-gray-400 font-medium">Collected Revenue</span>
                       </div>
                       {(() => {
@@ -2102,10 +1968,10 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                 {/* Branch Performance & Outstanding Analytics */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                   {/* Branch Performance - Show different content based on selection */}
-                  <div className="bg-[#0b101b] rounded-xl shadow-xl border border-[#26364a] p-6">
+                  <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-xl border border-[#D5A64A]/60 p-6">
                     <div className="mb-6">
                       <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-                        <Users className="h-5 w-5 text-[#FF8A00]" />
+                        <Users className="h-5 w-5 text-[#D5A64A]" />
                         {selectedBranch === "all" ? "Branch Performance" : "Selected Branch Details"}
                         {selectedBranch !== "all" && memberCounts?.branchCounts && (
                           <span className="text-sm font-normal text-gray-400">
@@ -2113,7 +1979,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                           </span>
                         )}
                       </h3>
-                      <div className="h-0.5 w-24 bg-gradient-to-r from-[#FF8A00] to-transparent mt-2"></div>
+                      <div className="h-0.5 w-24 bg-gradient-to-r from-[#D5A64A] to-transparent mt-2"></div>
                     </div>
 
                     <div className="space-y-4">
@@ -2138,10 +2004,10 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             }
 
                             return (
-                              <div key={index} className="bg-[#0b101b] rounded-lg p-4 border border-[#26364a]">
+                              <div key={index} className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4 border border-[#D5A64A]/60">
                                 <div className="flex items-center justify-between mb-3">
                                   <h4 className="font-medium text-white">{branchReport.branchName}</h4>
-                                  <div className="flex items-center text-[#FF8A00] text-sm">
+                                  <div className="flex items-center text-[#D5A64A] text-sm">
                                     <ArrowUpRight className="h-3 w-3 mr-1" />
                                     {currentMonthBranch ? 'Active' : 'No Data'}
                                   </div>
@@ -2149,19 +2015,19 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                 <div className="grid grid-cols-2 gap-4">
                                   <div>
                                     <p className="text-xs text-gray-400">Revenue</p>
-                                    <p className="text-lg font-semibold text-[#FF8A00]">
+                                    <p className="text-lg font-semibold text-[#D5A64A]">
                                       ₹{currentMonthBranch ? currentMonthBranch.totalAmount.toLocaleString() : '0'}
                                     </p>
                                   </div>
                                   <div>
                                     <p className="text-xs text-gray-400">Transactions</p>
-                                    <p className="text-lg font-semibold text-[#FF8A00]">
+                                    <p className="text-lg font-semibold text-[#D5A64A]">
                                       {currentMonthBranch ? currentMonthBranch.totalTransactions : 0}
                                     </p>
                                   </div>
                                 </div>
                                 {selectedYear && selectedMonth && (
-                                  <div className="mt-2 pt-2 border-t border-gray-600/30">
+                                  <div className="mt-2 pt-2 border-t border-[#D5A64A]/60/30">
                                     <p className="text-xs text-gray-500">
                                       Data for {getMonthName(selectedMonth)} {selectedYear}
                                     </p>
@@ -2209,12 +2075,12 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             return (
                               <>
                                 {/* Current Period Summary */}
-                                <div className="bg-[#0b101b] rounded-lg p-4 border border-[#26364a]">
+                                <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4 border border-[#D5A64A]/60">
                                   <div className="flex items-center justify-between mb-4">
                                     <h4 className="font-medium text-white">
                                       {!selectedYear || !selectedMonth ? 'Current Period' : `${getMonthName(selectedMonth)} ${selectedYear}`}
                                     </h4>
-                                    <div className="flex items-center text-[#FF8A00] text-sm">
+                                    <div className="flex items-center text-[#D5A64A] text-sm">
                                       <ArrowUpRight className="h-3 w-3 mr-1" />
                                       {currentMonthBranch ? 'Active' : 'No Data'}
                                     </div>
@@ -2222,13 +2088,13 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                                     <div>
                                       <p className="text-xs text-gray-400">Revenue</p>
-                                      <p className="text-xl font-bold text-[#FF8A00]">
+                                      <p className="text-xl font-bold text-[#D5A64A]">
                                         ₹{currentMonthBranch ? currentMonthBranch.totalAmount.toLocaleString() : '0'}
                                       </p>
                                     </div>
                                     <div>
                                       <p className="text-xs text-gray-400">Transactions</p>
-                                      <p className="text-xl font-bold text-[#FF8A00]">
+                                      <p className="text-xl font-bold text-[#D5A64A]">
                                         {currentMonthBranch ? currentMonthBranch.totalTransactions : 0}
                                       </p>
                                     </div>
@@ -2240,7 +2106,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                     </div>
                                     <div>
                                       <p className="text-xs text-gray-400">Collection Rate</p>
-                                      <p className="text-xl font-bold text-purple-400">
+                                      <p className="text-xl font-bold text-[#D5A64A]">
                                         {currentMonthBranch && currentMonthBranch.totalAmount > 0 ? 
                                           `${(((currentMonthBranch.totalAmount - currentMonthBranch.outstandingAmount) / currentMonthBranch.totalAmount) * 100).toFixed(1)}%` : 
                                           '0%'
@@ -2252,7 +2118,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
 
                                 {/* Payment Methods Breakdown for Selected Branch */}
                                 {currentMonthBranch && currentMonthBranch.totalAmount > 0 && (
-                                  <div className="bg-[#0b101b] rounded-lg p-4 border border-[#26364a]">
+                                  <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4 border border-[#D5A64A]/60">
                                     <h4 className="font-medium text-white mb-3">Payment Methods</h4>
                                     <div className="grid grid-cols-2 gap-3">
                                       <div className="flex items-center justify-between">
@@ -2266,7 +2132,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                       </div>
                                       <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2">
-                                          <Smartphone className="h-4 w-4 text-[#FF8A00]" />
+                                          <Smartphone className="h-4 w-4 text-[#D5A64A]" />
                                           <span className="text-sm text-gray-300">UPI</span>
                                         </div>
                                         <span className="text-sm font-semibold text-white">
@@ -2275,7 +2141,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                       </div>
                                       <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2">
-                                          <CreditCard className="h-4 w-4 text-[#FF8A00]" />
+                                          <CreditCard className="h-4 w-4 text-[#D5A64A]" />
                                           <span className="text-sm text-gray-300">Card</span>
                                         </div>
                                         <span className="text-sm font-semibold text-white">
@@ -2284,7 +2150,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                       </div>
                                       <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2">
-                                          <CreditCard className="h-4 w-4 text-purple-400" />
+                                          <CreditCard className="h-4 w-4 text-[#D5A64A]" />
                                           <span className="text-sm text-gray-300">Online</span>
                                         </div>
                                         <span className="text-sm font-semibold text-white">
@@ -2296,7 +2162,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                 )}
 
                                 {/* Recent Months Performance */}
-                                <div className="bg-[#0b101b] rounded-lg p-4 border border-gray-600/50">
+                                <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4 border border-[#D5A64A]/60/50">
                                   <h4 className="font-medium text-white mb-3">Recent Performance</h4>
                                   <div className="space-y-2">
                                     {(selectedBranchReport.monthlySummaries || []).slice(-3).reverse().map((monthData, index) => {
@@ -2304,10 +2170,10 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                       const monthName = getMonthName(month);
                                       
                                       return (
-                                        <div key={index} className="flex items-center justify-between py-2 border-b border-gray-600/30 last:border-b-0">
+                                        <div key={index} className="flex items-center justify-between py-2 border-b border-[#D5A64A]/60/30 last:border-b-0">
                                           <span className="text-sm text-gray-400">{monthName} {year}</span>
                                           <div className="flex items-center gap-4">
-                                            <span className="text-sm text-[#FF8A00]">
+                                            <span className="text-sm text-[#D5A64A]">
                                               ₹{monthData.totalAmount.toLocaleString()}
                                             </span>
                                             <span className="text-xs text-gray-500">
@@ -2328,7 +2194,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                   </div>
 
                   {/* Outstanding Payments Analysis */}
-                  <div className="bg-[#0b101b] rounded-xl shadow-xl border border-[#26364a] p-6">
+                  <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-xl border border-[#D5A64A]/60 p-6">
                     <div className="mb-6">
                       <h3 className="text-lg font-semibold text-white flex items-center gap-2">
                         <AlertTriangle className="h-5 w-5 text-red-400" />
@@ -2339,7 +2205,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
 
                     <div className="space-y-6">
                       {/* Outstanding Summary */}
-                      <div className="bg-[#0b101b] rounded-lg p-4 border border-red-500/20">
+                      <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4 border border-red-500/20">
                         <div className="flex items-center justify-between">
                           <h4 className="font-medium text-red-400">Total Outstanding</h4>
                           <span className="text-2xl font-bold text-red-400">
@@ -2349,14 +2215,14 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                       </div>
 
                       {/* Collection Target */}
-                      <div className="bg-[#0b101b] rounded-lg p-4 border border-gray-600/50">
+                      <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4 border border-[#D5A64A]/60/50">
                         <div className="flex items-center justify-between mb-2">
                           <h4 className="font-medium text-white">Collection Target</h4>
                           <span className="text-sm text-gray-400">{collectionRate.toFixed(1)}% achieved</span>
                         </div>
                         <div className="w-full bg-gray-700 rounded-full h-3 mb-2">
                           <div
-                            className="h-3 bg-gradient-to-r from-[#FF8A00] to-[#E65C00] rounded-full transition-all duration-500"
+                            className="h-3 bg-gradient-to-r from-[#D5A64A] to-[#B88622] rounded-full transition-all duration-500"
                             style={{ width: `${collectionRate}%` }}
                           ></div>
                         </div>
@@ -2378,33 +2244,33 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
           )}
 
           {reportType === "membership-reports" && (
-            <div className="space-y-8 rc-membership-ux">
+            <div className="space-y-8">
               {membershipLoading && (
-                <div className="bg-[#0b101b] rounded-xl shadow-xl border border-[#26364a] p-12">
+                <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-xl border border-[#D5A64A]/60 p-12">
                   <div className="flex flex-col items-center justify-center">
-                    <div className="animate-spin h-12 w-12 border-4 border-[#FF8A00] border-t-transparent rounded-full mb-4"></div>
+                    <div className="animate-spin h-12 w-12 border-4 border-[#D5A64A] border-t-transparent rounded-full mb-4"></div>
                     <p className="text-gray-400">Loading membership analytics...</p>
                   </div>
                 </div>
               )}
 
               {membershipError && membershipError === "You don't have access" && (
-                <div className="bg-orange-900/20 border border-orange-500 rounded-xl p-6 text-center">
+                <div className="bg-yellow-900/20 border border-yellow-500 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-6 text-center">
                   <div className="flex flex-col items-center gap-4">
-                    <div className="p-3 bg-orange-500/10 rounded-full">
-                      <AlertTriangle className="h-8 w-8 text-[#FF8A00]" />
+                    <div className="p-3 bg-yellow-500/10 rounded-full">
+                      <AlertTriangle className="h-8 w-8 text-yellow-400" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-[#FF8A00] mb-2">Access Denied</h3>
-                      <p className="text-[#FF8A00]">You don't have permission to view membership reports</p>
-                      <p className="text-[#FF8A00]/70 text-sm mt-1">Please contact your administrator for access</p>
+                      <h3 className="text-lg font-semibold text-yellow-400 mb-2">Access Denied</h3>
+                      <p className="text-yellow-300">You don't have permission to view membership reports</p>
+                      <p className="text-yellow-400/70 text-sm mt-1">Please contact your administrator for access</p>
                     </div>
                   </div>
                 </div>
               )}
 
               {membershipError && membershipError !== "You don't have access" && (
-                <div className="bg-red-900/20 border border-red-500/50 rounded-xl p-6">
+                <div className="bg-red-900/20 border border-red-500/50 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-6">
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="h-6 w-6 text-red-400" />
                     <div>
@@ -2427,13 +2293,13 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
 
 
                   {/* Key Metrics Cards */}
-                  <div className="rc-membership-key-metrics grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div className="bg-[#0b101b] rounded-xl shadow-xl border border-[#26364a] p-6 relative overflow-hidden">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-xl border border-[#D5A64A]/60 p-6 relative overflow-hidden">
                       <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                       <div className="relative flex items-center justify-between">
                         <div>
                           <p className="text-gray-400 text-xs font-medium uppercase tracking-wide">Total Members</p>
-                          <p className="text-2xl font-bold text-[#FF8A00] mt-1">
+                          <p className="text-2xl font-bold text-[#D5A64A] mt-1">
                             {(() => {
                               let filteredData = membershipData?.subscriptionAnalytics || [];
                               const uniqueBranches = Array.from(new Set(filteredData.map((sub: SubscriptionAnalytic) => sub.branchName)));
@@ -2452,24 +2318,24 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             })()}
                           </p>
                           <div className="flex items-center mt-2">
-                            <Users className="h-3 w-3 text-[#FF8A00] mr-1" />
-                            <p className="text-xs text-[#FF8A00] font-medium">
+                            <Users className="h-3 w-3 text-[#D5A64A] mr-1" />
+                            <p className="text-xs text-[#D5A64A] font-medium">
                               {selectedMembershipBranch === "all" && selectedPlan === "all" ? "Across all branches" : "Filtered results"}
                             </p>
                           </div>
                         </div>
-                        <div className="rc-icon-tile p-2 rounded-xl">
-                          <Users className="h-7 w-7 text-[#FF8A00]" />
+                        <div className="p-2 bg-[#1a1a1a]/80 rounded-lg">
+                          <Users className="h-7 w-7 text-[#D5A64A]" />
                         </div>
                       </div>
                     </div>
 
-                    <div className="bg-[#0b101b] rounded-xl shadow-xl border border-[#26364a] p-6 relative overflow-hidden">
+                    <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-xl border border-[#D5A64A]/60 p-6 relative overflow-hidden">
                       <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                       <div className="relative flex items-center justify-between">
                         <div>
                           <p className="text-gray-400 text-xs font-medium uppercase tracking-wide">Total Revenue</p>
-                          <p className="text-2xl font-bold text-[#FF8A00] mt-1">
+                          <p className="text-2xl font-bold text-[#D5A64A] mt-1">
                             ₹{(() => {
                               let filteredData = membershipData?.subscriptionAnalytics || [];
                               const uniqueBranches = Array.from(new Set(filteredData.map((sub: SubscriptionAnalytic) => sub.branchName)));
@@ -2488,19 +2354,19 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             })()}
                           </p>
                           <div className="flex items-center mt-2">
-                            <IndianRupee className="h-3 w-3 text-[#FF8A00] mr-1" />
+                            <IndianRupee className="h-3 w-3 text-[#D5A64A] mr-1" />
                             <p className="text-xs text-gray-300 font-medium">
                               {selectedMembershipBranch === "all" && selectedPlan === "all" ? "From subscriptions" : "Filtered revenue"}
                             </p>
                           </div>
                         </div>
-                        <div className="rc-icon-tile p-2 rounded-xl">
-                          <IndianRupee className="h-7 w-7 text-[#FF8A00]" />
+                        <div className="p-2 bg-[#1a1a1a]/80 rounded-lg">
+                          <IndianRupee className="h-7 w-7 text-[#D5A64A]" />
                         </div>
                       </div>
                     </div>
 
-                    <div className="bg-[#0b101b] rounded-xl shadow-xl border border-[#26364a] p-6 relative overflow-hidden">
+                    <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-xl border border-[#D5A64A]/60 p-6 relative overflow-hidden">
                       <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                       <div className="relative flex items-center justify-between">
                         <div>
@@ -2513,27 +2379,27 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             <p className="text-xs text-orange-300 font-medium">This month</p>
                           </div>
                         </div>
-                        <div className="rc-icon-tile p-2 rounded-xl">
+                        <div className="p-2 bg-[#1a1a1a]/80 rounded-lg">
                           <AlertTriangle className="h-7 w-7 text-orange-400" />
                         </div>
                       </div>
                     </div>
 
-                    <div className="bg-[#0b101b] rounded-xl shadow-xl border border-[#26364a] p-6 relative overflow-hidden">
+                    <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-xl border border-[#D5A64A]/60 p-6 relative overflow-hidden">
                       <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                       <div className="relative flex items-center justify-between">
                         <div>
                           <p className="text-gray-400 text-xs font-medium uppercase tracking-wide">Upcoming Renewals</p>
-                          <p className="text-2xl font-bold text-purple-400 mt-1">
+                          <p className="text-2xl font-bold text-[#D5A64A] mt-1">
                             {membershipData?.upcomingSubscriptions?.length || 0}
                           </p>
                           <div className="flex items-center mt-2">
-                            <Calendar className="h-3 w-3 text-purple-400 mr-1" />
-                            <p className="text-xs text-purple-300 font-medium">Scheduled</p>
+                            <Calendar className="h-3 w-3 text-[#D5A64A] mr-1" />
+                            <p className="text-xs text-[#D5A64A] font-medium">Scheduled</p>
                           </div>
                         </div>
-                        <div className="rc-icon-tile p-2 rounded-xl">
-                          <Calendar className="h-7 w-7 text-purple-400" />
+                        <div className="p-2 bg-[#1a1a1a]/80 rounded-lg">
+                          <Calendar className="h-7 w-7 text-[#D5A64A]" />
                         </div>
                       </div>
                     </div>
@@ -2541,11 +2407,11 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
 
                   {/* Subscription Analytics Cards */}
                   <div className="space-y-6">
-                    <div className="bg-[#0b101b] rounded-xl shadow-xl border border-[#26364a] p-6">
+                    <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-xl border border-[#D5A64A]/60 p-6">
                       <div className="flex items-center justify-between mb-8">
                         <div>
                           <h3 className="text-xl font-semibold text-white flex items-center gap-2">
-                            <Target className="h-5 w-5 text-[#FF8A00]" />
+                            <Target className="h-5 w-5 text-[#D5A64A]" />
                             Subscription Analytics
                           </h3>
                           <div className="flex items-center gap-2 mt-1">
@@ -2553,12 +2419,12 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                             {(selectedMembershipBranch !== "all" || selectedPlan !== "all") && (
                               <div className="flex items-center gap-2">
                                 {selectedMembershipBranch !== "all" && (
-                                  <span className="px-2 py-1 bg-[#FF8A00]/20 text-[#FF8A00] text-xs rounded-full">
+                                  <span className="px-2 py-1 bg-[#D5A64A]/20 text-[#D5A64A] text-xs rounded-full">
                                     Branch: {selectedMembershipBranch}
                                   </span>
                                 )}
                                 {selectedPlan !== "all" && (
-                                  <span className="px-2 py-1 bg-[#FF8A00]/20 text-[#FF8A00] text-xs rounded-full">
+                                  <span className="px-2 py-1 bg-[#D5A64A]/20 text-[#D5A64A] text-xs rounded-full">
                                     Plan: {selectedPlan}
                                   </span>
                                 )}
@@ -2576,7 +2442,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                 <select
                                   value={selectedMembershipBranch}
                                   onChange={(e) => setSelectedBranch(e.target.value)}
-                                  className="px-4 py-2 bg-[#0b101b] text-white border border-gray-700 rounded-lg text-sm hover:border-[#087BEB] transition-colors focus:ring-2 focus:ring-[#FF8A00] focus:border-transparent"
+                                  className="px-4 py-2 bg-[#1a1a1a] text-white border border-[#D5A64A]/60 rounded-lg text-sm hover:border-[#D5A64A] transition-colors focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent"
                                 >
                                   <option value="all">All Branches</option>
                                   {uniqueBranches.map((branch: string) => (
@@ -2592,7 +2458,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                           <select
                             value={selectedPlan}
                             onChange={(e) => setSelectedPlan(e.target.value)}
-                            className="px-4 py-2 bg-[#0b101b] text-white border border-gray-700 rounded-lg text-sm hover:border-[#087BEB] transition-colors focus:ring-2 focus:ring-[#FF8A00] focus:border-transparent"
+                            className="px-4 py-2 bg-[#1a1a1a] text-white border border-[#D5A64A]/60 rounded-lg text-sm hover:border-[#D5A64A] transition-colors focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent"
                           >
                             <option value="all">All Plans</option>
                             {Array.from(new Set(membershipData?.subscriptionAnalytics?.map((sub: SubscriptionAnalytic) => sub.planType) || [])).map((plan: string) => (
@@ -2617,7 +2483,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                       </div>
 
                       {/* Summary Statistics */}
-                      <div className="rc-membership-summary-grid grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
                         {(() => {
                           // Filter data for summary statistics
                           let filteredData = membershipData?.subscriptionAnalytics || [];
@@ -2639,10 +2505,10 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
 
                           return (
                             <>
-                              <div className="bg-[#111722] border border-[#26364a] rounded-lg p-4">
+                              <div className="bg-gradient-to-r from-[#D5A64A]/20 to-[#D5A64A]/10 border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4">
                                 <div className="flex items-center space-x-2 mb-2">
-                                  <Target className="h-4 w-4 text-[#FF8A00]" />
-                                  <span className="text-xs text-[#FF8A00] uppercase tracking-wide font-medium">
+                                  <Target className="h-4 w-4 text-[#D5A64A]" />
+                                  <span className="text-xs text-[#D5A64A] uppercase tracking-wide font-medium">
                                     {selectedMembershipBranch === "all" && selectedPlan === "all" ? 
                                       (uniqueBranches.length === 1 ? `${uniqueBranches[0]} Plans` : "Total Plans") : 
                                       "Filtered Plans"
@@ -2654,20 +2520,20 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                                 </div>
                               </div>
 
-                              <div className="bg-[#111722] border border-[#26364a] rounded-lg p-4">
+                              <div className="bg-gradient-to-r from-[#D5A64A]/20 to-[#D5A64A]/10 border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4">
                                 <div className="flex items-center space-x-2 mb-2">
-                                  <Users className="h-4 w-4 text-[#FF8A00]" />
-                                  <span className="text-xs text-[#FF8A00] uppercase tracking-wide font-medium">Active Members</span>
+                                  <Users className="h-4 w-4 text-[#D5A64A]" />
+                                  <span className="text-xs text-[#D5A64A] uppercase tracking-wide font-medium">Active Members</span>
                                 </div>
                                 <div className="text-2xl font-bold text-white">
                                   {totalMembers}
                                 </div>
                               </div>
 
-                              <div className="bg-[#111722] border border-[#26364a] rounded-lg p-4">
+                              <div className="bg-gradient-to-r from-[#D5A64A]/20 to-[#D5A64A]/10 border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4">
                                 <div className="flex items-center space-x-2 mb-2">
-                                  <IndianRupee className="h-4 w-4 text-[#FF8A00]" />
-                                  <span className="text-xs text-[#FF8A00] uppercase tracking-wide font-medium">Total Revenue</span>
+                                  <IndianRupee className="h-4 w-4 text-[#D5A64A]" />
+                                  <span className="text-xs text-[#D5A64A] uppercase tracking-wide font-medium">Total Revenue</span>
                                 </div>
                                 <div className="text-2xl font-bold text-white">
                                   ₹{formatNumber(totalRevenue)}
@@ -2679,7 +2545,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                       </div>
 
                       {/* Analytics Cards Grid */}
-                      <div className="rc-membership-plan-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {(() => {
                           // Filter subscription analytics based on selected branch and plan
                           let filteredData = membershipData?.subscriptionAnalytics || [];
@@ -2702,25 +2568,25 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                           return (
                             <div
                               key={subscription.subscriptionId}
-                              className="bg-[#111722] rounded-xl border border-[#26364a] p-6 hover:border-[#087BEB]/50 hover:shadow-lg hover:shadow-[#087BEB]/10 transition-all duration-300 group"
+                              className="bg-gradient-to-br from-[#302820] to-[#211C15] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] border border-[#D5A64A]/60 p-6 hover:border-[#D5A64A]/60 hover:shadow-lg hover:shadow-[#D5A64A]/10 transition-all duration-300 group"
                             >
                               {/* Plan Header */}
                               <div className="flex items-start justify-between mb-4">
                                 <div className="flex items-center space-x-3">
                                   <div className={`w-4 h-4 rounded-full flex-shrink-0 ${subscription.planType === 'Monthly' ? 'bg-gradient-to-r from-green-400 to-green-500' :
-                                      subscription.planType === 'Quarterly' ? 'bg-gradient-to-r from-[#FF8A00] to-[#E65C00]' :
+                                      subscription.planType === 'Quarterly' ? 'bg-gradient-to-r from-[#D5A64A] to-[#B88622]' :
                                         subscription.planType === 'Half-Yearly' ? 'bg-gradient-to-r from-orange-400 to-orange-500' :
                                           'bg-gradient-to-r from-purple-400 to-purple-500'
                                     } shadow-lg`}></div>
                                   <div>
-                                    <h4 className="text-lg font-semibold text-white group-hover:text-[#FF8A00] transition-colors">
+                                    <h4 className="text-lg font-semibold text-white group-hover:text-[#D5A64A] transition-colors">
                                       {subscription.planType}
                                     </h4>
                                     <p className="text-sm text-gray-400">{subscription.branchName}</p>
                                   </div>
                                 </div>
                                 <div className={`px-3 py-1 rounded-full text-xs font-medium ${subscription.memberCount > 0
-                                    ? 'bg-[#FF8A00]/20 text-[#FF8A00]'
+                                    ? 'bg-[#D5A64A]/20 text-[#D5A64A]'
                                     : 'bg-gray-600/20 text-gray-400'
                                   }`}>
                                   {subscription.memberCount > 0 ? 'Active' : 'Inactive'}
@@ -2730,18 +2596,18 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                               {/* Metrics Grid */}
                               <div className="grid grid-cols-2 gap-4 mb-4">
                                 {/* Members Count */}
-                                <div className="bg-[#1A1F25] rounded-lg p-3 border border-gray-700/30">
+                                <div className="bg-[#211C15] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-3 border border-[#D5A64A]/60/30">
                                   <div className="flex items-center space-x-2 mb-1">
-                                    <Users className="h-4 w-4 text-[#FF8A00]" />
+                                    <Users className="h-4 w-4 text-[#D5A64A]" />
                                     <span className="text-xs text-gray-400 uppercase tracking-wide">Members</span>
                                   </div>
                                   <div className="text-xl font-bold text-white">{subscription.memberCount}</div>
                                 </div>
 
                                 {/* Plan Price */}
-                                <div className="bg-[#1A1F25] rounded-lg p-3 border border-gray-700/30">
+                                <div className="bg-[#211C15] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-3 border border-[#D5A64A]/60/30">
                                   <div className="flex items-center space-x-2 mb-1">
-                                    <CreditCard className="h-4 w-4 text-purple-400" />
+                                    <CreditCard className="h-4 w-4 text-[#D5A64A]" />
                                     <span className="text-xs text-gray-400 uppercase tracking-wide">Price</span>
                                   </div>
                                   <div className="text-xl font-bold text-white">₹{formatNumber(subscription.subscriptionPrice)}</div>
@@ -2749,19 +2615,19 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                               </div>
 
                               {/* Revenue Section */}
-                              <div className="bg-[#1A1F25] rounded-lg p-4 border border-gray-700/30 mb-4">
+                              <div className="bg-[#211C15] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4 border border-[#D5A64A]/60/30 mb-4">
                                 <div className="flex items-center justify-between mb-2">
                                   <div className="flex items-center space-x-2">
-                                    <IndianRupee className="h-4 w-4 text-[#FF8A00]" />
+                                    <IndianRupee className="h-4 w-4 text-[#D5A64A]" />
                                     <span className="text-sm text-gray-400">Total Revenue</span>
                                   </div>
-                                  <span className="text-lg font-bold text-[#FF8A00]">₹{formatNumber(subscription.totalRevenue)}</span>
+                                  <span className="text-lg font-bold text-[#D5A64A]">₹{formatNumber(subscription.totalRevenue)}</span>
                                 </div>
                               </div>
                             </div>
                           );
                         }) || (
-                            <div className="col-span-full bg-[#0b101b] rounded-xl p-8 text-center">
+                            <div className="col-span-full bg-[#1a1a1a] rounded-xl p-8 text-center">
                               <div className="text-gray-400 text-lg mb-2">No subscription data available</div>
                               <p className="text-gray-500 text-sm">Please check back later or contact your administrator.</p>
                             </div>
@@ -2773,8 +2639,8 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                   {/* Expiring Members and Upcoming Subscriptions */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     {/* Expiring Members */}
-                    <div className="bg-[#0b101b] rounded-xl shadow-xl border border-[#26364a] overflow-hidden">
-                      <div className="p-6 border-b border-gray-700/40">
+                    <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-xl border border-[#D5A64A]/60 overflow-hidden">
+                      <div className="p-6 border-b border-[#D5A64A]/60/40">
                         <h3 className="text-xl font-semibold text-white flex items-center gap-2">
                           <AlertTriangle className="h-5 w-5 text-orange-400" />
                           Members Expiring This Month
@@ -2785,7 +2651,7 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                         {membershipData?.expiringMembers && membershipData.expiringMembers.length > 0 ? (
                           <div className="space-y-4">
                             {membershipData.expiringMembers.map((member) => (
-                              <div key={member.memberId} className="p-4 bg-[#0b101b] rounded-lg border border-orange-400/20 hover:border-orange-400/40 transition-colors duration-200">
+                              <div key={member.memberId} className="p-4 bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] border border-orange-400/20 hover:border-orange-400/40 transition-colors duration-200">
                                 <div className="flex items-center justify-between">
                                   <div className="flex items-center space-x-3">
                                     <div className="w-10 h-10 bg-orange-400/20 rounded-full flex items-center justify-center">
@@ -2817,10 +2683,10 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                     </div>
 
                     {/* Upcoming Subscriptions */}
-                    <div className="bg-[#0b101b] rounded-xl shadow-xl border border-[#26364a] overflow-hidden">
-                      <div className="p-6 border-b border-gray-700/40">
+                    <div className="bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-xl border border-[#D5A64A]/60 overflow-hidden">
+                      <div className="p-6 border-b border-[#D5A64A]/60/40">
                         <h3 className="text-xl font-semibold text-white flex items-center gap-2">
-                          <Calendar className="h-5 w-5 text-purple-400" />
+                          <Calendar className="h-5 w-5 text-[#D5A64A]" />
                           Upcoming Subscriptions
                         </h3>
                         <p className="text-gray-400 text-sm mt-1">Future scheduled memberships</p>
@@ -2829,20 +2695,20 @@ const Reports: React.FC<ReportsProps> = ({ onAccessDeniedChange }) => {
                         {membershipData?.upcomingSubscriptions && membershipData.upcomingSubscriptions.length > 0 ? (
                           <div className="space-y-4">
                             {membershipData.upcomingSubscriptions.map((subscription) => (
-                              <div key={subscription.upcomingSubscriptionId} className="p-4 bg-[#0b101b] rounded-lg border border-purple-400/20 hover:border-purple-400/40 transition-colors duration-200">
+                              <div key={subscription.upcomingSubscriptionId} className="p-4 bg-[#1a1a1a] rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] border border-purple-400/20 hover:border-purple-400/40 transition-colors duration-200">
                                 <div className="flex items-center justify-between">
                                   <div className="flex items-center space-x-3">
-                                    <div className="w-10 h-10 bg-purple-400/20 rounded-full flex items-center justify-center">
-                                      <Calendar className="h-5 w-5 text-purple-400" />
+                                    <div className="w-10 h-10 bg-[#D5A64A]/20 rounded-full flex items-center justify-center">
+                                      <Calendar className="h-5 w-5 text-[#D5A64A]" />
                                     </div>
                                     <div>
                                       <h4 className="text-white font-semibold">{subscription.memberName}</h4>
                                       <p className="text-gray-400 text-sm">{subscription.phone}</p>
-                                      <p className="text-purple-400 text-xs font-medium">{subscription.planType} Plan</p>
+                                      <p className="text-[#D5A64A] text-xs font-medium">{subscription.planType} Plan</p>
                                     </div>
                                   </div>
                                   <div className="text-right">
-                                    <div className="text-purple-400 font-semibold">{subscription.branchName}</div>
+                                    <div className="text-[#D5A64A] font-semibold">{subscription.branchName}</div>
                                     <div className="text-xs text-gray-400">
                                       Starts: {new Date(subscription.startDate).toLocaleDateString()}
                                     </div>

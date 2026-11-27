@@ -107,7 +107,7 @@ const ExpiringMembers: React.FC<ExpiringMembersProps> = ({ selectedBranch }) => 
         if (days < 0) return 'text-red-400 bg-red-500/10';
         if (days === 0) return 'text-orange-400 bg-orange-500/10';
         if (days <= 3) return 'text-yellow-400 bg-yellow-500/10';
-        if (days <= 7) return 'text-[#00A6FF] bg-[#00A6FF]/15';
+        if (days <= 7) return 'text-[#FFC400] bg-[#FFC400]/15';
         return 'text-green-400 bg-green-500/10';
     };
 
@@ -341,14 +341,14 @@ const ExpiringMembers: React.FC<ExpiringMembersProps> = ({ selectedBranch }) => 
                             key={item.key}
                             type="button"
                             onClick={() => setFilterType(active && item.key !== 'all' ? 'all' : item.key as typeof filterType)}
-                            className={`min-w-0 rounded-xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#087BEB]/70 hover:shadow-lg hover:shadow-[#087BEB]/10 focus:outline-none focus:ring-2 focus:ring-[#00A6FF]/60 ${
+                            className={`min-w-0 rounded-xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FFC400]/70 hover:shadow-lg hover:shadow-[#FFC400]/10 focus:outline-none focus:ring-2 focus:ring-[#FFC400]/60 ${
                                 active
-                                    ? 'border-[#087BEB] bg-gradient-to-br from-[#087BEB]/20 to-[#071A3D]/70'
-                                    : 'border-[#087BEB]/25 bg-[#0B1220]'
+                                    ? 'border-[#FFC400] bg-gradient-to-br from-[#FFC400]/20 to-[#302820]/70'
+                                    : 'border-[#FFC400]/25 bg-[#181818]'
                             }`}
                         >
                             <p className="min-h-9 text-[10px] font-semibold uppercase leading-4 tracking-wider text-slate-400 sm:text-xs">{item.label}</p>
-                            <p className="mt-1 text-2xl font-bold tabular-nums text-[#00A6FF] sm:text-3xl">{item.value}</p>
+                            <p className="mt-1 text-2xl font-bold tabular-nums text-[#FFC400] sm:text-3xl">{item.value}</p>
                         </button>
                     );
                 })}
@@ -366,13 +366,13 @@ const ExpiringMembers: React.FC<ExpiringMembersProps> = ({ selectedBranch }) => 
                             key={item.key}
                             type="button"
                             onClick={() => setFollowUpFilter(active ? 'all' : item.key as typeof followUpFilter)}
-                            className={`rounded-xl border p-4 text-left transition-all duration-200 hover:border-[#087BEB]/70 focus:outline-none focus:ring-2 focus:ring-[#00A6FF]/60 sm:p-5 ${
-                                active ? 'border-[#087BEB] bg-[#087BEB]/15' : 'border-[#087BEB]/25 bg-[#0B1220]'
+                            className={`rounded-xl border p-4 text-left transition-all duration-200 hover:border-[#FFC400]/70 focus:outline-none focus:ring-2 focus:ring-[#FFC400]/60 sm:p-5 ${
+                                active ? 'border-[#FFC400] bg-[#FFC400]/15' : 'border-[#FFC400]/25 bg-[#181818]'
                             }`}
                         >
                             <div className="flex items-center justify-between gap-3">
                                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 sm:text-sm">{item.label}</p>
-                                <span className="text-2xl font-bold tabular-nums text-[#00A6FF] sm:text-3xl">{item.value}</span>
+                                <span className="text-2xl font-bold tabular-nums text-[#FFC400] sm:text-3xl">{item.value}</span>
                             </div>
                         </button>
                     );
@@ -387,16 +387,16 @@ const ExpiringMembers: React.FC<ExpiringMembersProps> = ({ selectedBranch }) => 
                     placeholder="Search by name, plan, or branch..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full rounded-xl border border-[#087BEB]/40 bg-[#090F1B] py-3 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-[#00A6FF] focus:ring-2 focus:ring-[#087BEB]/20 sm:py-3.5 sm:text-base"
+                    className="w-full rounded-xl border border-[#FFC400]/40 bg-[#181818] py-3 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-[#FFC400] focus:ring-2 focus:ring-[#FFC400]/20 sm:py-3.5 sm:text-base"
                 />
             </div>
 
             {/* Desktop / tablet table */}
-            <div className="hidden min-h-0 flex-1 overflow-hidden rounded-xl border border-[#087BEB]/30 bg-[#090F1B] md:flex md:flex-col">
+            <div className="hidden min-h-0 flex-1 overflow-hidden rounded-xl border border-[#FFC400]/30 bg-[#181818] md:flex md:flex-col">
                 <div className="min-h-0 flex-1 overflow-auto">
                     <table className="w-full min-w-[1120px] border-collapse text-left">
-                        <thead className="sticky top-0 z-10 bg-[#111C2E]">
-                            <tr className="border-b border-[#087BEB]/30">
+                        <thead className="sticky top-0 z-10 bg-[#302820]">
+                            <tr className="border-b border-[#FFC400]/30">
                                 {['Name', 'Phone', 'Email', 'Gender', 'Branch', 'Plan', 'Expiry Date', 'Status', 'Followed Up Date', 'Notes', 'History', 'Actions'].map((heading) => (
                                     <th key={heading} className="whitespace-nowrap px-4 py-4 text-xs font-semibold uppercase tracking-wide text-slate-400">{heading}</th>
                                 ))}
@@ -404,7 +404,7 @@ const ExpiringMembers: React.FC<ExpiringMembersProps> = ({ selectedBranch }) => 
                         </thead>
                         <tbody>
                             {isLoading ? (
-                                <tr><td colSpan={12} className="py-16 text-center text-slate-400"><span className="inline-flex items-center gap-3"><span className="h-5 w-5 animate-spin rounded-full border-2 border-[#087BEB] border-t-transparent" />Loading members...</span></td></tr>
+                                <tr><td colSpan={12} className="py-16 text-center text-slate-400"><span className="inline-flex items-center gap-3"><span className="h-5 w-5 animate-spin rounded-full border-2 border-[#FFC400] border-t-transparent" />Loading members...</span></td></tr>
                             ) : error ? (
                                 <tr><td colSpan={12} className="py-16 text-center text-red-400"><AlertTriangle className="mx-auto mb-2 h-6 w-6" />{error}</td></tr>
                             ) : paginatedMembers.length === 0 ? (
@@ -415,24 +415,24 @@ const ExpiringMembers: React.FC<ExpiringMembersProps> = ({ selectedBranch }) => 
                                     ? [...member.followUpHistory].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())[0]
                                     : null;
                                 return (
-                                    <tr key={member.userId} className="border-b border-slate-800/90 transition-colors hover:bg-[#111C2E]/70">
+                                    <tr key={member.userId} className="border-b border-slate-800/90 transition-colors hover:bg-[#302820]/70">
                                         <td className="whitespace-nowrap px-4 py-4 text-sm font-semibold text-white">{member.memberName}</td>
                                         <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-300">{member.phone}</td>
                                         <td className="px-4 py-4 text-sm text-slate-300">{member.email || '-'}</td>
                                         <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-300">{member.gender}</td>
-                                        <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-300"><span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-[#00A6FF]" />{member.branchName}</span></td>
-                                        <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-300"><span className="inline-flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5 text-[#00A6FF]" />{member.planName}</span></td>
+                                        <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-300"><span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-[#FFC400]" />{member.branchName}</span></td>
+                                        <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-300"><span className="inline-flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5 text-[#FFC400]" />{member.planName}</span></td>
                                         <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-300">{formatDate(member.expiryDate)}</td>
                                         <td className="whitespace-nowrap px-4 py-4"><span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${getDaysRemainingColor(daysRemaining)}`}>{getDaysRemainingText(daysRemaining)}</span></td>
                                         <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-300">{latestFollowUp ? formatDate(latestFollowUp.followedUpDate) : <span className="text-slate-500">—</span>}</td>
                                         <td className="max-w-[180px] px-4 py-4 text-sm text-slate-300"><span className="block truncate" title={latestFollowUp?.notes || ''}>{latestFollowUp?.notes || '—'}</span></td>
                                         <td className="whitespace-nowrap px-4 py-4">
-                                            <button type="button" onClick={() => { setSelectedHistory(member.followUpHistory || []); setSelectedMemberName(member.memberName); setHistoryModalOpen(true); }} className="inline-flex items-center gap-2 rounded-lg border border-[#087BEB]/30 bg-[#087BEB]/10 px-3 py-2 text-sm font-medium text-[#48B5FF] transition hover:bg-[#087BEB]/20">
+                                            <button type="button" onClick={() => { setSelectedHistory(member.followUpHistory || []); setSelectedMemberName(member.memberName); setHistoryModalOpen(true); }} className="inline-flex items-center gap-2 rounded-lg border border-[#FFC400]/30 bg-[#FFC400]/10 px-3 py-2 text-sm font-medium text-[#FFC400] transition hover:bg-[#FFC400]/20">
                                                 <History className="h-4 w-4" />{member.followUpHistory?.length || 0}
                                             </button>
                                         </td>
                                         <td className="whitespace-nowrap px-4 py-4">
-                                            <button type="button" onClick={() => handleUpdateClick(member.userId)} className="inline-flex items-center gap-2 rounded-lg bg-[#087BEB] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#0665C5]">
+                                            <button type="button" onClick={() => handleUpdateClick(member.userId)} className="inline-flex items-center gap-2 rounded-lg bg-[#FFC400] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#E6A800]">
                                                 <Edit2 className="h-4 w-4" />Update
                                             </button>
                                         </td>
@@ -443,7 +443,7 @@ const ExpiringMembers: React.FC<ExpiringMembersProps> = ({ selectedBranch }) => 
                     </table>
                 </div>
                 {!isLoading && !error && sortedMembers.length > 0 && (
-                    <div className="flex flex-col gap-3 border-t border-[#087BEB]/25 bg-[#0D1728] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col gap-3 border-t border-[#FFC400]/25 bg-[#181818] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                         <p className="text-xs text-slate-400 sm:text-sm">Showing {currentPage * membersPerPage + 1} to {Math.min((currentPage + 1) * membersPerPage, sortedMembers.length)} of {sortedMembers.length} members</p>
                         <div className="flex items-center justify-between gap-3 sm:justify-end">
                             <button type="button" onClick={() => setCurrentPage(prev => Math.max(0, prev - 1))} disabled={currentPage === 0} className="rounded-lg border border-slate-700 bg-slate-800 p-2 text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"><ChevronLeft className="h-5 w-5" /></button>
@@ -457,18 +457,18 @@ const ExpiringMembers: React.FC<ExpiringMembersProps> = ({ selectedBranch }) => 
             {/* Mobile member cards */}
             <div className="flex flex-col gap-3 md:hidden">
                 {isLoading ? (
-                    <div className="rounded-xl border border-[#087BEB]/25 bg-[#0B1220] py-12 text-center text-slate-400"><span className="inline-flex items-center gap-3"><span className="h-5 w-5 animate-spin rounded-full border-2 border-[#087BEB] border-t-transparent" />Loading members...</span></div>
+                    <div className="rounded-xl border border-[#FFC400]/25 bg-[#181818] py-12 text-center text-slate-400"><span className="inline-flex items-center gap-3"><span className="h-5 w-5 animate-spin rounded-full border-2 border-[#FFC400] border-t-transparent" />Loading members...</span></div>
                 ) : error ? (
-                    <div className="rounded-xl border border-red-500/30 bg-[#0B1220] p-6 text-center text-red-400"><AlertTriangle className="mx-auto mb-2 h-6 w-6" />{error}</div>
+                    <div className="rounded-xl border border-red-500/30 bg-[#181818] p-6 text-center text-red-400"><AlertTriangle className="mx-auto mb-2 h-6 w-6" />{error}</div>
                 ) : paginatedMembers.length === 0 ? (
-                    <div className="rounded-xl border border-[#087BEB]/25 bg-[#0B1220] px-4 py-12 text-center text-slate-400"><UserCheck className="mx-auto mb-2 h-8 w-8 text-emerald-400" />No expiring members match the selected filter<p className="mt-1 text-sm text-slate-500">Try adjusting your search or filters</p></div>
+                    <div className="rounded-xl border border-[#FFC400]/25 bg-[#181818] px-4 py-12 text-center text-slate-400"><UserCheck className="mx-auto mb-2 h-8 w-8 text-emerald-400" />No expiring members match the selected filter<p className="mt-1 text-sm text-slate-500">Try adjusting your search or filters</p></div>
                 ) : paginatedMembers.map((member) => {
                     const daysRemaining = calculateDaysRemaining(member.expiryDate);
                     const latestFollowUp = member.followUpHistory?.length
                         ? [...member.followUpHistory].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())[0]
                         : null;
                     return (
-                        <article key={member.userId} className="rounded-xl border border-[#087BEB]/30 bg-[#0B1220] p-4 shadow-lg shadow-black/10">
+                        <article key={member.userId} className="rounded-xl border border-[#FFC400]/30 bg-[#181818] p-4 shadow-lg shadow-black/10">
                             <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0">
                                     <h3 className="break-words text-base font-semibold text-white">{member.memberName}</h3>
@@ -486,14 +486,14 @@ const ExpiringMembers: React.FC<ExpiringMembersProps> = ({ selectedBranch }) => 
                                 <div className="col-span-2 min-w-0"><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Notes</p><p className="mt-1 break-words text-sm text-slate-300">{latestFollowUp?.notes || '—'}</p></div>
                             </div>
                             <div className="mt-4 flex gap-2 border-t border-slate-800 pt-4">
-                                <button type="button" onClick={() => { setSelectedHistory(member.followUpHistory || []); setSelectedMemberName(member.memberName); setHistoryModalOpen(true); }} className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#087BEB]/40 bg-[#087BEB]/10 px-3 py-2.5 text-sm font-semibold text-[#48B5FF]"><History className="h-4 w-4" />History ({member.followUpHistory?.length || 0})</button>
-                                <button type="button" onClick={() => handleUpdateClick(member.userId)} className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#087BEB] px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0665C5]"><Edit2 className="h-4 w-4" />Update</button>
+                                <button type="button" onClick={() => { setSelectedHistory(member.followUpHistory || []); setSelectedMemberName(member.memberName); setHistoryModalOpen(true); }} className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#FFC400]/40 bg-[#FFC400]/10 px-3 py-2.5 text-sm font-semibold text-[#FFC400]"><History className="h-4 w-4" />History ({member.followUpHistory?.length || 0})</button>
+                                <button type="button" onClick={() => handleUpdateClick(member.userId)} className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#FFC400] px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-[#E6A800]"><Edit2 className="h-4 w-4" />Update</button>
                             </div>
                         </article>
                     );
                 })}
                 {!isLoading && !error && sortedMembers.length > 0 && (
-                    <div className="flex flex-col gap-3 rounded-xl border border-[#087BEB]/25 bg-[#0D1728] p-3">
+                    <div className="flex flex-col gap-3 rounded-xl border border-[#FFC400]/25 bg-[#181818] p-3">
                         <p className="text-center text-xs text-slate-400">Showing {currentPage * membersPerPage + 1} to {Math.min((currentPage + 1) * membersPerPage, sortedMembers.length)} of {sortedMembers.length} members</p>
                         <div className="flex items-center justify-center gap-4">
                             <button type="button" onClick={() => setCurrentPage(prev => Math.max(0, prev - 1))} disabled={currentPage === 0} className="rounded-lg border border-slate-700 bg-slate-800 p-2 text-white disabled:opacity-40"><ChevronLeft className="h-5 w-5" /></button>
@@ -507,24 +507,24 @@ const ExpiringMembers: React.FC<ExpiringMembersProps> = ({ selectedBranch }) => 
             {/* Follow-up modal */}
             {editingUserId !== null && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/75 p-3 backdrop-blur-sm sm:p-5" onMouseDown={(e) => { if (e.target === e.currentTarget && !isSaving) handleCancelEdit(); }}>
-                    <div className="my-auto w-full max-w-lg overflow-hidden rounded-2xl border border-[#087BEB]/35 bg-[#101827] shadow-2xl shadow-black/50">
+                    <div className="my-auto w-full max-w-lg overflow-hidden rounded-2xl border border-[#FFC400]/35 bg-[#181818] shadow-2xl shadow-black/50">
                         <div className="flex items-center justify-between border-b border-slate-700/80 px-5 py-4 sm:px-6">
-                            <div><p className="text-xs font-semibold uppercase tracking-widest text-[#00A6FF]">Member management</p><h3 className="mt-1 text-lg font-bold text-white sm:text-xl">Record Follow-up</h3></div>
+                            <div><p className="text-xs font-semibold uppercase tracking-widest text-[#FFC400]">Member management</p><h3 className="mt-1 text-lg font-bold text-white sm:text-xl">Record Follow-up</h3></div>
                             <button type="button" onClick={handleCancelEdit} className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-700 hover:text-white"><X className="h-5 w-5" /></button>
                         </div>
                         <div className="space-y-4 p-5 sm:p-6">
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-300">Follow-up Date <span className="text-red-400">*</span></label>
-                                <input type="date" value={followedUpDate} onChange={(e) => setFollowedUpDate(e.target.value)} className="w-full rounded-xl border border-[#087BEB]/35 bg-[#080F1D] px-4 py-3 text-white outline-none focus:border-[#00A6FF] focus:ring-2 focus:ring-[#087BEB]/20" />
+                                <input type="date" value={followedUpDate} onChange={(e) => setFollowedUpDate(e.target.value)} className="w-full rounded-xl border border-[#FFC400]/35 bg-[#101010] px-4 py-3 text-white outline-none focus:border-[#FFC400] focus:ring-2 focus:ring-[#FFC400]/20" />
                             </div>
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-slate-300">Notes</label>
-                                <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Add notes about the follow-up (optional)" rows={4} className="w-full resize-y rounded-xl border border-[#087BEB]/35 bg-[#080F1D] px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-[#00A6FF] focus:ring-2 focus:ring-[#087BEB]/20" />
+                                <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Add notes about the follow-up (optional)" rows={4} className="w-full resize-y rounded-xl border border-[#FFC400]/35 bg-[#101010] px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-[#FFC400] focus:ring-2 focus:ring-[#FFC400]/20" />
                             </div>
                         </div>
                         <div className="flex flex-col-reverse gap-3 border-t border-slate-700/80 p-5 sm:flex-row sm:justify-end sm:px-6">
                             <button type="button" onClick={handleCancelEdit} disabled={isSaving} className="rounded-xl border border-slate-600 px-5 py-3 text-sm font-semibold text-slate-300 transition hover:bg-slate-800 disabled:opacity-50 sm:min-w-28">Cancel</button>
-                            <button type="button" onClick={() => handleSaveFollowUp(editingUserId)} disabled={isSaving || !followedUpDate} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#087BEB] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0665C5] disabled:cursor-not-allowed disabled:opacity-50 sm:min-w-36">
+                            <button type="button" onClick={() => handleSaveFollowUp(editingUserId)} disabled={isSaving || !followedUpDate} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFC400] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#E6A800] disabled:cursor-not-allowed disabled:opacity-50 sm:min-w-36">
                                 {isSaving ? <><span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />Saving...</> : <><Save className="h-4 w-4" />Save</>}
                             </button>
                         </div>
@@ -535,26 +535,26 @@ const ExpiringMembers: React.FC<ExpiringMembersProps> = ({ selectedBranch }) => 
             {/* Follow-up history modal */}
             {historyModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/75 p-3 backdrop-blur-sm sm:p-5" onMouseDown={(e) => { if (e.target === e.currentTarget) setHistoryModalOpen(false); }}>
-                    <div className="my-auto flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#087BEB]/35 bg-[#0B1220] shadow-2xl shadow-black/50">
-                        <div className="flex items-center justify-between border-b border-slate-700/80 bg-[#101827] px-5 py-4 sm:px-6">
-                            <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-widest text-[#00A6FF]">Member activity</p><h3 className="mt-1 text-lg font-bold text-white sm:text-xl">Follow-up History</h3><p className="mt-1 truncate text-sm text-slate-400">{selectedMemberName} · {selectedHistory.length} record(s)</p></div>
+                    <div className="my-auto flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#FFC400]/35 bg-[#181818] shadow-2xl shadow-black/50">
+                        <div className="flex items-center justify-between border-b border-slate-700/80 bg-[#181818] px-5 py-4 sm:px-6">
+                            <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-widest text-[#FFC400]">Member activity</p><h3 className="mt-1 text-lg font-bold text-white sm:text-xl">Follow-up History</h3><p className="mt-1 truncate text-sm text-slate-400">{selectedMemberName} · {selectedHistory.length} record(s)</p></div>
                             <button type="button" onClick={() => setHistoryModalOpen(false)} className="ml-3 rounded-lg p-2 text-slate-400 transition hover:bg-slate-700 hover:text-white"><X className="h-5 w-5" /></button>
                         </div>
                         <div className="flex-1 space-y-3 overflow-y-auto p-4 sm:p-6">
                             {selectedHistory.length === 0 ? (
                                 <div className="py-12 text-center text-slate-400"><History className="mx-auto mb-3 h-9 w-9 text-slate-500" /><p className="font-medium">No follow-up history found</p><p className="mt-1 text-sm text-slate-500">Records will appear here once follow-ups are logged</p></div>
                             ) : [...selectedHistory].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).map((record, index) => (
-                                <article key={record.id} className="rounded-xl border border-slate-700/80 bg-[#101827] p-4 sm:p-5">
+                                <article key={record.id} className="rounded-xl border border-slate-700/80 bg-[#181818] p-4 sm:p-5">
                                     <div className="flex items-start justify-between gap-3">
-                                        <div className="flex items-center gap-2"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#087BEB]/20 text-sm font-bold text-[#48B5FF]">{selectedHistory.length - index}</span><div><p className="text-sm font-semibold text-white">{formatDate(record.followedUpDate)}</p><p className="text-xs text-slate-500">Follow-up Date</p></div></div>
-                                        <Calendar className="h-5 w-5 shrink-0 text-[#00A6FF]" />
+                                        <div className="flex items-center gap-2"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFC400]/20 text-sm font-bold text-[#FFC400]">{selectedHistory.length - index}</span><div><p className="text-sm font-semibold text-white">{formatDate(record.followedUpDate)}</p><p className="text-xs text-slate-500">Follow-up Date</p></div></div>
+                                        <Calendar className="h-5 w-5 shrink-0 text-[#FFC400]" />
                                     </div>
-                                    <div className="mt-4 rounded-lg border border-slate-700/70 bg-[#080F1D] p-3 sm:p-4"><p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500">Notes</p><p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-300">{record.notes || <span className="italic text-slate-500">No notes provided</span>}</p></div>
+                                    <div className="mt-4 rounded-lg border border-slate-700/70 bg-[#101010] p-3 sm:p-4"><p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500">Notes</p><p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-300">{record.notes || <span className="italic text-slate-500">No notes provided</span>}</p></div>
                                     <p className="mt-3 border-t border-slate-700/70 pt-3 text-xs text-slate-500">Recorded: {new Date(record.createdAt).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
                                 </article>
                             ))}
                         </div>
-                        <div className="border-t border-slate-700/80 p-4"><button type="button" onClick={() => setHistoryModalOpen(false)} className="w-full rounded-xl bg-[#087BEB] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0665C5]">Close</button></div>
+                        <div className="border-t border-slate-700/80 p-4"><button type="button" onClick={() => setHistoryModalOpen(false)} className="w-full rounded-xl bg-[#FFC400] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#E6A800]">Close</button></div>
                     </div>
                 </div>
             )}

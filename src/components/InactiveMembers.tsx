@@ -277,8 +277,8 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                     onClick={() => setCardFilter('all')}
                     role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setCardFilter('all')} className={`min-w-0 rounded-xl p-4 sm:p-5 cursor-pointer transition-all duration-200 border ${
                         cardFilter === 'all'
-                            ? 'bg-gradient-to-br from-[#087BEB]/20 to-[#087BEB]/5 border-[#087BEB]'
-                            : 'bg-[#080D18] border-[#087BEB] border-opacity-20 hover:border-[#087BEB]/50'
+                            ? 'bg-gradient-to-br from-[#FFC400]/20 to-[#FFC400]/5 border-[#FFC400]'
+                            : 'bg-[#080808] border-[#FFC400] border-opacity-20 hover:border-[#FFC400]/50'
                     }`}
                 >
                     <div className="flex items-center justify-between">
@@ -287,10 +287,10 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                             <p className="text-white text-3xl font-bold">{totalMembers}</p>
                         </div>
                         <div className={`p-3 rounded-lg ${
-                            cardFilter === 'all' ? 'bg-[#087BEB]/30' : 'bg-gray-700/50'
+                            cardFilter === 'all' ? 'bg-[#FFC400]/30' : 'bg-gray-700/50'
                         }`}>
                             <Users className={`h-8 w-8 ${
-                                cardFilter === 'all' ? 'text-[#087BEB]' : 'text-gray-400'
+                                cardFilter === 'all' ? 'text-[#FFC400]' : 'text-gray-400'
                             }`} />
                         </div>
                     </div>
@@ -301,8 +301,8 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                     onClick={() => setCardFilter('followedUp')}
                     role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setCardFilter('followedUp')} className={`min-w-0 rounded-xl p-4 sm:p-5 cursor-pointer transition-all duration-200 border ${
                         cardFilter === 'followedUp'
-                            ? 'bg-gradient-to-br from-[#087BEB]/20 to-[#087BEB]/5 border-[#087BEB]'
-                            : 'bg-[#080D18] border-[#087BEB] border-opacity-20 hover:border-[#087BEB]/50'
+                            ? 'bg-gradient-to-br from-[#FFC400]/20 to-[#FFC400]/5 border-[#FFC400]'
+                            : 'bg-[#080808] border-[#FFC400] border-opacity-20 hover:border-[#FFC400]/50'
                     }`}
                 >
                     <div className="flex items-center justify-between">
@@ -311,10 +311,10 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                             <p className="text-white text-3xl font-bold">{followedUpMembers}</p>
                         </div>
                         <div className={`p-3 rounded-lg ${
-                            cardFilter === 'followedUp' ? 'bg-[#087BEB]/30' : 'bg-gray-700/50'
+                            cardFilter === 'followedUp' ? 'bg-[#FFC400]/30' : 'bg-gray-700/50'
                         }`}>
                             <CheckCircle className={`h-8 w-8 ${
-                                cardFilter === 'followedUp' ? 'text-[#087BEB]' : 'text-gray-400'
+                                cardFilter === 'followedUp' ? 'text-[#FFC400]' : 'text-gray-400'
                             }`} />
                         </div>
                     </div>
@@ -325,8 +325,8 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                     onClick={() => setCardFilter('missed')}
                     role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setCardFilter('missed')} className={`min-w-0 rounded-xl p-4 sm:p-5 cursor-pointer transition-all duration-200 border ${
                         cardFilter === 'missed'
-                            ? 'bg-gradient-to-br from-[#087BEB]/20 to-[#087BEB]/5 border-[#087BEB]'
-                            : 'bg-[#080D18] border-[#087BEB] border-opacity-20 hover:border-[#087BEB]/50'
+                            ? 'bg-gradient-to-br from-[#FFC400]/20 to-[#FFC400]/5 border-[#FFC400]'
+                            : 'bg-[#080808] border-[#FFC400] border-opacity-20 hover:border-[#FFC400]/50'
                     }`}
                 >
                     <div className="flex items-center justify-between">
@@ -335,10 +335,10 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                             <p className="text-white text-3xl font-bold">{missedMembers}</p>
                         </div>
                         <div className={`p-3 rounded-lg ${
-                            cardFilter === 'missed' ? 'bg-[#087BEB]/30' : 'bg-gray-700/50'
+                            cardFilter === 'missed' ? 'bg-[#FFC400]/30' : 'bg-gray-700/50'
                         }`}>
                             <XCircle className={`h-8 w-8 ${
-                                cardFilter === 'missed' ? 'text-[#087BEB]' : 'text-gray-400'
+                                cardFilter === 'missed' ? 'text-[#FFC400]' : 'text-gray-400'
                             }`} />
                         </div>
                     </div>
@@ -352,16 +352,16 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                         placeholder="Search by name, plan, or branch..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full min-w-0 bg-[#080D18] text-white py-3 pl-10 pr-4 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-20"
+                        className="w-full min-w-0 bg-[#080808] text-white py-3 pl-10 pr-4 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-20"
                     />
                     <Search className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
                 </div>
             </div>
 
-            <div className="flex-1 overflow-auto bg-[#080D18] rounded-xl border border-[#087BEB] border-opacity-20 flex flex-col">
+            <div className="flex-1 overflow-auto bg-[#080808] rounded-xl border border-[#FFC400] border-opacity-20 flex flex-col">
                 <div className="hidden md:block min-h-0 flex-1 overflow-x-auto overflow-y-auto">
                     <table className="w-full min-w-[1100px]">
-                        <thead className="sticky top-0 bg-[#111827] z-10">
+                        <thead className="sticky top-0 bg-[#181818] z-10">
                             <tr className="border-b border-gray-700">
                                 <th className="text-left py-4 px-6 text-sm font-semibold text-gray-400 whitespace-nowrap">Member Name</th>
                                 <th className="text-left py-4 px-6 text-sm font-semibold text-gray-400 whitespace-nowrap">Phone</th>
@@ -381,7 +381,7 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                                 <tr>
                                     <td colSpan={11} className="py-12 text-center text-gray-400">
                                         <div className="flex items-center justify-center space-x-2">
-                                            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#FF6500]"></div>
+                                            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#FFC400]"></div>
                                             <span>Loading...</span>
                                         </div>
                                     </td>
@@ -466,8 +466,8 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                                                     }}
                                                     className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition-colors ${
                                                         member.followUpHistory && member.followUpHistory.length > 0
-                                                            ? 'bg-[#087BEB] hover:bg-[#0665C5] text-black'
-                                                            : 'bg-[#111827] text-gray-400'
+                                                            ? 'bg-[#FFC400] hover:bg-[#E6A800] text-black'
+                                                            : 'bg-[#181818] text-gray-400'
                                                     }`}
                                                     title={member.followUpHistory && member.followUpHistory.length > 0 ? `${member.followUpHistory.length} follow-up record(s)` : 'No history'}
                                                 >
@@ -478,7 +478,7 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                                             <td className="py-4 px-6 whitespace-nowrap">
                                                 <button
                                                     onClick={() => handleUpdateClick(member.userId)}
-                                                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg transition-colors bg-[#087BEB] hover:bg-[#0665C5] text-black"
+                                                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg transition-colors bg-[#FFC400] hover:bg-[#E6A800] text-black"
                                                     title="Record follow-up"
                                                 >
                                                     <Edit2 className="h-4 w-4" />
@@ -500,8 +500,8 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                     ) : error ? (
                         <div className="rounded-lg border border-red-500/30 bg-red-500/5 p-4 text-center text-red-300">{error}</div>
                     ) : paginatedMembers.length === 0 ? (
-                        <div className="rounded-lg border border-gray-700 bg-[#111827] px-4 py-10 text-center text-gray-400">
-                            <UserCheck className="mx-auto mb-2 h-8 w-8 text-[#00A6FF]" />
+                        <div className="rounded-lg border border-gray-700 bg-[#181818] px-4 py-10 text-center text-gray-400">
+                            <UserCheck className="mx-auto mb-2 h-8 w-8 text-[#FFC400]" />
                             No members found
                         </div>
                     ) : paginatedMembers.map((member) => {
@@ -511,13 +511,13 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                               )[0]
                             : null;
                         return (
-                            <article key={member.userId} className="min-w-0 rounded-xl border border-[#087BEB]/30 bg-[#111827] p-4 shadow-sm">
+                            <article key={member.userId} className="min-w-0 rounded-xl border border-[#FFC400]/30 bg-[#181818] p-4 shadow-sm">
                                 <div className="flex min-w-0 items-start justify-between gap-3">
                                     <div className="min-w-0">
                                         <h3 className="break-words text-base font-semibold text-white">{member.memberName}</h3>
                                         <p className="mt-1 text-sm text-gray-400">{member.phone}</p>
                                     </div>
-                                    <span className="shrink-0 rounded-full bg-[#087BEB]/15 px-2.5 py-1 text-xs font-medium text-[#4AA8FF]">
+                                    <span className="shrink-0 rounded-full bg-[#FFC400]/15 px-2.5 py-1 text-xs font-medium text-[#FFC400]">
                                         {member.gender || 'Member'}
                                     </span>
                                 </div>
@@ -531,11 +531,11 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                                 </div>
                                 <div className="mt-4 flex flex-wrap gap-2 border-t border-gray-700 pt-3">
                                     <button onClick={() => { setSelectedHistory(member.followUpHistory || []); setSelectedMemberName(member.memberName); setHistoryModalOpen(true); }}
-                                        className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg border border-gray-600 px-3 py-2 text-sm text-gray-200 transition hover:border-[#087BEB] hover:bg-[#087BEB]/10">
+                                        className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg border border-gray-600 px-3 py-2 text-sm text-gray-200 transition hover:border-[#FFC400] hover:bg-[#FFC400]/10">
                                         <History className="h-4 w-4" /> History ({member.followUpHistory?.length || 0})
                                     </button>
                                     <button onClick={() => handleUpdateClick(member.userId)}
-                                        className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-[#087BEB] px-3 py-2 text-sm font-medium text-white transition hover:bg-[#0665C5]">
+                                        className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-[#FFC400] px-3 py-2 text-sm font-medium text-white transition hover:bg-[#E6A800]">
                                         <Edit2 className="h-4 w-4" /> Follow up
                                     </button>
                                 </div>
@@ -545,7 +545,7 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                 </div>
 
                 {!isLoading && !error && sortedMembers.length > 0 && (
-                    <div className="p-3 sm:p-4 border-t border-[#087BEB]/20 bg-[#111827] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div className="p-3 sm:p-4 border-t border-[#FFC400]/20 bg-[#181818] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <div className="text-sm text-gray-400">
                             Showing {currentPage * membersPerPage + 1} to {Math.min((currentPage + 1) * membersPerPage, sortedMembers.length)} of {sortedMembers.length} members
                         </div>
@@ -575,7 +575,7 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
             {/* Follow-up Modal */}
             {editingUserId !== null && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/75 p-2 sm:p-4 md:p-6 backdrop-blur-sm">
-                    <div className="my-auto w-full max-w-md max-h-[calc(100dvh-1rem)] sm:max-h-[90dvh] overflow-y-auto rounded-xl border border-gray-700 bg-[#111827] shadow-2xl mx-auto">
+                    <div className="my-auto w-full max-w-md max-h-[calc(100dvh-1rem)] sm:max-h-[90dvh] overflow-y-auto rounded-xl border border-gray-700 bg-[#181818] shadow-2xl mx-auto">
                         <div className="p-6 border-b border-gray-700">
                             <div className="flex items-center justify-between">
                                 <h3 className="text-xl font-semibold text-white">Record Follow-up</h3>
@@ -597,7 +597,7 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                                     type="date"
                                     value={followedUpDate}
                                     onChange={(e) => setFollowedUpDate(e.target.value)}
-                                    className="w-full bg-[#080D18] text-white px-4 py-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#087BEB] border border-[#087BEB]/30"
+                                    className="w-full bg-[#080808] text-white px-4 py-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FFC400] border border-[#FFC400]/30"
                                 />
                             </div>
                             
@@ -610,7 +610,7 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                                     onChange={(e) => setNotes(e.target.value)}
                                     placeholder="Add notes about the follow-up (optional)"
                                     rows={4}
-                                    className="w-full bg-[#080D18] text-white px-4 py-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#087BEB] border border-[#087BEB]/30 resize-none"
+                                    className="w-full bg-[#080808] text-white px-4 py-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FFC400] border border-[#FFC400]/30 resize-none"
                                 />
                             </div>
                         </div>
@@ -626,7 +626,7 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                             <button
                                 onClick={() => handleSaveFollowUp(editingUserId)}
                                 disabled={isSaving || !followedUpDate}
-                                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#087BEB] hover:bg-[#0665C5] text-black disabled:bg-gray-800 disabled:cursor-not-allowed text-white rounded-lg transition-colors font-medium"
+                                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#FFC400] hover:bg-[#E6A800] text-black disabled:bg-gray-800 disabled:cursor-not-allowed text-white rounded-lg transition-colors font-medium"
                                 title={!followedUpDate ? 'Please select a follow-up date' : ''}
                             >
                                 {isSaving ? (
@@ -649,8 +649,8 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
             {/* History Modal */}
             {historyModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-2 sm:p-4 md:p-6 backdrop-blur-sm">
-                    <div className="my-auto flex max-h-[calc(100dvh-1rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#087BEB]/20 bg-[#080D18] shadow-2xl sm:max-h-[90dvh]">
-                        <div className="px-6 py-5 border-b border-gray-700 bg-gradient-to-r from-[#087BEB]/20 to-[#0665C5]/10">
+                    <div className="my-auto flex max-h-[calc(100dvh-1rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#FFC400]/20 bg-[#080808] shadow-2xl sm:max-h-[90dvh]">
+                        <div className="px-6 py-5 border-b border-gray-700 bg-gradient-to-r from-[#FFC400]/20 to-[#E6A800]/10">
                             <div className="flex items-center justify-between">
                                 <div>
                                     <h3 className="text-xl font-bold text-white mb-1">Follow-up History</h3>
@@ -665,7 +665,7 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                             </div>
                         </div>
                         
-                        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6 bg-[#080D18]">
+                        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6 bg-[#080808]">
                             {selectedHistory.length === 0 ? (
                                 <div className="text-center py-16 text-gray-400">
                                     <div className="bg-gray-800/50 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
@@ -681,10 +681,10 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                                         .map((record, index) => (
                                         <div
                                             key={record.id}
-                                            className="bg-[#111827] rounded-xl p-5 border border-gray-700 hover:border-[#087BEB]/50 transition-all hover:shadow-lg hover:shadow-[#087BEB]/10 relative"
+                                            className="bg-[#181818] rounded-xl p-5 border border-gray-700 hover:border-[#FFC400]/50 transition-all hover:shadow-lg hover:shadow-[#FFC400]/10 relative"
                                         >
                                             {/* Number Badge */}
-                                            <div className="absolute -top-3 -left-3 bg-gradient-to-br from-[#087BEB] to-[#0665C5] text-black rounded-full w-10 h-10 flex items-center justify-center text-lg font-bold shadow-lg border-4 border-[#080D18]">
+                                            <div className="absolute -top-3 -left-3 bg-gradient-to-br from-[#FFC400] to-[#E6A800] text-black rounded-full w-10 h-10 flex items-center justify-center text-lg font-bold shadow-lg border-4 border-[#080808]">
                                                 {selectedHistory.length - index}
                                             </div>
                                             
@@ -692,7 +692,7 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                                                 <div className="flex items-start justify-between mb-4">
                                                     <div>
                                                         <div className="flex items-center gap-2 mb-1">
-                                                            <Calendar className="h-4 w-4 text-[#00A6FF]" />
+                                                            <Calendar className="h-4 w-4 text-[#FFC400]" />
                                                             <p className="text-base text-white font-semibold">{record.followedUpDate}</p>
                                                         </div>
                                                         <p className="text-xs text-gray-500">Follow-up Date</p>
@@ -728,7 +728,7 @@ const InactiveMembers: React.FC<InactiveMembersProps> = ({ selectedBranch }) => 
                         <div className="p-4 border-t border-gray-700">
                             <button
                                 onClick={() => setHistoryModalOpen(false)}
-                                className="w-full px-4 py-2.5 bg-[#087BEB] hover:bg-[#0665C5] text-black border border-[#087BEB]/20 rounded-lg transition-colors font-medium"
+                                className="w-full px-4 py-2.5 bg-[#FFC400] hover:bg-[#E6A800] text-black border border-[#FFC400]/20 rounded-lg transition-colors font-medium"
                             >
                                 Close
                             </button>

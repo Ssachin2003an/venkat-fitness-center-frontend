@@ -2601,7 +2601,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
   // Shimmer component for loading states
   const Shimmer = ({ className = "", style }: { className?: string; style?: React.CSSProperties }) => (
     <div
-      className={`bg-gradient-to-r from-gray-700 via-gray-600 to-gray-700 rounded ${className}`}
+      className={`bg-gradient-to-r from-[#211C16] via-[#302820] to-[#211C16] rounded ${className}`}
       style={{
         backgroundSize: '200% 100%',
         animation: 'shimmer 1.5s infinite',
@@ -2611,7 +2611,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
   );
 
   return (
-    <div className="space-y-4 md:space-y-6 lg:space-y-8 bg-[#080D18] p-3 md:p-6 lg:p-8 xl:p-10 rounded-lg relative max-w-[2000px] mx-auto" style={{transition: 'none', animation: 'none'}}>
+    <div className="space-y-4 md:space-y-6 lg:space-y-8 bg-[#080808] p-3 md:p-6 lg:p-8 xl:p-10 rounded-lg relative max-w-[2000px] mx-auto" style={{transition: 'none', animation: 'none'}}>
       <style>
         {`
           @keyframes shimmer {
@@ -2623,7 +2623,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
             }
           }
           .shimmer {
-            background: linear-gradient(90deg, #151515 25%, #263445 50%, #151515 75%);
+            background: linear-gradient(90deg, #151515 25%, #302820 50%, #151515 75%);
             background-size: 200% 100%;
             animation: shimmer 2.5s infinite ease-in-out;
           }
@@ -2634,34 +2634,34 @@ const GymUsers: React.FC<GymUsersProps> = ({
         <AccessDenied
           message={accessDeniedMessage}
           subtitle="Please contact your administrator for access to view member information"
-          icon={<Users className="h-8 w-8 text-[#00A6FF]" />}
+          icon={<Users className="h-8 w-8 text-[#D5A64A]" />}
         />
       ) : (
         <>
           {/* Non-intrusive loading indicator that doesn't disturb existing UI */}
           {isLoadingMembers && users.length > 0 && (
-            <div className="absolute top-4 right-4 flex items-center space-x-2 bg-[#1B2430] bg-opacity-90 px-3 py-1.5 rounded-full z-10 border border-[#087BEB] border-opacity-20">
-              <div className="animate-spin rounded-full h-3 w-3 border-2 border-t-[#087BEB] border-r-[#087BEB] border-b-transparent border-l-transparent"></div>
-              <span className="text-xs text-gray-400">Refreshing...</span>
+            <div className="absolute top-4 right-4 flex items-center space-x-2 bg-[#211C16] bg-opacity-90 px-3 py-1.5 rounded-full z-10 border border-[#FFC400] border-opacity-20">
+              <div className="animate-spin rounded-full h-3 w-3 border-2 border-t-[#FFC400] border-r-[#FFC400] border-b-transparent border-l-transparent"></div>
+              <span className="text-xs text-[#A8A29E]">Refreshing...</span>
             </div>
           )}
           {/* Stats Cards */}
           {/* Branch Indicator - Only show when a specific branch is selected AND there are multiple branches available */}
           {selectedBranch !== 'All Branches' && hasMultipleBranches && (
-            <div className="bg-[#151515] border border-[#087BEB] border-opacity-20 p-4 rounded-xl mb-6 flex items-center justify-between">
+            <div className="bg-[#151515] border border-[#FFC400] border-opacity-20 p-4 rounded-xl mb-6 flex items-center justify-between">
               <div className="flex items-center">
-                <div className="bg-[#087BEB] bg-opacity-20 p-2 rounded-full mr-3">
-                  <svg className="h-5 w-5 text-[#087BEB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <div className="bg-[#FFC400] bg-opacity-20 p-2 rounded-full mr-3">
+                  <svg className="h-5 w-5 text-[#FFC400]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
                 </div>
                 <div>
-                  <p className="text-gray-400 text-xs">Currently Viewing</p>
+                  <p className="text-[#A8A29E] text-xs">Currently Viewing</p>
                   <h3 className="text-white font-medium">{selectedBranch} Branch</h3>
                 </div>
               </div>
-              <div className="text-sm text-gray-400">
+              <div className="text-sm text-[#A8A29E]">
                 {filteredUsers.length} {filteredUsers.length === 1 ? 'member' : 'members'}
               </div>
             </div>
@@ -2671,7 +2671,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
             {showCardSkeletonLoading ? (
               <>
                 {/* Skeleton Card 1 WITH SHIMMER */}
-                <div className="bg-gradient-to-br from-[#111C27] to-[#111111] border-t-2 border-t-[#087BEB] border-x border-b border-x-[#263445] border-b-[#263445] p-8 rounded-xl flex justify-between items-center h-[130px]">
+                <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 p-4 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] flex justify-between items-center h-[132px]">
                   <div className="flex items-center">
                     <div className="mr-6">
                       <Shimmer className="h-12 w-12 rounded-full" />
@@ -2684,7 +2684,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                   <Shimmer className="h-10 w-28 rounded-lg" />
                 </div>
                 {/* Skeleton Card 2 WITH SHIMMER */}
-                <div className="bg-gradient-to-br from-[#111C27] to-[#111111] border-t-2 border-t-[#087BEB] border-x border-b border-x-[#263445] border-b-[#263445] p-8 rounded-xl flex justify-between items-center h-[130px]">
+                <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 p-4 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] flex justify-between items-center h-[132px]">
                   <div className="flex items-center">
                     <div className="mr-6">
                       <Shimmer className="h-12 w-12 rounded-full" />
@@ -2697,7 +2697,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                   <Shimmer className="h-10 w-28 rounded-lg" />
                 </div>
                 {/* Skeleton Card 3 WITH SHIMMER */}
-                <div className="bg-gradient-to-br from-[#111C27] to-[#111111] border-t-2 border-t-[#087BEB] border-x border-b border-x-[#263445] border-b-[#263445] p-8 rounded-xl flex justify-between items-center h-[130px]">
+                <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 p-4 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] flex justify-between items-center h-[132px]">
                   <div className="flex items-center">
                     <div className="mr-6">
                       <Shimmer className="h-12 w-12 rounded-full" />
@@ -2712,22 +2712,22 @@ const GymUsers: React.FC<GymUsersProps> = ({
             ) : (
               <>
                 {/* Total Members Card */}
-                <div className="bg-gradient-to-br from-[#111C27] to-[#111111] border-t-2 border-t-[#087BEB] border-x border-b border-x-[#263445] border-b-[#263445] p-4 md:p-5 lg:p-6 rounded-xl flex flex-col justify-between items-stretch min-h-[190px] hover:from-[#162638] hover:to-[#151515] hover:border-opacity-80 group gap-4 shadow-lg hover:shadow-xl" style={{transition: 'none', animation: 'none'}}>
+                <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 p-4 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] flex flex-col justify-between items-stretch min-h-[132px] hover:from-[#302820] hover:to-[#151515] hover:border-opacity-80 group gap-2 shadow-lg hover:shadow-xl" style={{transition: 'none', animation: 'none'}}>
                   <div className="flex items-center min-w-0">
                     <div className="mr-3 md:mr-4 flex-shrink-0">
-                      <UserIcon className="h-14 w-14 p-3 rounded-2xl bg-gradient-to-br from-[#087BEB] via-[#7C8796] to-[#FF6500] text-black" />
+                      <UserIcon className="h-10 w-10 p-2 rounded-xl bg-gradient-to-br from-[#FFC400] via-[#B9AFA1] to-[#D5A64A] text-black" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-gray-400 text-sm md:text-base mb-1">Total Members</p>
-                      <h2 className="text-white text-3xl md:text-4xl font-bold">{totalMembersCount}</h2>
+                      <p className="text-[#A8A29E] text-sm mb-1">Total Members</p>
+                      <h2 className="text-white text-2xl font-bold">{totalMembersCount}</h2>
                     </div>
                   </div>
                   <div className="flex justify-end w-full">
                     <button
                       onClick={() => setShowAddExistingModal(true)}
-                      className="px-6 py-3 bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:from-[#0B8FFF] hover:to-[#FF8A00] text-black border border-transparent rounded-lg font-medium text-sm flex items-center justify-center whitespace-nowrap shadow-md transition-all duration-200"
+                      className="px-4 py-2 bg-gradient-to-r from-[#FFC400] to-[#D5A64A] hover:from-[#D5A64A] hover:to-[#E6A800] text-black border border-transparent rounded-lg font-medium text-sm flex items-center justify-center whitespace-nowrap shadow-md transition-all duration-200"
                     >
-                      <Plus className="h-4 w-4 mr-2 text-[#087BEB]" />
+                      <Plus className="h-4 w-4 mr-2 text-[#FFC400]" />
                       <span>Add Existing</span>
                     </button>
                   </div>
@@ -2735,18 +2735,18 @@ const GymUsers: React.FC<GymUsersProps> = ({
 
                 {/* New Members Card */}
                 <div
-                  className="bg-gradient-to-br from-[#21170F] to-[#111111] border-t-2 border-t-[#FF6500] border-x border-b border-x-[#3A2B20] border-b-[#3A2B20] p-4 md:p-5 lg:p-6 rounded-xl flex flex-col justify-between items-stretch min-h-[190px] hover:from-[#281A10] hover:to-[#151515] hover:border-opacity-80 group gap-4 shadow-lg hover:shadow-xl"
+                  className="bg-gradient-to-br from-[#21170F] to-[#111111] border border-[#D5A64A]/60 p-4 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] flex flex-col justify-between items-stretch min-h-[132px] hover:from-[#281A10] hover:to-[#151515] hover:border-opacity-80 group gap-2 shadow-lg hover:shadow-xl"
                   style={{transition: 'none', animation: 'none'}}
                 >
                   <div className="flex items-center min-w-0">
                     <div className="mr-3 md:mr-4 flex-shrink-0">
-                      <Plus className="h-14 w-14 p-3 rounded-2xl bg-gradient-to-br from-[#087BEB] via-[#7C8796] to-[#FF6500] text-black" />
+                      <Plus className="h-10 w-10 p-2 rounded-xl bg-gradient-to-br from-[#FFC400] via-[#B9AFA1] to-[#D5A64A] text-black" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-gray-400 text-sm md:text-base mb-1">New Members</p>
+                      <p className="text-[#A8A29E] text-sm mb-1">New Members</p>
                       <div className="flex items-end flex-wrap">
-                        <h2 className="text-white text-3xl md:text-4xl font-bold">{newMembersCount}</h2>
-                        <span className="text-gray-400 text-xs md:text-sm ml-2 mb-1 whitespace-nowrap">(last 30 days)</span>
+                        <h2 className="text-white text-2xl font-bold">{newMembersCount}</h2>
+                        <span className="text-[#A8A29E] text-xs md:text-sm ml-2 mb-1 whitespace-nowrap">(last 30 days)</span>
                       </div>
                     </div>
                   </div>
@@ -2754,9 +2754,9 @@ const GymUsers: React.FC<GymUsersProps> = ({
                     <button
                       onClick={() => setShowAddModal(true)}
                       disabled={isAccessDenied}
-                      className={`px-6 py-3 rounded-lg font-medium flex items-center justify-center text-sm whitespace-nowrap shadow-md transition-all duration-200 ${isAccessDenied
-                        ? 'bg-gray-600 hover:bg-gray-600 text-gray-400 cursor-not-allowed opacity-50'
-                        : 'bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:from-[#0B8FFF] hover:to-[#FF8A00] text-black'
+                      className={`px-4 py-2 rounded-lg font-medium flex items-center justify-center text-xs whitespace-nowrap shadow-md transition-all duration-200 ${isAccessDenied
+                        ? 'bg-[#302820] hover:bg-[#302820] text-[#A8A29E] cursor-not-allowed opacity-50'
+                        : 'bg-gradient-to-r from-[#FFC400] to-[#D5A64A] hover:from-[#D5A64A] hover:to-[#E6A800] text-black'
                         }`}
                     >
                       <Plus className="h-4 w-4 mr-2" />
@@ -2767,18 +2767,18 @@ const GymUsers: React.FC<GymUsersProps> = ({
 
                 {/* Boys & Girls Count Card */}
                 <div
-                  className="bg-gradient-to-br from-[#111C27] to-[#111111] border-t-2 border-t-[#087BEB] border-x border-b border-x-[#263445] border-b-[#263445] p-4 md:p-6 lg:p-8 xl:p-10 rounded-xl flex flex-col lg:flex-row justify-between items-start lg:items-center min-h-[110px] lg:min-h-[130px] xl:min-h-[160px] hover:from-[#162638] hover:to-[#151515] hover:border-opacity-80 group gap-3 lg:gap-0 shadow-lg hover:shadow-xl"
+                  className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 p-4 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] flex flex-col lg:flex-row justify-between items-start lg:items-center min-h-[132px] hover:from-[#302820] hover:to-[#151515] hover:border-opacity-80 group gap-3 lg:gap-0 shadow-lg hover:shadow-xl"
                   style={{transition: 'none', animation: 'none'}}
                 >
                   <div className="flex items-center w-full lg:w-auto">
                     <div className="mr-3 md:mr-4 lg:mr-6 flex-shrink-0">
-                      <Users className="h-14 w-14 p-3 rounded-2xl bg-gradient-to-br from-[#087BEB] via-[#7C8796] to-[#FF6500] text-black" />
+                      <Users className="h-10 w-10 p-2 rounded-xl bg-gradient-to-br from-[#FFC400] via-[#B9AFA1] to-[#D5A64A] text-black" />
                     </div>
                     <div className="flex items-center gap-6 md:gap-8 lg:gap-12">
                       {/* Boys */}
                       <div className="min-w-0">
-                        <p className="text-gray-400 text-xs md:text-sm lg:text-base mb-1">Boys</p>
-                        <h2 className="text-white text-2xl md:text-3xl lg:text-4xl font-bold">
+                        <p className="text-[#A8A29E] text-sm mb-1">Boys</p>
+                        <h2 className="text-white text-2xl font-bold">
                           {selectedBranch === 'All Branches'
                             ? users.filter(user => user.gender && user.gender.toLowerCase() === 'male').length
                             : users.filter(user => user.gender && user.gender.toLowerCase() === 'male' && user.branch === selectedBranch).length}
@@ -2786,12 +2786,12 @@ const GymUsers: React.FC<GymUsersProps> = ({
                       </div>
 
                       {/* Divider */}
-                      <div className="h-10 md:h-12 w-px bg-[#087BEB] bg-opacity-20"></div>
+                      <div className="h-10 md:h-12 w-px bg-[#FFC400] bg-opacity-20"></div>
 
                       {/* Girls */}
                       <div className="min-w-0">
-                        <p className="text-gray-400 text-xs md:text-sm lg:text-base mb-1">Girls</p>
-                        <h2 className="text-white text-2xl md:text-3xl lg:text-4xl font-bold">
+                        <p className="text-[#A8A29E] text-sm mb-1">Girls</p>
+                        <h2 className="text-white text-2xl font-bold">
                           {selectedBranch === 'All Branches'
                             ? users.filter(user => user.gender && user.gender.toLowerCase() === 'female').length
                             : users.filter(user => user.gender && user.gender.toLowerCase() === 'female' && user.branch === selectedBranch).length}
@@ -2805,13 +2805,13 @@ const GymUsers: React.FC<GymUsersProps> = ({
           </div>
 
           {/* Combined Search + Table Container */}
-          <div className="bg-[#151515] border border-[#263445] border-t-2 border-t-[#087BEB] rounded-xl shadow-lg hover:shadow-xl overflow-hidden" style={{transition: 'none', animation: 'none'}}>
+          <div className="bg-[#151515] border border-[#D5A64A]/70 rounded-tl-[2rem] rounded-tr-md rounded-bl-md rounded-br-[2rem] shadow-lg hover:shadow-xl overflow-hidden" style={{transition: 'none', animation: 'none'}}>
             {/* Header (Search + Filter) */}
-            <div className="p-3 md:p-4 lg:p-5 xl:p-6 border-b border-[#2A3038]">
+            <div className="p-3 md:p-4 lg:p-5 xl:p-6 border-b border-[#302820]">
               <div className="flex flex-col space-y-3 md:space-y-0 md:flex-row md:items-center md:justify-between gap-3 lg:gap-4">
                 <div className="flex items-center w-full md:w-64 lg:w-80 xl:w-96 relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Search className="h-4 w-4 text-[#087BEB]" />
+                    <Search className="h-4 w-4 text-[#FFC400]" />
                   </div>
                   <input
                     type="text"
@@ -2819,15 +2819,15 @@ const GymUsers: React.FC<GymUsersProps> = ({
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     disabled={isAccessDenied}
-                    className={`w-full bg-[#1B2430] text-white pl-10 lg:pl-12 pr-4 py-2.5 lg:py-3 rounded-lg border-none text-sm lg:text-base focus:outline-none focus:ring-2 focus:ring-[#087BEB] ${isAccessDenied
+                    className={`w-full bg-[#211C16] text-white pl-10 lg:pl-12 pr-4 py-2.5 lg:py-3 rounded-lg border-none text-sm lg:text-base focus:outline-none focus:ring-2 focus:ring-[#FFC400] ${isAccessDenied
                       ? 'cursor-not-allowed opacity-50'
-                      : 'focus:outline-none focus:ring-2 focus:ring-[#087BEB]'
+                      : 'focus:outline-none focus:ring-2 focus:ring-[#FFC400]'
                       }`}
                   />
                   {searchTerm && (
                     <button
                       onClick={() => setSearchTerm('')}
-                      className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-white"
+                      className="absolute inset-y-0 right-0 flex items-center pr-3 text-[#A8A29E] hover:text-white"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -2842,14 +2842,14 @@ const GymUsers: React.FC<GymUsersProps> = ({
                     }}
                     disabled={isAccessDenied}
                     className={`px-3 md:px-4 py-2 text-xs md:text-sm font-medium rounded transition-colors flex-1 sm:flex-initial ${isAccessDenied
-                      ? 'bg-gray-600 text-gray-400 cursor-not-allowed opacity-50'
+                      ? 'bg-[#302820] text-[#A8A29E] cursor-not-allowed opacity-50'
                       : dateRange.startDate
-                        ? 'bg-[#087BEB] bg-opacity-20 text-[#087BEB] border border-[#087BEB]'
-                        : 'bg-[#1B2430] text-gray-300 hover:bg-[#263445] hover:text-[#087BEB]'
+                        ? 'bg-[#FFC400] bg-opacity-20 text-[#FFC400] border border-[#FFC400]'
+                        : 'bg-[#211C16] text-[#D6D3D1] hover:bg-[#302820] hover:text-[#FFC400]'
                       }`}
                   >
                     <div className="flex items-center justify-center">
-                      <Calendar className={`h-4 w-4 mr-1 md:mr-2 ${dateRange.startDate ? 'text-[#087BEB]' : ''}`} />
+                      <Calendar className={`h-4 w-4 mr-1 md:mr-2 ${dateRange.startDate ? 'text-[#FFC400]' : ''}`} />
                       <span className="hidden sm:inline">
                         {dateRange.startDate && dateRange.endDate
                           ? `${dateRange.startDate.split('-')[2]}/${dateRange.startDate.split('-')[1]} - ${dateRange.endDate.split('-')[2]}/${dateRange.endDate.split('-')[1]}`
@@ -2858,7 +2858,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                       </span>
                       <span className="sm:hidden">Date</span>
                       {dateRange.startDate && (
-                        <svg className="ml-1 md:ml-2 h-4 w-4 text-[#087BEB]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="ml-1 md:ml-2 h-4 w-4 text-[#FFC400]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
                       )}
@@ -2868,17 +2868,17 @@ const GymUsers: React.FC<GymUsersProps> = ({
                     onClick={() => setShowFilterModal(true)}
                     disabled={isAccessDenied}
                     className={`px-3 md:px-4 py-2 text-xs md:text-sm rounded-lg transition-colors flex items-center ${isAccessDenied
-                      ? 'bg-gray-600 text-gray-400 cursor-not-allowed opacity-50'
+                      ? 'bg-[#302820] text-[#A8A29E] cursor-not-allowed opacity-50'
                       : Object.values({ ...statusFilters, ...membershipFilters, ...trainerFilters }).some(v => v)
-                        ? 'bg-[#087BEB] bg-opacity-20 text-[#087BEB] border border-[#087BEB]'
-                        : 'bg-[#1B2430] text-gray-300 hover:bg-[#263445]'
+                        ? 'bg-[#FFC400] bg-opacity-20 text-[#FFC400] border border-[#FFC400]'
+                        : 'bg-[#211C16] text-[#D6D3D1] hover:bg-[#302820]'
                       }`}
                   >
-                    <Filter className="h-4 w-4 mr-1 md:mr-2 text-[#087BEB]" />
+                    <Filter className="h-4 w-4 mr-1 md:mr-2 text-[#FFC400]" />
                     <span>Filter</span>
                     {Object.values({ ...statusFilters, ...membershipFilters, ...trainerFilters }).some(v => v) && (
                       <div className="flex items-center ml-1 md:ml-2">
-                        <span className="bg-[#087BEB] text-black text-xs px-1.5 md:px-2 py-0.5 rounded-full font-medium">Active</span>
+                        <span className="bg-[#FFC400] text-black text-xs px-1.5 md:px-2 py-0.5 rounded-full font-medium">Active</span>
                         <span className="ml-1 text-xs">
                           ({Object.values({ ...statusFilters, ...membershipFilters, ...trainerFilters }).filter(v => v).length})
                         </span>
@@ -2891,8 +2891,8 @@ const GymUsers: React.FC<GymUsersProps> = ({
                     }}
                     disabled={isAccessDenied}
                     className={`px-3 md:px-4 py-2 text-xs md:text-sm rounded-lg transition-colors flex items-center ${isAccessDenied
-                      ? 'bg-gray-600 text-gray-400 cursor-not-allowed opacity-50'
-                      : 'bg-[#1B2430] text-gray-300 hover:bg-[#263445] hover:text-[#087BEB]'
+                      ? 'bg-[#302820] text-[#A8A29E] cursor-not-allowed opacity-50'
+                      : 'bg-[#211C16] text-[#D6D3D1] hover:bg-[#302820] hover:text-[#FFC400]'
                       }`}
                     title="Refresh table"
                   >
@@ -2908,7 +2908,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
             {/* Users Table */}
             <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800">
               <table className="w-full min-w-[1000px]">
-                <thead className="bg-[#151515] border-b border-[#087BEB] border-opacity-20">
+                <thead className="bg-[#151515] border-b border-[#FFC400] border-opacity-20">
                   <tr>
                     <th className="text-left py-3 md:py-4 lg:py-5 pl-10 pr-2 md:px-4 lg:px-6 xl:px-8 font-semibold text-white text-xs md:text-sm lg:text-base min-w-[120px]">Member</th>
                     <th className="text-left py-3 md:py-4 lg:py-5 px-2 md:px-4 lg:px-6 xl:px-8 font-semibold text-white text-xs md:text-sm lg:text-base min-w-[110px]">Contact</th>
@@ -2923,7 +2923,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                     <th className="text-right py-3 md:py-4 lg:py-5 px-2 md:px-4 lg:px-6 xl:px-8 font-semibold text-white text-xs md:text-sm lg:text-base min-w-[90px]">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#2A3038]">
+                <tbody className="divide-y divide-[#302820]">
                   {/* Skeleton loading with shimmer effect for initial 3 seconds */}
                   {showSkeletonLoading ? (
                     [...Array(8)].map((_, index) => (
@@ -2961,15 +2961,15 @@ const GymUsers: React.FC<GymUsersProps> = ({
                     <tr>
                       <td colSpan={8} className="py-16 text-center">
                         <div className="flex flex-col items-center justify-center">
-                          <div className="mb-4 p-4 rounded-full bg-gray-800">
-                            <svg className="h-12 w-12 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <div className="mb-4 p-4 rounded-full bg-[#171411]">
+                            <svg className="h-12 w-12 text-[#858585]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
                             </svg>
                           </div>
-                          <p className="text-gray-400 text-lg font-medium">
+                          <p className="text-[#A8A29E] text-lg font-medium">
                             {selectedBranch !== 'All Branches' ? 'No data available' : 'No members found'}
                           </p>
-                          <p className="text-gray-500 mt-2 max-w-md text-center">
+                          <p className="text-[#858585] mt-2 max-w-md text-center">
                             {searchTerm
                               ? 'Try adjusting your search or filter criteria'
                               : Object.values({ ...statusFilters, ...membershipFilters, ...trainerFilters }).some(v => v)
@@ -2981,7 +2981,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                           {!searchTerm && !Object.values({ ...statusFilters, ...membershipFilters, ...trainerFilters }).some(v => v) && (
                             <button
                               onClick={() => setShowAddModal(true)}
-                              className="mt-6 px-4 py-2 bg-gradient-to-r from-[#087BEB] to-[#00A6FF] hover:from-[#FF6500] hover:to-[#FF8A00] text-white rounded-lg transition-colors duration-200 font-bold flex items-center"
+                              className="mt-6 px-4 py-2 bg-gradient-to-r from-[#FFC400] to-[#D5A64A] hover:from-[#D5A64A] hover:to-[#E6A800] text-white rounded-lg transition-colors duration-200 font-bold flex items-center"
                             >
                               <Plus className="h-4 w-4 mr-2" />
                               Add Member
@@ -2992,7 +2992,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                     </tr>
                   ) : (
                     currentUsers.map((user) => (
-                      <tr key={user.id} className="hover:bg-[#20242A] transition-colors">
+                      <tr key={user.id} className="hover:bg-[#211C16] transition-colors">
                         <td className="py-3 md:py-4 lg:py-5 pl-10 pr-2 md:px-4 lg:px-6 xl:px-8">
                           <div className="font-medium text-white text-xs md:text-sm lg:text-base whitespace-nowrap" title={user.name}>
                             {user.name}
@@ -3000,24 +3000,24 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         </td>
 
                         <td className="py-3 md:py-4 lg:py-5 px-2 md:px-4 lg:px-6 xl:px-8">
-                          <div className="text-gray-300 text-xs md:text-sm lg:text-base whitespace-nowrap">{user.phone || 'N/A'}</div>
+                          <div className="text-[#D6D3D1] text-xs md:text-sm lg:text-base whitespace-nowrap">{user.phone || 'N/A'}</div>
                         </td>
                         <td className="py-3 md:py-4 lg:py-5 px-2 md:px-4 lg:px-6 xl:px-8">
                           <div className="text-white text-xs md:text-sm lg:text-base whitespace-nowrap" title={user.membership}>{user.membership}</div>
                         </td>
                         <td className="py-3 md:py-4 lg:py-5 px-2 md:px-4 lg:px-6 xl:px-8">
-                          <div className="text-gray-300 text-xs md:text-sm lg:text-base whitespace-nowrap" title={user.branch}>{user.branch || 'N/A'}</div>
+                          <div className="text-[#D6D3D1] text-xs md:text-sm lg:text-base whitespace-nowrap" title={user.branch}>{user.branch || 'N/A'}</div>
                         </td>
                         <td className="py-3 md:py-4 lg:py-5 px-2 md:px-4 lg:px-6 xl:px-8">
-                          <div className="text-gray-300 text-xs md:text-sm lg:text-base whitespace-nowrap">{user.planExpiry}</div>
+                          <div className="text-[#D6D3D1] text-xs md:text-sm lg:text-base whitespace-nowrap">{user.planExpiry}</div>
                         </td>
                         {showPendingOnly && (
                           <td className="py-3 md:py-4 lg:py-5 px-2 md:px-4 lg:px-6 xl:px-8">
-                            <div className="text-gray-300 text-xs md:text-sm lg:text-base whitespace-nowrap">{user.dueDate || 'N/A'}</div>
+                            <div className="text-[#D6D3D1] text-xs md:text-sm lg:text-base whitespace-nowrap">{user.dueDate || 'N/A'}</div>
                           </td>
                         )}
                         <td className="py-3 md:py-4 lg:py-5 px-2 md:px-4 lg:px-6 xl:px-8">
-                          <div className="text-gray-300 text-xs md:text-sm lg:text-base whitespace-nowrap" title={user.trainer}>{user.trainer}</div>
+                          <div className="text-[#D6D3D1] text-xs md:text-sm lg:text-base whitespace-nowrap" title={user.trainer}>{user.trainer}</div>
                         </td>
                         <td className="py-3 md:py-4 lg:py-5 px-2 md:px-4 lg:px-6 xl:px-8">
                           <span className={`px-2 md:px-3 py-1 rounded-full text-xs font-medium ${user.status.toLowerCase() === 'active' ? 'bg-green-600 text-white' :
@@ -3032,21 +3032,21 @@ const GymUsers: React.FC<GymUsersProps> = ({
                           <div className="flex items-center justify-end space-x-0.5 md:space-x-2">
                             <button
                               onClick={() => openMembershipTimelineModal(user)}
-                              className="p-1.5 md:p-2 text-white hover:text-[#087BEB] rounded-lg transition-colors duration-200"
+                              className="p-1.5 md:p-2 text-white hover:text-[#FFC400] rounded-lg transition-colors duration-200"
                               title="Membership Timeline"
                             >
                               <Activity className="h-4 w-4 md:h-5 md:w-5" />
                             </button>
                             <button
                               onClick={() => openUserModal(user)}
-                              className="p-1.5 md:p-2 text-white hover:text-[#087BEB] rounded-lg transition-colors duration-200"
+                              className="p-1.5 md:p-2 text-white hover:text-[#FFC400] rounded-lg transition-colors duration-200"
                               title="View Details"
                             >
                               <Eye className="h-4 w-4 md:h-5 md:w-5" />
                             </button>
                             <button
                               onClick={() => openEditModal(user)}
-                              className="p-1.5 md:p-2 text-white hover:text-[#087BEB] rounded-lg transition-colors duration-200"
+                              className="p-1.5 md:p-2 text-white hover:text-[#FFC400] rounded-lg transition-colors duration-200"
                               title="Edit Member"
                             >
                               <Edit className="h-4 w-4 md:h-5 md:w-5" />
@@ -3061,15 +3061,15 @@ const GymUsers: React.FC<GymUsersProps> = ({
             </div>
 
             {/* Pagination */}
-            <div className="py-3 md:py-4 lg:py-5 xl:py-6 px-3 md:px-4 lg:px-6 xl:px-8 border-t border-[#2A3038]">
+            <div className="py-3 md:py-4 lg:py-5 xl:py-6 px-3 md:px-4 lg:px-6 xl:px-8 border-t border-[#302820]">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-0">
                 {/* Previous button on the left */}
                 <button
                   onClick={goToPrevPage}
                   disabled={currentPage === 1 || totalPages <= 1}
                   className={`w-full sm:w-auto px-3 md:px-4 lg:px-6 py-2 lg:py-2.5 rounded-lg flex items-center justify-center font-medium text-sm lg:text-base ${currentPage === 1 || totalPages <= 1
-                    ? 'bg-[#1B2430] text-gray-500 cursor-not-allowed'
-                    : 'bg-[#1B2430] text-gray-300 hover:bg-[#263445] hover:text-[#087BEB]'
+                    ? 'bg-[#211C16] text-[#858585] cursor-not-allowed'
+                    : 'bg-[#211C16] text-[#D6D3D1] hover:bg-[#302820] hover:text-[#FFC400]'
                     }`}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 md:h-5 md:w-5" viewBox="0 0 20 20" fill="currentColor">
@@ -3079,12 +3079,12 @@ const GymUsers: React.FC<GymUsersProps> = ({
                 </button>
 
                 {/* Showing entries info in the center */}
-                <div className="text-xs sm:text-sm lg:text-base text-gray-400 text-center order-first sm:order-none">
+                <div className="text-xs sm:text-sm lg:text-base text-[#A8A29E] text-center order-first sm:order-none">
                   {filteredUsers.length > 0 ? (
                     <>
                       <span className="block sm:inline">Showing {indexOfFirstUser + 1} to {Math.min(indexOfLastUser, filteredUsers.length)} of {filteredUsers.length}</span>
                       {selectedBranch !== 'All Branches' && (
-                        <span className="ml-1 text-[#087BEB] hidden md:inline"> from {selectedBranch}</span>
+                        <span className="ml-1 text-[#FFC400] hidden md:inline"> from {selectedBranch}</span>
                       )}
                     </>
                   ) : (
@@ -3097,8 +3097,8 @@ const GymUsers: React.FC<GymUsersProps> = ({
                   onClick={goToNextPage}
                   disabled={currentPage === totalPages || totalPages <= 1}
                   className={`w-full sm:w-auto px-3 md:px-4 lg:px-6 py-2 lg:py-2.5 rounded-lg flex items-center justify-center font-medium text-sm lg:text-base ${currentPage === totalPages || totalPages <= 1
-                    ? 'bg-[#1B2430] text-gray-500 cursor-not-allowed'
-                    : 'bg-[#1B2430] text-gray-300 hover:bg-[#263445] hover:text-[#087BEB]'
+                    ? 'bg-[#211C16] text-[#858585] cursor-not-allowed'
+                    : 'bg-[#211C16] text-[#D6D3D1] hover:bg-[#302820] hover:text-[#FFC400]'
                     }`}
                 >
                   <span className="mr-1">Next</span>
@@ -3115,17 +3115,17 @@ const GymUsers: React.FC<GymUsersProps> = ({
           {/* Add New User Modal */}
           {showAddModal && (
             <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-2 md:p-4">
-              <div className="bg-[#151515] border border-[#087BEB] border-opacity-20 rounded-xl shadow-2xl max-w-3xl w-full max-h-[95vh] md:max-h-[90vh] overflow-y-auto">
-                <div className="p-4 md:p-6 border-b border-[#087BEB] border-opacity-20 flex justify-between items-center">
+              <div className="bg-[#151515] border border-[#FFC400] border-opacity-20 rounded-xl shadow-2xl max-w-3xl w-full max-h-[95vh] md:max-h-[90vh] overflow-y-auto">
+                <div className="p-4 md:p-6 border-b border-[#FFC400] border-opacity-20 flex justify-between items-center">
                   <div className="flex items-center space-x-2 md:space-x-3">
-                    <div className="bg-[#087BEB] bg-opacity-20 p-1.5 md:p-2 rounded-full">
-                      <Plus className="h-5 w-5 md:h-6 md:w-6 text-[#087BEB]" />
+                    <div className="bg-[#FFC400] bg-opacity-20 p-1.5 md:p-2 rounded-full">
+                      <Plus className="h-5 w-5 md:h-6 md:w-6 text-[#FFC400]" />
                     </div>
                     <h2 className="text-xl md:text-2xl font-bold text-white">Add New Member</h2>
                   </div>
                   <button
                     onClick={handleCloseModal}
-                    className="text-gray-400 hover:text-white text-xl md:text-2xl"
+                    className="text-[#A8A29E] hover:text-white text-xl md:text-2xl"
                   >
                     <X />
                   </button>
@@ -3136,19 +3136,19 @@ const GymUsers: React.FC<GymUsersProps> = ({
                     {/* Personal Information */}
                     <div className="space-y-6">
                       <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                        <UserIcon className="h-5 w-5 mr-2 text-[#087BEB]" />
+                        <UserIcon className="h-5 w-5 mr-2 text-[#FFC400]" />
                         Personal Information
                       </h3>
 
                       <div className="space-y-4">
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Full Name</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Full Name</label>
                           <input
                             type="text"
                             name="name"
                             value={newUser.name}
                             onChange={handleInputChange}
-                            className={`w-full h-10 bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.name ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]'}`}
+                            className={`w-full h-10 bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.name ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]'}`}
                             placeholder="Enter full name"
                           />
                           {validationErrors.name && (
@@ -3157,19 +3157,19 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         </div>
 
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Father Name</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Father Name</label>
                           <input
                             type="text"
                             name="fatherName"
                             value={newUser.fatherName}
                             onChange={handleInputChange}
-                            className="w-full h-10 bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]"
+                            className="w-full h-10 bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]"
                             placeholder="Enter father's name (optional)"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Email (Optional)</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Email (Optional)</label>
                           <input
                             type="email"
                             name="email"
@@ -3199,7 +3199,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                 });
                               }
                             }}
-                            className={`w-full h-10 bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.email ? 'ring-1 ring-red-500' : 'focus:ring-[#087BEB]'
+                            className={`w-full h-10 bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.email ? 'ring-1 ring-red-500' : 'focus:ring-[#FFC400]'
                               } border-none`}
                             placeholder="Enter email address (optional)"
                           />
@@ -3209,9 +3209,9 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         </div>
 
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Phone</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Phone</label>
                           <div className="flex">
-                            <div className="flex items-center justify-center bg-gray-700 text-white px-3 rounded-l-lg">
+                            <div className="flex items-center justify-center bg-[#211C16] text-white px-3 rounded-l-lg">
                               +91
                             </div>
                             <input
@@ -3229,7 +3229,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                   setValidationErrors({ ...validationErrors, phone: '' });
                                 }
                               }}
-                              className={`w-full h-10 bg-[#1B2430] text-white py-2 px-3 rounded-r-lg focus:outline-none focus:ring-1 ${validationErrors.phone ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]'}`}
+                              className={`w-full h-10 bg-[#211C16] text-white py-2 px-3 rounded-r-lg focus:outline-none focus:ring-1 ${validationErrors.phone ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]'}`}
                               placeholder="XXXXXXXXXX"
                               maxLength={10}
                             />
@@ -3240,7 +3240,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         </div>
 
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Date of Birth</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Date of Birth</label>
                           <CustomCalendar
                             value={newUser.dob}
                             onChange={(date) => handleInputChange({ target: { name: 'dob', value: date } } as any)}
@@ -3252,12 +3252,12 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         </div>
 
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Gender</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Gender</label>
                           <select
                             name="gender"
                             value={newUser.gender}
                             onChange={handleInputChange}
-                            className="w-full h-10 bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]"
+                            className="w-full h-10 bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]"
                           >
                             <option value="">Select Gender</option>
                             <option value="Male">Male</option>
@@ -3271,7 +3271,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                     {/* Membership Details */}
                     <div className="space-y-6">
                       <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                        <CreditCard className="h-5 w-5 mr-2 text-[#087BEB]" />
+                        <CreditCard className="h-5 w-5 mr-2 text-[#FFC400]" />
                         Membership Details
                       </h3>
 
@@ -3279,13 +3279,13 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         {/* Branch Location - Only show when multiple branches available */}
                         {branches.length > 1 && (
                           <div>
-                            <label className="block text-gray-400 text-sm mb-1">Branch Location</label>
+                            <label className="block text-[#A8A29E] text-sm mb-1">Branch Location</label>
                             <select
                               name="branch"
                               value={newUser.branch}
                               onChange={handleInputChange}
                               disabled={isLoadingBranches}
-                              className={`w-full h-10 bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.branch ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]'} disabled:opacity-50 disabled:cursor-not-allowed`}
+                              className={`w-full h-10 bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.branch ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]'} disabled:opacity-50 disabled:cursor-not-allowed`}
                             >
                               {isLoadingBranches ? (
                                 <option value="">Loading branches...</option>
@@ -3304,7 +3304,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                               <p className="text-red-500 text-xs mt-1">{validationErrors.branch}</p>
                             )}
                             {isLoadingBranches && (
-                              <p className="text-xs text-gray-500 mt-1">Fetching available branches...</p>
+                              <p className="text-xs text-[#858585] mt-1">Fetching available branches...</p>
                             )}
                           </div>
                         )}
@@ -3313,7 +3313,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         {/* Membership Plan */}
                         <div>
                           <div className="flex justify-between items-center">
-                            <label className="block text-gray-400 text-sm mb-1">Membership Plan</label>
+                            <label className="block text-[#A8A29E] text-sm mb-1">Membership Plan</label>
                             {newUser.membershipPrice > 0 && (
                               <span className="text-green-400 text-sm font-medium mb-1 bg-green-400 bg-opacity-10 px-2 py-0.5 rounded">
                                 ₹{newUser.membershipPrice.toLocaleString()}
@@ -3325,7 +3325,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                             value={newUser.subscriptionId || ''}
                             onChange={handleInputChange}
                             disabled={!newUser.branch || isLoadingSubscriptions}
-                            className={`w-full h-10 bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.membershipPlan ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]'} disabled:opacity-50 disabled:cursor-not-allowed`}
+                            className={`w-full h-10 bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.membershipPlan ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]'} disabled:opacity-50 disabled:cursor-not-allowed`}
                           >
                             {isLoadingSubscriptions ? (
                               <option value="">Loading plans...</option>
@@ -3350,7 +3350,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                             <p className="text-red-500 text-xs mt-1">{validationErrors.membershipPlan}</p>
                           )}
                           {isLoadingSubscriptions && (
-                            <p className="text-xs text-gray-500 mt-1">Fetching available plans...</p>
+                            <p className="text-xs text-[#858585] mt-1">Fetching available plans...</p>
                           )}
                           {!isLoadingSubscriptions && subscriptions.length === 0 && newUser.branch && (
                             <p className="text-xs text-yellow-500 mt-1">No subscription plans found for selected branch</p>
@@ -3362,7 +3362,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                           {/* Discount Field */}
                           <div>
                             <div className="flex justify-between items-center">
-                              <label className="block text-gray-400 text-sm mb-1">Discount (₹)</label>
+                              <label className="block text-[#A8A29E] text-sm mb-1">Discount (₹)</label>
                               {newUser.membershipPrice > 0 && newUser.discount && parseFloat(String(newUser.discount)) > 0 && (
                                 <span className="text-yellow-400 text-xs font-medium mb-1 bg-yellow-400 bg-opacity-10 px-2 py-0.5 rounded">
                                   Final: ₹{(newUser.membershipPrice - parseFloat(String(newUser.discount)) || 0).toLocaleString()}
@@ -3378,14 +3378,14 @@ const GymUsers: React.FC<GymUsersProps> = ({
                               max={newUser.membershipPrice || 999999}
                               step="0.01"
                               disabled={!newUser.subscriptionId}
-                              className={`w-full h-10 bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.discount ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]'} disabled:opacity-50 disabled:cursor-not-allowed`}
+                              className={`w-full h-10 bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.discount ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]'} disabled:opacity-50 disabled:cursor-not-allowed`}
                               placeholder="0"
                             />
                             {validationErrors.discount && (
                               <p className="text-red-500 text-xs mt-1">{validationErrors.discount}</p>
                             )}
                             {newUser.membershipPrice > 0 && (
-                              <p className="text-xs text-gray-500 mt-1">
+                              <p className="text-xs text-[#858585] mt-1">
                                 Max discount: ₹{newUser.membershipPrice.toLocaleString()}
                               </p>
                             )}
@@ -3393,13 +3393,13 @@ const GymUsers: React.FC<GymUsersProps> = ({
 
                           {/* Assigned Trainer */}
                           <div>
-                            <label className="block text-gray-400 text-sm mb-1">Assigned Trainer</label>
+                            <label className="block text-[#A8A29E] text-sm mb-1">Assigned Trainer</label>
                             <select
                               name="trainer"
                               value={newUser.trainerId || ''}
                               onChange={handleInputChange}
                               disabled={!newUser.branch}
-                              className="w-full h-10 bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827] disabled:opacity-50 disabled:cursor-not-allowed"
+                              className="w-full h-10 bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411] disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                               <option value="">Select Trainer</option>
                               {isLoadingTrainers ? (
@@ -3419,7 +3419,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                               )}
                             </select>
                             {isLoadingTrainers && (
-                              <p className="text-xs text-gray-500 mt-1">Fetching available trainers...</p>
+                              <p className="text-xs text-[#858585] mt-1">Fetching available trainers...</p>
                             )}
                             {!isLoadingTrainers && trainers.length === 0 && newUser.branch && (
                               <p className="text-xs text-yellow-500 mt-1">No trainers found for selected branch</p>
@@ -3429,12 +3429,12 @@ const GymUsers: React.FC<GymUsersProps> = ({
 
                         {/* Payment Details */}
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Payment Method</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Payment Method</label>
                           <select
                             name="paymentMethod"
                             value={newUser.paymentMethod}
                             onChange={handleInputChange}
-                            className="w-full h-10 bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]"
+                            className="w-full h-10 bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]"
                           >
                             <option value="">Select Payment Method</option>
                             <option value="Cash">Cash</option>
@@ -3446,14 +3446,14 @@ const GymUsers: React.FC<GymUsersProps> = ({
 
                         {/* Multiple Payment Methods Section */}
                         {newUser.paymentMethod === 'Multiple' && (
-                          <div className="space-y-4 p-4 bg-[#111827] bg-opacity-20 border border-[#087BEB] border-opacity-30 rounded-lg p-4 transition-all hover:bg-opacity-30">
+                          <div className="space-y-4 p-4 bg-[#171411] bg-opacity-20 border border-[#FFC400] border-opacity-30 rounded-lg p-4 transition-all hover:bg-opacity-30">
                             <div className="flex items-center gap-2 mb-2">
-                              <span className="text-sm font-semibold text-[#087BEB] font-semibold uppercase tracking-wide">Payment Methods</span>
+                              <span className="text-sm font-semibold text-[#FFC400] font-semibold uppercase tracking-wide">Payment Methods</span>
                             </div>
 
                             {newUser.paymentMethods.map((method, index) => (
-                              <div key={index} className="space-y-2 p-3 bg-[#1B2430] rounded-lg">
-                                <label className="block text-gray-400 text-xs mb-1">Method {index + 1}</label>
+                              <div key={index} className="space-y-2 p-3 bg-[#211C16] rounded-lg">
+                                <label className="block text-[#A8A29E] text-xs mb-1">Method {index + 1}</label>
                                 <select
                                   value={method.paymentMethod}
                                   onChange={(e) => {
@@ -3461,7 +3461,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                     updatedMethods[index].paymentMethod = e.target.value;
                                     setNewUser({ ...newUser, paymentMethods: updatedMethods });
                                   }}
-                                  className="w-full h-10 bg-[#263445] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-purple-500 border border-gray-600"
+                                  className="w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-purple-500 border border-[#353535]"
                                 >
                                   <option value="">Select Method</option>
                                   <option value="Cash">Cash</option>
@@ -3470,7 +3470,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                 </select>
 
                                 <div>
-                                  <label className="block text-gray-400 text-xs mb-1">Amount</label>
+                                  <label className="block text-[#A8A29E] text-xs mb-1">Amount</label>
                                   <input
                                     type="number"
                                     value={method.amount}
@@ -3493,7 +3493,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                     }}
                                     min="0"
                                     step="0.01"
-                                    className="w-full h-10 bg-[#263445] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-purple-500 border border-gray-600"
+                                    className="w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-purple-500 border border-[#353535]"
                                     placeholder="Enter amount"
                                   />
                                 </div>
@@ -3503,7 +3503,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                             {newUser.membershipPrice > 0 && newUser.paymentMethods.some(m => m.amount) && (
                               <div className="p-3 bg-purple-500/10 rounded-lg border border-purple-500/30">
                                 <div className="flex justify-between text-sm">
-                                  <span className="text-gray-400">Total Amount:</span>
+                                  <span className="text-[#A8A29E]">Total Amount:</span>
                                   <span className="text-green-400 font-semibold">
                                     ₹{newUser.paymentMethods.reduce((sum, m) => sum + (parseFloat(m.amount) || 0), 0).toLocaleString()}
                                   </span>
@@ -3517,7 +3517,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         {newUser.paymentMethod && newUser.paymentMethod !== 'Multiple' && (
                           <div>
                             <div className="flex justify-between items-center">
-                              <label className="block text-gray-400 text-sm mb-1">Amount Received</label>
+                              <label className="block text-[#A8A29E] text-sm mb-1">Amount Received</label>
                               {newUser.membershipPrice > 0 && (
                                 <span className="text-green-400 text-xs mb-1">
                                   Max: ₹{(newUser.membershipPrice - (parseFloat(String(newUser.discount)) || 0)).toLocaleString()}
@@ -3532,7 +3532,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                               min="0"
                               max={(newUser.membershipPrice - (parseFloat(String(newUser.discount)) || 0)) || 999999}
                               step="0.01"
-                              className={`w-full h-10 bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.cashReceived ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]'}`}
+                              className={`w-full h-10 bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.cashReceived ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]'}`}
                               placeholder={newUser.membershipPrice > 0 ? `Enter amount (max: ₹${(newUser.membershipPrice - (parseFloat(String(newUser.discount)) || 0)).toLocaleString()})` : "Enter amount received"}
                               disabled={!newUser.membershipPrice}
                             />
@@ -3552,27 +3552,27 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         {/* Due Date field - only show if there's a remaining amount */}
                         {newUser.membershipPrice > 0 && newUser.cashReceived && newUser.remainingAmount > 0 && (
                           <div className="mt-4">
-                            <label className="block text-gray-400 text-sm mb-1">Due Date</label>
+                            <label className="block text-[#A8A29E] text-sm mb-1">Due Date</label>
                             <div className="relative" ref={datePickerRef}>
                               <input
                                 type="text"
                                 value={newUser.dueDate ? new Date(newUser.dueDate).toLocaleDateString() : ''}
                                 readOnly
-                                className="w-full px-5 py-4 pl-12 bg-[#263445] border-2 border-gray-600 hover:border-gray-500 text-gray-200 font-medium rounded-xl focus:ring-2 focus:ring-[#087BEB] focus:border-[#087BEB] transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer"
+                                className="w-full px-5 py-4 pl-12 bg-[#302820] border-2 border-[#353535] hover:border-[#353535] text-gray-200 font-medium rounded-xl focus:ring-2 focus:ring-[#FFC400] focus:border-[#FFC400] transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer"
                                 placeholder="Select due date"
                                 onClick={() => setShowDatePicker(!showDatePicker)}
                               />
                               <div className="absolute left-4 top-0 h-full flex items-center pointer-events-none">
-                                <Calendar className="h-5 w-5 text-[#087BEB]" />
+                                <Calendar className="h-5 w-5 text-[#FFC400]" />
                               </div>
 
                               {/* Custom Calendar Dropdown */}
                               {showDatePicker && (
-                                <div className="absolute z-50 bottom-full mb-1 w-full bg-[#263445] rounded-lg shadow-lg border border-[#2A3038] p-3">
+                                <div className="absolute z-50 bottom-full mb-1 w-full bg-[#302820] rounded-lg shadow-lg border border-[#302820] p-3">
                                   <div className="flex justify-between items-center mb-2">
                                     <button
                                       type="button"
-                                      className="text-gray-400 hover:text-white"
+                                      className="text-[#A8A29E] hover:text-white"
                                       onClick={() => {
                                         // Calculate previous month
                                         const currentDate = newUser.dueDate ? new Date(newUser.dueDate) : new Date();
@@ -3600,7 +3600,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                     </div>
                                     <button
                                       type="button"
-                                      className="text-gray-400 hover:text-white"
+                                      className="text-[#A8A29E] hover:text-white"
                                       onClick={() => {
                                         // Calculate next month
                                         const currentDate = newUser.dueDate ? new Date(newUser.dueDate) : new Date();
@@ -3626,7 +3626,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                   {/* Days of Week Header */}
                                   <div className="grid grid-cols-7 gap-1 mb-1">
                                     {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((day) => (
-                                      <div key={day} className="text-center text-xs text-gray-500 font-medium py-1">
+                                      <div key={day} className="text-center text-xs text-[#858585] font-medium py-1">
                                         {day}
                                       </div>
                                     ))}
@@ -3641,9 +3641,9 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                         disabled={day.disabled}
                                         className={`
                                         py-1 text-sm rounded-md
-                                        ${day.disabled ? 'text-gray-600 cursor-not-allowed' : 'text-white cursor-pointer hover:bg-[#353c45]'} 
-                                        ${day.isToday ? 'border border-[#087BEB] text-[#087BEB]' : ''} 
-                                        ${day.isSelected ? 'bg-[#087BEB] text-white' : ''}
+                                        ${day.disabled ? 'text-[#B9AFA1] cursor-not-allowed' : 'text-white cursor-pointer hover:bg-[#353535]'} 
+                                        ${day.isToday ? 'border border-[#FFC400] text-[#FFC400]' : ''} 
+                                        ${day.isSelected ? 'bg-[#FFC400] text-white' : ''}
                                       `}
                                         onClick={() => {
                                           if (!day.disabled) {
@@ -3671,7 +3671,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                   <div className="mt-2 flex justify-between">
                                     <button
                                       type="button"
-                                      className="text-sm text-[#087BEB] hover:text-white"
+                                      className="text-sm text-[#FFC400] hover:text-white"
                                       onClick={() => {
                                         const today = new Date();
                                         const year = today.getFullYear();
@@ -3690,7 +3690,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                     </button>
                                     <button
                                       type="button"
-                                      className="text-sm text-gray-400 hover:text-white"
+                                      className="text-sm text-[#A8A29E] hover:text-white"
                                       onClick={() => setShowDatePicker(false)}
                                     >
                                       Close
@@ -3707,7 +3707,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
 
                         {/* Starting At field */}
                         <div className="mt-4">
-                          <label className="block text-gray-400 text-sm mb-1">Starting At</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Starting At</label>
                           <CustomCalendar
                             value={newUser.startingAt}
                             onChange={(date) => handleInputChange({ target: { name: 'startingAt', value: date } } as any)}
@@ -3736,7 +3736,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                       <div className="flex space-x-4">
                         <button
                           onClick={handleCloseModal}
-                                                className="px-5 py-2.5 bg-[#111827] text-gray-300 border border-[#334155] rounded-lg hover:border-[#087BEB] hover:text-white hover:bg-[#172235] transition-all duration-200 font-medium"
+                                                className="px-5 py-2.5 bg-[#171411] text-[#D6D3D1] border border-[#353535] rounded-lg hover:border-[#FFC400] hover:text-white hover:bg-[#211C16] transition-all duration-200 font-medium"
                         >
                           Cancel
                         </button>
@@ -3747,8 +3747,8 @@ const GymUsers: React.FC<GymUsersProps> = ({
                           className={`px-6 py-3 transition-all duration-300 rounded-lg flex items-center justify-center space-x-2
                         ${(!newUser.name || !newUser.phone || !newUser.gender || !newUser.branch ||
                               !newUser.subscriptionId || !newUser.paymentMethod || !newUser.cashReceived || isSavingMember)
-                              ? 'bg-gray-600 text-gray-400 cursor-not-allowed opacity-70'
-                              : 'bg-[#087BEB] hover:bg-[#FF8A00] hover:scale-105 text-black font-bold shadow-lg'}`}
+                              ? 'bg-[#302820] text-[#A8A29E] cursor-not-allowed opacity-70'
+                              : 'bg-[#FFC400] hover:bg-[#E6A800] hover:scale-105 text-black font-bold shadow-lg'}`}
                         >
                           {isSavingMember ? (
                             <>
@@ -3773,12 +3773,12 @@ const GymUsers: React.FC<GymUsersProps> = ({
           {/* User Detail Modal */}
           {showModal && selectedUser && (
             <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-2 md:p-4">
-              <div className="bg-[#151515] rounded-xl shadow-2xl max-w-4xl w-full max-h-[95vh] md:max-h-[90vh] overflow-y-auto border border-[#087BEB] border-opacity-20">
-                <div className="p-4 md:p-6 border-b border-[#087BEB] border-opacity-20 relative">
+              <div className="bg-[#151515] rounded-xl shadow-2xl max-w-4xl w-full max-h-[95vh] md:max-h-[90vh] overflow-y-auto border border-[#FFC400] border-opacity-20">
+                <div className="p-4 md:p-6 border-b border-[#FFC400] border-opacity-20 relative">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3 md:space-x-4">
-                      <div className="w-12 h-12 md:w-16 md:h-16 bg-[#087BEB] bg-opacity-20 rounded-full flex items-center justify-center border-2 border-[#087BEB]">
-                        <span className="text-[#087BEB] font-bold text-lg md:text-xl">{selectedUser.avatar || selectedUser.name.charAt(0)}</span>
+                      <div className="w-12 h-12 md:w-16 md:h-16 bg-[#FFC400] bg-opacity-20 rounded-full flex items-center justify-center border-2 border-[#FFC400]">
+                        <span className="text-[#FFC400] font-bold text-lg md:text-xl">{selectedUser.avatar || selectedUser.name.charAt(0)}</span>
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-col sm:flex-row sm:items-center gap-2">
@@ -3791,15 +3791,15 @@ const GymUsers: React.FC<GymUsersProps> = ({
                             {selectedUser.status}
                           </span>
                         </div>
-                        <p className="text-gray-400 mt-1 flex items-center text-xs md:text-sm truncate">
-                          <Mail className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2 text-gray-500 flex-shrink-0" />
+                        <p className="text-[#A8A29E] mt-1 flex items-center text-xs md:text-sm truncate">
+                          <Mail className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2 text-[#858585] flex-shrink-0" />
                           <span className="truncate">{selectedUser.email}</span>
                         </p>
                       </div>
                     </div>
                     <button
                       onClick={() => setShowModal(false)}
-                      className="absolute top-4 md:top-6 right-4 md:right-6 text-gray-400 hover:text-white text-xl md:text-2xl"
+                      className="absolute top-4 md:top-6 right-4 md:right-6 text-[#A8A29E] hover:text-white text-xl md:text-2xl"
                     >
                       <X />
                     </button>
@@ -3811,30 +3811,30 @@ const GymUsers: React.FC<GymUsersProps> = ({
                     {/* Personal Information */}
                     <div>
                       <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                        <UserIcon className="h-5 w-5 mr-2 text-[#087BEB]" />
+                        <UserIcon className="h-5 w-5 mr-2 text-[#FFC400]" />
                         Personal Information
                       </h3>
-                      <div className="bg-[#111827] rounded-lg p-4 space-y-3 border border-[#087BEB] border-opacity-10">
+                      <div className="bg-[#171411] rounded-lg p-4 space-y-3 border border-[#FFC400] border-opacity-10">
                         <div className="flex justify-between items-center">
                           <div className="flex items-center">
-                            <Phone className="h-4 w-4 text-[#087BEB] mr-2" />
-                            <span className="text-gray-400">Phone:</span>
+                            <Phone className="h-4 w-4 text-[#FFC400] mr-2" />
+                            <span className="text-[#A8A29E]">Phone:</span>
                           </div>
                           <span className="text-white">{selectedUser.phone}</span>
                         </div>
                         <div className="flex justify-between items-center">
                           <div className="flex items-center">
-                            <Mail className="h-4 w-4 text-[#087BEB] mr-2" />
-                            <span className="text-gray-400">Email:</span>
+                            <Mail className="h-4 w-4 text-[#FFC400] mr-2" />
+                            <span className="text-[#A8A29E]">Email:</span>
                           </div>
                           <span className="text-white text-right break-all max-w-xs">{selectedUser.email}</span>
                         </div>
                         <div className="flex justify-between items-center">
                           <div className="flex items-center">
-                            <svg className="h-4 w-4 text-[#087BEB] mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <svg className="h-4 w-4 text-[#FFC400] mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                               <path d="M9 11.75c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zm6 0c-.69 0-1.25.56-1.25 1.25s.56 1.25 1.25 1.25 1.25-.56 1.25-1.25-.56-1.25-1.25-1.25zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-.29.02-.58.05-.86 2.36-1.05 4.23-2.98 5.21-5.37C11.07 8.33 14.05 10 17.42 10c.78 0 1.53-.09 2.25-.26.21.71.33 1.47.33 2.26 0 4.41-3.59 8-8 8z" />
                             </svg>
-                            <span className="text-gray-400">Gender:</span>
+                            <span className="text-[#A8A29E]">Gender:</span>
                           </div>
                           <span className="text-white">
                             {selectedUser.gender ? selectedUser.gender : 'Not specified'}
@@ -3842,13 +3842,13 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         </div>
                         <div className="flex justify-between items-center">
                           <div className="flex items-center">
-                            <svg className="h-4 w-4 text-[#087BEB] mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <svg className="h-4 w-4 text-[#FFC400] mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                               <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                               <line x1="16" y1="2" x2="16" y2="6"></line>
                               <line x1="8" y1="2" x2="8" y2="6"></line>
                               <line x1="3" y1="10" x2="21" y2="10"></line>
                             </svg>
-                            <span className="text-gray-400">Date of Birth:</span>
+                            <span className="text-[#A8A29E]">Date of Birth:</span>
                           </div>
                           <span className="text-white">
                             {selectedUser.dob ? (() => {
@@ -3867,34 +3867,34 @@ const GymUsers: React.FC<GymUsersProps> = ({
                     {/* Membership Information */}
                     <div>
                       <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                        <CreditCard className="h-5 w-5 mr-2 text-[#087BEB]" />
+                        <CreditCard className="h-5 w-5 mr-2 text-[#FFC400]" />
                         Membership Details
                       </h3>
-                      <div className="bg-[#111827] rounded-lg p-4 space-y-3 border border-[#087BEB] border-opacity-10">
+                      <div className="bg-[#171411] rounded-lg p-4 space-y-3 border border-[#FFC400] border-opacity-10">
                         {/* Branch information moved to Membership Details section */}
                         {selectedUser.branch && (
                           <div className="flex justify-between items-center">
                             <div className="flex items-center">
-                              <svg className="h-4 w-4 text-[#087BEB] mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <svg className="h-4 w-4 text-[#FFC400] mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                                 <polyline points="9 22 9 12 15 12 15 22"></polyline>
                               </svg>
-                              <span className="text-gray-400">Branch:</span>
+                              <span className="text-[#A8A29E]">Branch:</span>
                             </div>
                             <span className="text-white">{selectedUser.branch}</span>
                           </div>
                         )}
                         <div className="flex justify-between items-center">
-                          <span className="text-gray-400">Plan Type:</span>
-                          <span className={`px-3 py-1 rounded-full text-sm font-medium bg-opacity-20 ${selectedUser.membership === 'Premium' ? 'bg-[#087BEB] text-[#087BEB]' :
-                            selectedUser.membership === 'Standard' ? 'bg-[#C0C0C0] text-[#C0C0C0]' :
-                              'bg-gray-600 text-gray-300'
+                          <span className="text-[#A8A29E]">Plan Type:</span>
+                          <span className={`px-3 py-1 rounded-full text-sm font-medium bg-opacity-20 ${selectedUser.membership === 'Premium' ? 'bg-[#FFC400] text-[#FFC400]' :
+                            selectedUser.membership === 'Standard' ? 'bg-[#B9AFA1] text-[#B9AFA1]' :
+                              'bg-[#302820] text-[#D6D3D1]'
                             }`}>
                             {selectedUser.membership}
                           </span>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-gray-400">Status:</span>
+                          <span className="text-[#A8A29E]">Status:</span>
                           <span className={`px-3 py-1 rounded-full text-sm font-medium ${selectedUser.status.toLowerCase() === 'active' ? 'bg-green-600 text-white' :
                             selectedUser.status.toLowerCase() === 'pending' ? 'bg-yellow-500 text-black' :
                               selectedUser.status.toLowerCase() === 'inactive' ? 'bg-orange-500 text-white' :
@@ -3904,13 +3904,13 @@ const GymUsers: React.FC<GymUsersProps> = ({
                           </span>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-gray-400">Starting Date:</span>
+                          <span className="text-[#A8A29E]">Starting Date:</span>
                           <span className="text-white font-medium">
                             {selectedUser.planStartDate || 'N/A'}
                           </span>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-gray-400">Expires:</span>
+                          <span className="text-[#A8A29E]">Expires:</span>
                           <span className="text-white font-medium">{selectedUser.planExpiry}</span>
                         </div>
                       </div>
@@ -3920,15 +3920,15 @@ const GymUsers: React.FC<GymUsersProps> = ({
                   <div className="mt-8 flex justify-end space-x-4">
                     <button
                       onClick={() => setShowModal(false)}
-                      className="px-5 py-2.5 bg-[#111827] text-gray-300 border border-[#334155] rounded-lg hover:border-[#087BEB] hover:text-white hover:bg-[#172235] transition-all duration-200 font-medium"
+                      className="px-5 py-2.5 bg-[#171411] text-[#D6D3D1] border border-[#353535] rounded-lg hover:border-[#FFC400] hover:text-white hover:bg-[#211C16] transition-all duration-200 font-medium"
                     >
                       Close
                     </button>
                     <button
                       onClick={() => openMembershipTimelineModal(selectedUser)}
-                      className="px-5 py-2.5 bg-[#111827] hover:bg-[#172235] text-white border border-[#087BEB]/40 hover:border-[#087BEB] rounded-lg font-medium flex items-center transition-all duration-200 shadow-sm"
+                      className="px-5 py-2.5 bg-[#171411] hover:bg-[#211C16] text-white border border-[#FFC400]/40 hover:border-[#FFC400] rounded-lg font-medium flex items-center transition-all duration-200 shadow-sm"
                     >
-                      <Activity className="h-5 w-5 mr-2 text-[#087BEB]" />
+                      <Activity className="h-5 w-5 mr-2 text-[#FFC400]" />
                       View Timeline
                     </button>
                     <button
@@ -3936,7 +3936,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         setShowModal(false);
                         openEditModal(selectedUser);
                       }}
-                      className="px-5 py-2.5 bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:brightness-110 text-white rounded-lg font-semibold flex items-center shadow-lg shadow-[#087BEB]/10 transition-all duration-200"
+                      className="px-5 py-2.5 bg-gradient-to-r from-[#FFC400] to-[#D5A64A] hover:brightness-110 text-white rounded-lg font-semibold flex items-center shadow-lg shadow-[#FFC400]/10 transition-all duration-200"
                     >
                       <Edit className="h-5 w-5 mr-2" />
                       Edit Member
@@ -3950,17 +3950,17 @@ const GymUsers: React.FC<GymUsersProps> = ({
           {/* Filter Modal */}
           {showFilterModal && (
             <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-2 md:p-4">
-              <div className="bg-[#151515] border border-[#087BEB] border-opacity-20 rounded-xl shadow-2xl max-w-3xl w-full max-h-[95vh] md:max-h-[90vh] overflow-y-auto">
-                <div className="p-4 md:p-6 border-b border-[#087BEB] border-opacity-20 flex justify-between items-center">
+              <div className="bg-[#151515] border border-[#FFC400] border-opacity-20 rounded-xl shadow-2xl max-w-3xl w-full max-h-[95vh] md:max-h-[90vh] overflow-y-auto">
+                <div className="p-4 md:p-6 border-b border-[#FFC400] border-opacity-20 flex justify-between items-center">
                   <div className="flex items-center space-x-2 md:space-x-3">
-                    <div className="bg-[#087BEB] bg-opacity-20 p-1.5 md:p-2 rounded-full">
-                      <Filter className="h-5 w-5 md:h-6 md:w-6 text-[#087BEB]" />
+                    <div className="bg-[#FFC400] bg-opacity-20 p-1.5 md:p-2 rounded-full">
+                      <Filter className="h-5 w-5 md:h-6 md:w-6 text-[#FFC400]" />
                     </div>
                     <h2 className="text-xl md:text-2xl font-bold text-white">Filter Members</h2>
                   </div>
                   <button
                     onClick={() => setShowFilterModal(false)}
-                    className="text-gray-400 hover:text-white text-xl md:text-2xl"
+                    className="text-[#A8A29E] hover:text-white text-xl md:text-2xl"
                   >
                     <X />
                   </button>
@@ -3978,7 +3978,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                               type="checkbox"
                               checked={statusFilters[status]}
                               onChange={() => handleStatusFilterChange(status)}
-                              className="form-checkbox h-5 w-5 text-[#087BEB] rounded border-[#087BEB] border-opacity-20 bg-[#111827] focus:ring-[#087BEB] focus:ring-offset-gray-800"
+                              className="form-checkbox h-5 w-5 text-[#FFC400] rounded border-[#FFC400] border-opacity-20 bg-[#171411] focus:ring-[#FFC400] focus:ring-offset-gray-800"
                             />
                             <span className={`text-white ${status === 'Active' ? 'text-green-500' :
                               status === 'InActive' ? 'text-orange-500' :
@@ -4003,7 +4003,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                               type="checkbox"
                               checked={membershipDurationFilters[duration]}
                               onChange={() => handleMembershipDurationFilterChange(duration)}
-                              className="form-checkbox h-5 w-5 text-[#087BEB] rounded border-[#087BEB] border-opacity-20 bg-[#111827] focus:ring-[#087BEB] focus:ring-offset-gray-800"
+                              className="form-checkbox h-5 w-5 text-[#FFC400] rounded border-[#FFC400] border-opacity-20 bg-[#171411] focus:ring-[#FFC400] focus:ring-offset-gray-800"
                             />
                             <span className="text-white">{duration}</span>
                           </label>
@@ -4021,7 +4021,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                               type="checkbox"
                               checked={trainerFilters[trainer]}
                               onChange={() => handleTrainerFilterChange(trainer)}
-                              className="form-checkbox h-5 w-5 text-[#087BEB] rounded border-[#087BEB] border-opacity-20 bg-[#111827] focus:ring-[#087BEB] focus:ring-offset-gray-800"
+                              className="form-checkbox h-5 w-5 text-[#FFC400] rounded border-[#FFC400] border-opacity-20 bg-[#171411] focus:ring-[#FFC400] focus:ring-offset-gray-800"
                             />
                             <span className="text-white">{trainer}</span>
                           </label>
@@ -4033,13 +4033,13 @@ const GymUsers: React.FC<GymUsersProps> = ({
                   <div className="mt-6 md:mt-8 flex flex-col sm:flex-row justify-end gap-3 sm:gap-0 sm:space-x-4">
                     <button
                       onClick={clearAllFilters}
-                                            className="w-full sm:w-auto px-5 py-2.5 bg-[#111827] text-gray-300 border border-[#334155] rounded-lg hover:border-[#087BEB] hover:text-white hover:bg-[#172235] transition-all duration-200 font-medium"
+                                            className="w-full sm:w-auto px-5 py-2.5 bg-[#171411] text-[#D6D3D1] border border-[#353535] rounded-lg hover:border-[#FFC400] hover:text-white hover:bg-[#211C16] transition-all duration-200 font-medium"
                     >
                       Clear All
                     </button>
                     <button
                       onClick={() => setShowFilterModal(false)}
-                      className="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:brightness-110 text-white rounded-lg font-semibold shadow-lg shadow-[#087BEB]/10 transition-all duration-200"
+                      className="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-[#FFC400] to-[#D5A64A] hover:brightness-110 text-white rounded-lg font-semibold shadow-lg shadow-[#FFC400]/10 transition-all duration-200"
                     >
                       Apply Filters
                     </button>
@@ -4052,17 +4052,17 @@ const GymUsers: React.FC<GymUsersProps> = ({
           {/* Custom Date Range Modal */}
           {showDateModal && (
             <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-2 md:p-4">
-              <div className="bg-[#151515] rounded-xl shadow-2xl max-w-md w-full border border-[#087BEB] border-opacity-20">
-                <div className="p-4 md:p-6 border-b border-[#087BEB] border-opacity-20 flex justify-between items-center">
+              <div className="bg-[#151515] rounded-xl shadow-2xl max-w-md w-full border border-[#FFC400] border-opacity-20">
+                <div className="p-4 md:p-6 border-b border-[#FFC400] border-opacity-20 flex justify-between items-center">
                   <div className="flex items-center space-x-2 md:space-x-3">
-                    <div className="bg-[#087BEB] bg-opacity-20 p-1.5 md:p-2 rounded-full">
-                      <Calendar className="h-5 w-5 md:h-6 md:w-6 text-[#087BEB]" />
+                    <div className="bg-[#FFC400] bg-opacity-20 p-1.5 md:p-2 rounded-full">
+                      <Calendar className="h-5 w-5 md:h-6 md:w-6 text-[#FFC400]" />
                     </div>
                     <h2 className="text-lg md:text-xl font-bold text-white">Filter by Date</h2>
                   </div>
                   <button
                     onClick={() => setShowDateModal(false)}
-                    className="text-gray-400 hover:text-white text-xl md:text-2xl"
+                    className="text-[#A8A29E] hover:text-white text-xl md:text-2xl"
                   >
                     <X />
                   </button>
@@ -4072,7 +4072,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                   <div className="space-y-6">
                     {/* Preset date ranges */}
                     <div>
-                      <label className="block text-gray-400 text-sm mb-3">Quick Filters</label>
+                      <label className="block text-[#A8A29E] text-sm mb-3">Quick Filters</label>
                       <div className="grid grid-cols-2 gap-2">
                         {[
                           { label: 'Today', days: 0 },
@@ -4109,7 +4109,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                   endDate: formatDate(today)
                                 });
                               }}
-                              className="px-3 py-2 text-xs bg-[#111827] text-white rounded-lg hover:bg-[#087BEB] hover:text-black transition-colors"
+                              className="px-3 py-2 text-xs bg-[#171411] text-white rounded-lg hover:bg-[#FFC400] hover:text-black transition-colors"
                             >
                               {preset.label}
                             </button>
@@ -4118,11 +4118,11 @@ const GymUsers: React.FC<GymUsersProps> = ({
                       </div>
                     </div>
 
-                    <div className="border-t border-[#2A3038] pt-4">
-                      <label className="block text-gray-400 text-sm mb-3">Custom Date Range</label>
+                    <div className="border-t border-[#302820] pt-4">
+                      <label className="block text-[#A8A29E] text-sm mb-3">Custom Date Range</label>
                       <div className="space-y-4">
                         <div>
-                          <label className="block text-gray-400 text-sm mb-2">Start Date</label>
+                          <label className="block text-[#A8A29E] text-sm mb-2">Start Date</label>
                           <CustomCalendar
                             value={dateRange.startDate || ''}
                             onChange={(date) => setDateRange(prev => ({ ...prev, startDate: date }))}
@@ -4131,7 +4131,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         </div>
 
                         <div>
-                          <label className="block text-gray-400 text-sm mb-2">End Date</label>
+                          <label className="block text-[#A8A29E] text-sm mb-2">End Date</label>
                           <CustomCalendar
                             value={dateRange.endDate || ''}
                             onChange={(date) => setDateRange(prev => ({ ...prev, endDate: date }))}
@@ -4148,7 +4148,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                           setDateRange({ startDate: null, endDate: null });
                           setShowDateModal(false);
                         }}
-                                              className="px-4 py-2 border border-[#087BEB] border-opacity-20 text-gray-300 rounded-lg hover:bg-[#087BEB] hover:text-black transition-colors duration-200"
+                                              className="px-4 py-2 border border-[#FFC400] border-opacity-20 text-[#D6D3D1] rounded-lg hover:bg-[#FFC400] hover:text-black transition-colors duration-200"
                       >
                         Clear
                       </button>
@@ -4161,8 +4161,8 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         }}
                         disabled={!dateRange.startDate || !dateRange.endDate}
                         className={`px-4 py-2 rounded-lg transition-colors duration-200 font-medium ${dateRange.startDate && dateRange.endDate
-                          ? 'bg-[#087BEB] hover:bg-[#FF6500] transition-colors duration-200 text-white'
-                          : 'bg-gray-600 cursor-not-allowed text-gray-400'
+                          ? 'bg-[#FFC400] hover:bg-[#D5A64A] transition-colors duration-200 text-white'
+                          : 'bg-[#302820] cursor-not-allowed text-[#A8A29E]'
                           }`}
                       >
                         Apply
@@ -4177,17 +4177,17 @@ const GymUsers: React.FC<GymUsersProps> = ({
           {/* Edit User Modal */}
           {showEditModal && editUser && (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#020617]/80 backdrop-blur-md">
-              <div className="relative w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-2xl border border-[#087BEB]/30 bg-[#0F1726] shadow-[0_24px_80px_rgba(0,0,0,0.65)] ring-1 ring-white/[0.04]">
-                <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#087BEB]/20 bg-gradient-to-r from-[#111C2E] via-[#121B2B] to-[#1C1720] px-5 py-4 sm:px-6 sm:py-5 backdrop-blur-xl">
+              <div className="relative w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-2xl border border-[#FFC400]/30 bg-[#171411] shadow-[0_24px_80px_rgba(0,0,0,0.65)] ring-1 ring-white/[0.04]">
+                <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#FFC400]/20 bg-gradient-to-r from-[#211C16] via-[#121B2B] to-[#1C1720] px-5 py-4 sm:px-6 sm:py-5 backdrop-blur-xl">
                   <div className="flex items-center space-x-2 md:space-x-3">
-                    <div className="rounded-xl border border-[#087BEB]/30 bg-gradient-to-br from-[#087BEB]/20 to-[#FF6500]/15 p-2.5 shadow-lg shadow-[#087BEB]/10">
-                      <Edit className="h-5 w-5 md:h-6 md:w-6 text-[#00A6FF]" />
+                    <div className="rounded-xl border border-[#FFC400]/30 bg-gradient-to-br from-[#FFC400]/20 to-[#D5A64A]/15 p-2.5 shadow-lg shadow-[#FFC400]/10">
+                      <Edit className="h-5 w-5 md:h-6 md:w-6 text-[#D5A64A]" />
                     </div>
                     <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white">Edit Member</h2>
                   </div>
                   <button
                     onClick={() => setShowEditModal(false)}
-                    className="rounded-lg p-2 text-slate-400 transition-all hover:bg-white/[0.06] hover:text-white"
+                    className="rounded-lg p-2 text-[#A8A29E] transition-all hover:bg-white/[0.06] hover:text-white"
                   >
                     <X />
                   </button>
@@ -4197,37 +4197,37 @@ const GymUsers: React.FC<GymUsersProps> = ({
                   {/* Personal Information */}
                   <div className="space-y-6">
                     <h3 className="mb-4 flex items-center gap-2 text-base font-semibold text-white">
-                      <UserIcon className="h-5 w-5 text-[#00A6FF]" />
+                      <UserIcon className="h-5 w-5 text-[#D5A64A]" />
                       Member Information
                     </h3>
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div>
-                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">Full Name</label>
+                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#A8A29E]">Full Name</label>
                         <input
                           type="text"
                           name="name"
                           value={editUser.name}
                           onChange={(e) => setEditUser({ ...editUser, name: e.target.value })}
-                          className="h-11 w-full rounded-xl border border-[#334155] bg-[#0B1220] px-3 py-2 text-sm text-white outline-none transition-all focus:border-[#168BFF] focus:ring-2 focus:ring-[#087BEB]/20"
+                          className="h-11 w-full rounded-xl border border-[#353535] bg-[#101010] px-3 py-2 text-sm text-white outline-none transition-all focus:border-[#E6A800] focus:ring-2 focus:ring-[#FFC400]/20"
                         />
                       </div>
 
                       <div>
-                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">Email</label>
+                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#A8A29E]">Email</label>
                         <input
                           type="email"
                           name="email"
                           value={editUser.email}
                           onChange={(e) => setEditUser({ ...editUser, email: e.target.value })}
-                          className="h-11 w-full rounded-xl border border-[#334155] bg-[#0B1220] px-3 py-2 text-sm text-white outline-none transition-all focus:border-[#168BFF] focus:ring-2 focus:ring-[#087BEB]/20"
+                          className="h-11 w-full rounded-xl border border-[#353535] bg-[#101010] px-3 py-2 text-sm text-white outline-none transition-all focus:border-[#E6A800] focus:ring-2 focus:ring-[#FFC400]/20"
                         />
                       </div>
 
                       <div>
-                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">Phone</label>
+                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#A8A29E]">Phone</label>
                         <div className="flex">
-                          <div className="flex items-center justify-center rounded-l-xl border border-r-0 border-[#334155] bg-[#1B293D] px-3 text-sm font-semibold text-[#9CCBFF]">
+                          <div className="flex items-center justify-center rounded-l-xl border border-r-0 border-[#353535] bg-[#302820] px-3 text-sm font-semibold text-[#F5F0E7]">
                             +91
                           </div>
                           <input
@@ -4242,21 +4242,21 @@ const GymUsers: React.FC<GymUsersProps> = ({
                               setEditUser({ ...editUser, phone: limitedDigits });
                               console.log('Updated phone number:', limitedDigits);
                             }}
-                            className="h-11 w-full rounded-r-xl border border-[#334155] bg-[#0B1220] px-3 py-2 text-sm text-white outline-none transition-all focus:border-[#168BFF] focus:ring-2 focus:ring-[#087BEB]/20"
+                            className="h-11 w-full rounded-r-xl border border-[#353535] bg-[#101010] px-3 py-2 text-sm text-white outline-none transition-all focus:border-[#E6A800] focus:ring-2 focus:ring-[#FFC400]/20"
                             maxLength={10}
 
                           />
                         </div>
-                        <p className="mt-1.5 text-[11px] text-slate-500">Enter 10 digits (without +91 prefix)</p>
+                        <p className="mt-1.5 text-[11px] text-[#858585]">Enter 10 digits (without +91 prefix)</p>
                       </div>
 
                       <div>
-                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">Gender</label>
+                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#A8A29E]">Gender</label>
                         <select
                           name="gender"
                           value={editUser.gender || ''}
                           onChange={(e) => setEditUser({ ...editUser, gender: e.target.value })}
-                          className="h-11 w-full rounded-xl border border-[#334155] bg-[#0B1220] px-3 py-2 text-sm text-white outline-none transition-all focus:border-[#168BFF] focus:ring-2 focus:ring-[#087BEB]/20"
+                          className="h-11 w-full rounded-xl border border-[#353535] bg-[#101010] px-3 py-2 text-sm text-white outline-none transition-all focus:border-[#E6A800] focus:ring-2 focus:ring-[#FFC400]/20"
                           required
                         >
                           <option value="">Select Gender</option>
@@ -4268,28 +4268,28 @@ const GymUsers: React.FC<GymUsersProps> = ({
                       </div>
 
                       <div>
-                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">Date of Birth</label>
+                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#A8A29E]">Date of Birth</label>
                         <CustomCalendar
                           value={editUser.dob || ''}
                           onChange={(date) => setEditUser({ ...editUser, dob: date })}
                           placeholder="Select date of birth"
                         />
-                        <p className="mt-1.5 text-[11px] text-slate-500">Format: DD-MM-YYYY</p>
+                        <p className="mt-1.5 text-[11px] text-[#858585]">Format: DD-MM-YYYY</p>
                         {/* Debug info has been removed */}
                       </div>
 
                       <div>
-                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">Joined Date</label>
+                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#A8A29E]">Joined Date</label>
                         <CustomCalendar
                           value={editUser.joinDate || ''}
                           onChange={(date) => setEditUser({ ...editUser, joinDate: date })}
                           placeholder="Select joined date"
                         />
-                        <p className="mt-1.5 text-[11px] text-slate-500">Format: DD-MM-YYYY</p>
+                        <p className="mt-1.5 text-[11px] text-[#858585]">Format: DD-MM-YYYY</p>
                       </div>
 
                       <div>
-                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400">Status</label>
+                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#A8A29E]">Status</label>
                         <select
                           name="status"
                           value={editUser.status || ''}
@@ -4318,23 +4318,23 @@ const GymUsers: React.FC<GymUsersProps> = ({
                             setEditUser({ ...editUser, status: newStatus });
                             console.log('Status changed to:', newStatus);
                           }}
-                          className="h-11 w-full rounded-xl border border-[#334155] bg-[#0B1220] px-3 py-2 text-sm text-white outline-none transition-all focus:border-[#168BFF] focus:ring-2 focus:ring-[#087BEB]/20"
+                          className="h-11 w-full rounded-xl border border-[#353535] bg-[#101010] px-3 py-2 text-sm text-white outline-none transition-all focus:border-[#E6A800] focus:ring-2 focus:ring-[#FFC400]/20"
                         >
                           <option value="Active">Active</option>
                           <option value="InActive">InActive</option>
                         </select>
                         {/* Current status: */}
-                        <p className="mt-1.5 text-[11px] text-slate-500">Current status: {editUser.status || 'Not set'}</p>
+                        <p className="mt-1.5 text-[11px] text-[#858585]">Current status: {editUser.status || 'Not set'}</p>
                       </div>
 
                       {/* Trainer dropdown removed as requested */}
                     </div>
                   </div>
 
-                  <div className="sticky bottom-0 mt-7 flex flex-col-reverse gap-3 border-t border-white/[0.06] bg-[#0F1726] pt-5 sm:flex-row sm:justify-end">
+                  <div className="sticky bottom-0 mt-7 flex flex-col-reverse gap-3 border-t border-white/[0.06] bg-[#171411] pt-5 sm:flex-row sm:justify-end">
                     <button
                       onClick={() => setShowEditModal(false)}
-                                            className="w-full rounded-xl border border-[#334155] bg-[#111C2E] px-5 py-2.5 font-semibold text-slate-300 transition-all hover:border-[#087BEB]/60 hover:bg-[#17253B] hover:text-white sm:w-auto"
+                                            className="w-full rounded-xl border border-[#353535] bg-[#211C16] px-5 py-2.5 font-semibold text-[#D6D3D1] transition-all hover:border-[#FFC400]/60 hover:bg-[#302820] hover:text-white sm:w-auto"
                     >
                       Cancel
                     </button>
@@ -4343,8 +4343,8 @@ const GymUsers: React.FC<GymUsersProps> = ({
                       disabled={isSavingEdit}
                       className={`w-full sm:w-auto px-5 py-2.5 rounded-lg transition-all duration-200 flex items-center justify-center space-x-2 font-semibold shadow-lg
                     ${isSavingEdit
-                          ? 'bg-gradient-to-r from-[#087BEB]/60 to-[#FF6500]/60 text-white cursor-not-allowed opacity-70'
-                          : 'bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:brightness-110 hover:-translate-y-0.5 text-white shadow-[#087BEB]/10'}`}
+                          ? 'bg-gradient-to-r from-[#FFC400]/60 to-[#D5A64A]/60 text-white cursor-not-allowed opacity-70'
+                          : 'bg-gradient-to-r from-[#FFC400] to-[#D5A64A] hover:brightness-110 hover:-translate-y-0.5 text-white shadow-[#FFC400]/10'}`}
                     >
                       {isSavingEdit ? (
                         <>
@@ -4368,18 +4368,18 @@ const GymUsers: React.FC<GymUsersProps> = ({
           {showInvoiceModal && invoiceData && (
             <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-4">
               <div className="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-                <div className="p-6 border-b border-gray-300 flex justify-between items-center bg-gray-100">
+                <div className="p-6 border-b border-[#353535] flex justify-between items-center bg-[#101010]">
                   <div className="flex items-center space-x-3">
-                    <div className="bg-[#087BEB] p-2 rounded-full">
+                    <div className="bg-[#FFC400] p-2 rounded-full">
                       <svg className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                       </svg>
                     </div>
-                    <h2 className="text-2xl font-bold text-gray-800">Membership Invoice</h2>
+                    <h2 className="text-2xl font-bold text-[#F5F0E7]">Membership Invoice</h2>
                   </div>
                   <button
                     onClick={() => setShowInvoiceModal(false)}
-                    className="text-gray-600 hover:text-gray-800 text-2xl"
+                    className="text-[#B9AFA1] hover:text-[#F5F0E7] text-2xl"
                   >
                     <X />
                   </button>
@@ -4389,67 +4389,67 @@ const GymUsers: React.FC<GymUsersProps> = ({
                   {/* Invoice Header */}
                   <div className="flex justify-between items-start mb-10">
                     <div>
-                      <h1 className="text-3xl font-bold text-gray-800">Future Fitness</h1>
-                      <p className="text-gray-600 mt-1">Your Path to a Healthier Tomorrow</p>
-                      <p className="text-gray-600 mt-4">{invoiceData.branch} Branch</p>
+                      <h1 className="text-3xl font-bold text-[#F5F0E7]">Future Fitness</h1>
+                      <p className="text-[#B9AFA1] mt-1">Your Path to a Healthier Tomorrow</p>
+                      <p className="text-[#B9AFA1] mt-4">{invoiceData.branch} Branch</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xl font-semibold text-gray-800">INVOICE</p>
-                      <p className="text-gray-600 mt-1">#{invoiceData.invoiceNumber}</p>
-                      <p className="text-gray-600 mt-1">Date: {invoiceData.date}</p>
+                      <p className="text-xl font-semibold text-[#F5F0E7]">INVOICE</p>
+                      <p className="text-[#B9AFA1] mt-1">#{invoiceData.invoiceNumber}</p>
+                      <p className="text-[#B9AFA1] mt-1">Date: {invoiceData.date}</p>
                     </div>
                   </div>
 
                   {/* Member Information */}
-                  <div className="bg-gray-100 p-6 rounded-lg mb-8">
-                    <h3 className="text-lg font-semibold text-gray-800 mb-4">Member Information</h3>
+                  <div className="bg-[#101010] p-6 rounded-lg mb-8">
+                    <h3 className="text-lg font-semibold text-[#F5F0E7] mb-4">Member Information</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
                       <div>
-                        <p className="text-sm text-gray-500">Name</p>
-                        <p className="text-gray-800 font-medium">{invoiceData.memberName}</p>
+                        <p className="text-sm text-[#858585]">Name</p>
+                        <p className="text-[#F5F0E7] font-medium">{invoiceData.memberName}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-500">Email</p>
-                        <p className="text-gray-800">{invoiceData.email}</p>
+                        <p className="text-sm text-[#858585]">Email</p>
+                        <p className="text-[#F5F0E7]">{invoiceData.email}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-500">Phone</p>
-                        <p className="text-gray-800">{invoiceData.phone}</p>
+                        <p className="text-sm text-[#858585]">Phone</p>
+                        <p className="text-[#F5F0E7]">{invoiceData.phone}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-500">Gender</p>
-                        <p className="text-gray-800">{invoiceData.gender}</p>
+                        <p className="text-sm text-[#858585]">Gender</p>
+                        <p className="text-[#F5F0E7]">{invoiceData.gender}</p>
                       </div>
                     </div>
                   </div>
 
                   {/* Membership Details */}
                   <div className="mb-8">
-                    <h3 className="text-lg font-semibold text-gray-800 mb-4">Membership Details</h3>
-                    <div className="overflow-hidden border border-gray-200 rounded-lg">
+                    <h3 className="text-lg font-semibold text-[#F5F0E7] mb-4">Membership Details</h3>
+                    <div className="overflow-hidden border border-[#353535] rounded-lg">
                       <table className="min-w-full divide-y divide-gray-200">
-                        <thead className="bg-gray-100">
+                        <thead className="bg-[#101010]">
                           <tr>
-                            <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
-                            <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Details</th>
+                            <th className="px-6 py-4 text-left text-xs font-medium text-[#858585] uppercase tracking-wider">Description</th>
+                            <th className="px-6 py-4 text-left text-xs font-medium text-[#858585] uppercase tracking-wider">Details</th>
                           </tr>
                         </thead>
                         <tbody className="bg-white divide-y divide-gray-200">
                           <tr>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800">Membership Plan</td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{invoiceData.membershipPlan}</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-[#F5F0E7]">Membership Plan</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-[#B9AFA1]">{invoiceData.membershipPlan}</td>
                           </tr>
                           <tr>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800">Assigned Trainer</td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{invoiceData.trainer || 'N/A'}</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-[#F5F0E7]">Assigned Trainer</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-[#B9AFA1]">{invoiceData.trainer || 'N/A'}</td>
                           </tr>
                           <tr>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800">Start Date</td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{invoiceData.startDate}</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-[#F5F0E7]">Start Date</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-[#B9AFA1]">{invoiceData.startDate}</td>
                           </tr>
                           <tr>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-800">End Date</td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{invoiceData.endDate}</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-[#F5F0E7]">End Date</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-[#B9AFA1]">{invoiceData.endDate}</td>
                           </tr>
                         </tbody>
                       </table>
@@ -4458,23 +4458,23 @@ const GymUsers: React.FC<GymUsersProps> = ({
 
                   {/* Payment Information */}
                   <div className="mb-8">
-                    <h3 className="text-lg font-semibold text-gray-800 mb-4">Payment Information</h3>
-                    <div className="bg-gray-100 p-6 rounded-lg">
+                    <h3 className="text-lg font-semibold text-[#F5F0E7] mb-4">Payment Information</h3>
+                    <div className="bg-[#101010] p-6 rounded-lg">
                       <div className="flex justify-between mb-4">
-                        <span className="text-gray-600">Total Amount:</span>
-                        <span className="text-gray-800 font-semibold">₹{invoiceData.totalAmount.toLocaleString()}</span>
+                        <span className="text-[#B9AFA1]">Total Amount:</span>
+                        <span className="text-[#F5F0E7] font-semibold">₹{invoiceData.totalAmount.toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between mb-4">
-                        <span className="text-gray-600">Payment Method:</span>
-                        <span className="text-gray-800">{invoiceData.paymentMethod || 'N/A'}</span>
+                        <span className="text-[#B9AFA1]">Payment Method:</span>
+                        <span className="text-[#F5F0E7]">{invoiceData.paymentMethod || 'N/A'}</span>
                       </div>
                       <div className="flex justify-between mb-4">
-                        <span className="text-gray-600">Paid Amount:</span>
+                        <span className="text-[#B9AFA1]">Paid Amount:</span>
                         <span className="text-green-600 font-semibold">₹{invoiceData.paidAmount.toLocaleString()}</span>
                       </div>
                       {invoiceData.remainingAmount > 0 && (
-                        <div className="flex justify-between pt-4 border-t border-gray-300">
-                          <span className="text-gray-600 font-medium">Remaining Amount:</span>
+                        <div className="flex justify-between pt-4 border-t border-[#353535]">
+                          <span className="text-[#B9AFA1] font-medium">Remaining Amount:</span>
                           <span className="text-red-600 font-semibold">₹{invoiceData.remainingAmount.toLocaleString()}</span>
                         </div>
                       )}
@@ -4485,7 +4485,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                   <div className="mt-10 flex justify-end space-x-4">
                     <button
                       onClick={() => window.print()}
-                      className="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-lg transition-colors duration-200 font-medium flex items-center"
+                      className="px-6 py-3 bg-[#211C16] hover:bg-[#302820] text-[#F5F0E7] rounded-lg transition-colors duration-200 font-medium flex items-center"
                     >
                       <svg className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
@@ -4494,7 +4494,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                     </button>
                     <button
                       onClick={() => setShowInvoiceModal(false)}
-                      className="px-6 py-3 bg-[#087BEB] hover:bg-[#FF8A00] text-white rounded-lg transition-colors duration-200 font-medium"
+                      className="px-6 py-3 bg-[#FFC400] hover:bg-[#E6A800] text-white rounded-lg transition-colors duration-200 font-medium"
                     >
                       Close
                     </button>
@@ -4507,17 +4507,17 @@ const GymUsers: React.FC<GymUsersProps> = ({
           {/* Add Existing Member Modal */}
           {showAddExistingModal && (
             <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center p-2 md:p-4">
-              <div className="bg-[#151515] border border-[#087BEB] border-opacity-20 rounded-xl shadow-2xl max-w-3xl w-full max-h-[95vh] md:max-h-[90vh] overflow-y-auto">
-                <div className="p-4 md:p-6 border-b border-[#087BEB] border-opacity-20 flex justify-between items-center">
+              <div className="bg-[#151515] border border-[#FFC400] border-opacity-20 rounded-xl shadow-2xl max-w-3xl w-full max-h-[95vh] md:max-h-[90vh] overflow-y-auto">
+                <div className="p-4 md:p-6 border-b border-[#FFC400] border-opacity-20 flex justify-between items-center">
                   <div className="flex items-center space-x-2 md:space-x-3">
-                    <div className="bg-[#087BEB] bg-opacity-20 p-1.5 md:p-2 rounded-full">
-                      <Plus className="h-5 w-5 md:h-6 md:w-6 text-[#087BEB]" />
+                    <div className="bg-[#FFC400] bg-opacity-20 p-1.5 md:p-2 rounded-full">
+                      <Plus className="h-5 w-5 md:h-6 md:w-6 text-[#FFC400]" />
                     </div>
                     <h2 className="text-xl md:text-2xl font-bold text-white">Add Existing Member</h2>
                   </div>
                   <button
                     onClick={handleCloseExistingMemberModal}
-                    className="text-gray-400 hover:text-white text-xl md:text-2xl"
+                    className="text-[#A8A29E] hover:text-white text-xl md:text-2xl"
                   >
                     <X />
                   </button>
@@ -4531,13 +4531,13 @@ const GymUsers: React.FC<GymUsersProps> = ({
 
                       <div className="space-y-4">
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Full Name*</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Full Name*</label>
                           <input
                             type="text"
                             name="name"
                             value={existingMember.name}
                             onChange={handleExistingMemberInputChange}
-                            className="w-full bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]"
+                            className="w-full bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]"
                             placeholder="Enter member's full name"
                             required
                           />
@@ -4547,19 +4547,19 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         </div>
 
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Father Name</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Father Name</label>
                           <input
                             type="text"
                             name="fatherName"
                             value={existingMember.fatherName}
                             onChange={handleExistingMemberInputChange}
-                            className="w-full bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]"
+                            className="w-full bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]"
                             placeholder="Enter father's name (optional)"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Email</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Email</label>
                           <input
                             type="email"
                             name="email"
@@ -4589,7 +4589,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                 });
                               }
                             }}
-                            className={`w-full bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.email ? 'ring-1 ring-red-500' : 'focus:ring-[#087BEB]'
+                            className={`w-full bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.email ? 'ring-1 ring-red-500' : 'focus:ring-[#FFC400]'
                               } border-none`}
                             placeholder="Enter email address (optional)"
                           />
@@ -4599,9 +4599,9 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         </div>
 
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Phone</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Phone</label>
                           <div className="flex">
-                            <div className="flex items-center justify-center bg-gray-700 text-white px-3 rounded-l-lg">
+                            <div className="flex items-center justify-center bg-[#211C16] text-white px-3 rounded-l-lg">
                               +91
                             </div>
                             <input
@@ -4614,7 +4614,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                 const limitedDigits = digits.substring(0, 10);
                                 setExistingMember((prev: ExistingMemberType) => ({ ...prev, phone: limitedDigits }));
                               }}
-                              className="w-full bg-[#1B2430] text-white py-2 px-3 rounded-r-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]"
+                              className="w-full bg-[#211C16] text-white py-2 px-3 rounded-r-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]"
                               placeholder="10-digit mobile number"
                               maxLength={10}
                             />
@@ -4622,16 +4622,16 @@ const GymUsers: React.FC<GymUsersProps> = ({
                           {existingMemberErrors.phone && (
                             <p className="text-red-500 text-xs mt-1">{existingMemberErrors.phone}</p>
                           )}
-                          <p className="text-xs text-gray-500 mt-1">Enter 10 digits (without +91 prefix)</p>
+                          <p className="text-xs text-[#858585] mt-1">Enter 10 digits (without +91 prefix)</p>
                         </div>
 
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Gender*</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Gender*</label>
                           <select
                             name="gender"
                             value={existingMember.gender}
                             onChange={handleExistingMemberInputChange}
-                            className="w-full bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]"
+                            className="w-full bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]"
                             required
                           >
                             <option value="">Select Gender</option>
@@ -4645,7 +4645,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         </div>
 
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Date of Birth</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Date of Birth</label>
                           <CustomCalendar
                             value={existingMember.dob}
                             onChange={(date) => handleExistingMemberInputChange({ target: { name: 'dob', value: date } } as any)}
@@ -4663,12 +4663,12 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         {/* Branch - Only show when multiple branches available */}
                         {branches.length > 1 && (
                           <div>
-                            <label className="block text-gray-400 text-sm mb-1">Branch*</label>
+                            <label className="block text-[#A8A29E] text-sm mb-1">Branch*</label>
                             <select
                               name="branch"
                               value={existingMember.branch}
                               onChange={handleExistingMemberInputChange}
-                              className="w-full bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]"
+                              className="w-full bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]"
                               required
                             >
                               <option value="">Select Branch</option>
@@ -4680,14 +4680,14 @@ const GymUsers: React.FC<GymUsersProps> = ({
                               <p className="text-red-500 text-xs mt-1">{existingMemberErrors.branch}</p>
                             )}
                             {isLoadingBranches && (
-                              <p className="text-xs text-[#087BEB] mt-1">Loading branches...</p>
+                              <p className="text-xs text-[#FFC400] mt-1">Loading branches...</p>
                             )}
                           </div>
                         )}
 
                         <div>
                           <div className="flex justify-between items-center">
-                            <label className="block text-gray-400 text-sm mb-1">Membership Plan*</label>
+                            <label className="block text-[#A8A29E] text-sm mb-1">Membership Plan*</label>
                             {existingMember.membershipPrice > 0 && (
                               <span className="text-green-400 text-sm font-medium mb-1 bg-green-400 bg-opacity-10 px-2 py-0.5 rounded">
                                 ₹{existingMember.membershipPrice.toLocaleString()}
@@ -4698,7 +4698,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                             name="subscriptionId"
                             value={existingMember.subscriptionId || ''}
                             onChange={handleExistingMemberInputChange}
-                            className="w-full bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]"
+                            className="w-full bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]"
                             required
                             disabled={!existingMember.branch || isLoadingSubscriptions}
                           >
@@ -4713,10 +4713,10 @@ const GymUsers: React.FC<GymUsersProps> = ({
                             <p className="text-red-500 text-xs mt-1">{existingMemberErrors.subscriptionId}</p>
                           )}
                           {isLoadingSubscriptions && (
-                            <p className="text-xs text-[#087BEB] mt-1">Loading membership plans...</p>
+                            <p className="text-xs text-[#FFC400] mt-1">Loading membership plans...</p>
                           )}
                           {!existingMember.branch && (
-                            <p className="text-xs text-gray-500 mt-1">Select a branch to view available plans</p>
+                            <p className="text-xs text-[#858585] mt-1">Select a branch to view available plans</p>
                           )}
                         </div>
 
@@ -4725,7 +4725,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                           {/* Discount Field */}
                           <div>
                             <div className="flex justify-between items-center">
-                              <label className="block text-gray-400 text-sm mb-1">Discount (₹)</label>
+                              <label className="block text-[#A8A29E] text-sm mb-1">Discount (₹)</label>
                               {existingMember.membershipPrice > 0 && existingMember.discount && parseFloat(String(existingMember.discount)) > 0 && (
                                 <span className="text-yellow-400 text-xs font-medium mb-1 bg-yellow-400 bg-opacity-10 px-2 py-0.5 rounded">
                                   Final: ₹{(existingMember.membershipPrice - parseFloat(String(existingMember.discount))).toLocaleString()}
@@ -4741,14 +4741,14 @@ const GymUsers: React.FC<GymUsersProps> = ({
                               max={existingMember.membershipPrice || 999999}
                               step="0.01"
                               disabled={!existingMember.subscriptionId}
-                              className="w-full bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827] disabled:opacity-50 disabled:cursor-not-allowed"
+                              className="w-full bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411] disabled:opacity-50 disabled:cursor-not-allowed"
                               placeholder="0"
                             />
                             {existingMemberErrors.discount && (
                               <p className="text-red-500 text-xs mt-1">{existingMemberErrors.discount}</p>
                             )}
                             {existingMember.membershipPrice > 0 && (
-                              <p className="text-xs text-gray-500 mt-1">
+                              <p className="text-xs text-[#858585] mt-1">
                                 Max discount: ₹{existingMember.membershipPrice.toLocaleString()}
                               </p>
                             )}
@@ -4756,12 +4756,12 @@ const GymUsers: React.FC<GymUsersProps> = ({
 
                           {/* Trainer */}
                           <div>
-                            <label className="block text-gray-400 text-sm mb-1">Trainer (Optional)</label>
+                            <label className="block text-[#A8A29E] text-sm mb-1">Trainer (Optional)</label>
                             <select
                               name="trainer"
                               value={existingMember.trainerId || ''}
                               onChange={handleExistingMemberInputChange}
-                              className="w-full bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]"
+                              className="w-full bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]"
                               disabled={!existingMember.branch || isLoadingTrainers}
                             >
                               <option value="">No Trainer</option>
@@ -4770,19 +4770,19 @@ const GymUsers: React.FC<GymUsersProps> = ({
                               ))}
                             </select>
                             {isLoadingTrainers && (
-                              <p className="text-xs text-[#087BEB] mt-1">Loading trainers...</p>
+                              <p className="text-xs text-[#FFC400] mt-1">Loading trainers...</p>
                             )}
                           </div>
                         </div>
 
 
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Payment Method*</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Payment Method*</label>
                           <select
                             name="paymentMethod"
                             value={existingMember.paymentMethod}
                             onChange={handleExistingMemberInputChange}
-                            className="w-full bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]"
+                            className="w-full bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]"
                             required
                           >
                             <option value="Cash">Cash</option>
@@ -4797,14 +4797,14 @@ const GymUsers: React.FC<GymUsersProps> = ({
 
                         {/* Multiple Payment Methods Section */}
                         {existingMember.paymentMethod === 'Multiple' && (
-                          <div className="space-y-4 p-4 bg-[#111827] bg-opacity-20 border border-[#087BEB] border-opacity-30 rounded-lg p-4 transition-all hover:bg-opacity-30">
+                          <div className="space-y-4 p-4 bg-[#171411] bg-opacity-20 border border-[#FFC400] border-opacity-30 rounded-lg p-4 transition-all hover:bg-opacity-30">
                             <div className="flex items-center gap-2 mb-2">
-                              <span className="text-sm font-semibold text-[#087BEB] font-semibold uppercase tracking-wide">Payment Methods</span>
+                              <span className="text-sm font-semibold text-[#FFC400] font-semibold uppercase tracking-wide">Payment Methods</span>
                             </div>
 
                             {existingMember.paymentMethods.map((method, index) => (
-                              <div key={index} className="space-y-2 p-3 bg-[#1B2430] rounded-lg">
-                                <label className="block text-gray-400 text-xs mb-1">Method {index + 1}</label>
+                              <div key={index} className="space-y-2 p-3 bg-[#211C16] rounded-lg">
+                                <label className="block text-[#A8A29E] text-xs mb-1">Method {index + 1}</label>
                                 <select
                                   value={method.paymentMethod}
                                   onChange={(e) => {
@@ -4812,7 +4812,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                     updatedMethods[index].paymentMethod = e.target.value;
                                     setExistingMember({ ...existingMember, paymentMethods: updatedMethods });
                                   }}
-                                  className="w-full h-10 bg-[#111827] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-20"
+                                  className="w-full h-10 bg-[#171411] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-20"
                                 >
                                   <option value="">Select Method</option>
                                   <option value="Cash">Cash</option>
@@ -4821,7 +4821,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                 </select>
 
                                 <div>
-                                  <label className="block text-gray-400 text-xs mb-1">Amount</label>
+                                  <label className="block text-[#A8A29E] text-xs mb-1">Amount</label>
                                   <input
                                     type="number"
                                     value={method.amount}
@@ -4844,7 +4844,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                     }}
                                     min="0"
                                     step="0.01"
-                                    className="w-full h-10 bg-[#111827] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-20"
+                                    className="w-full h-10 bg-[#171411] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-20"
                                     placeholder="Enter amount"
                                   />
                                 </div>
@@ -4854,7 +4854,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                             {existingMember.membershipPrice > 0 && existingMember.paymentMethods.some(m => m.amount) && (
                               <div className="p-3 bg-purple-500/10 rounded-lg border border-purple-500/30">
                                 <div className="flex justify-between text-sm">
-                                  <span className="text-gray-400">Total Amount:</span>
+                                  <span className="text-[#A8A29E]">Total Amount:</span>
                                   <span className="text-green-400 font-semibold">
                                     ₹{existingMember.paymentMethods.reduce((sum, m) => sum + (parseFloat(m.amount) || 0), 0).toLocaleString()}
                                   </span>
@@ -4868,7 +4868,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         {existingMember.paymentMethod && existingMember.paymentMethod !== 'Multiple' && (
                           <div>
                             <div className="flex justify-between items-center">
-                              <label className="block text-gray-400 text-sm mb-1">Amount Received*</label>
+                              <label className="block text-[#A8A29E] text-sm mb-1">Amount Received*</label>
                               {existingMember.membershipPrice > 0 && (
                                 <span className="text-green-400 text-xs mb-1">
                                   Max: ₹{(existingMember.membershipPrice - (parseFloat(String(existingMember.discount)) || 0)).toLocaleString()}
@@ -4880,7 +4880,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                               name="amountReceived"
                               value={existingMember.amountReceived}
                               onChange={handleExistingMemberInputChange}
-                              className="w-full bg-[#1B2430] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#087BEB] border-opacity-30 bg-[#111827]"
+                              className="w-full bg-[#211C16] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#FFC400] border border-[#FFC400] border-opacity-30 bg-[#171411]"
                               placeholder="Enter amount received"
                               required
                               min="1"
@@ -4895,33 +4895,33 @@ const GymUsers: React.FC<GymUsersProps> = ({
                               <p className="text-red-500 text-xs mt-1">{existingMemberErrors.amountReceived}</p>
                             )}
                             {!existingMember.subscriptionId && (
-                              <p className="text-xs text-gray-500 mt-1">Select a membership plan first</p>
+                              <p className="text-xs text-[#858585] mt-1">Select a membership plan first</p>
                             )}
 
                             {/* Due Date Picker - Only show when there's a remaining amount */}
                             {existingMember.remainingAmount > 0 && (
                               <div className="mt-4">
-                                <label className="block text-gray-400 text-sm mb-1">Due Date</label>
+                                <label className="block text-[#A8A29E] text-sm mb-1">Due Date</label>
                                 <div className="relative" ref={datePickerRef}>
                                   <input
                                     type="text"
                                     value={existingMember.dueDate ? new Date(existingMember.dueDate).toLocaleDateString() : ''}
                                     readOnly
-                                    className="w-full px-5 py-4 pl-12 bg-[#111827] border-2 border-[#087BEB] border-opacity-20 hover:border-opacity-40 text-gray-200 font-medium rounded-xl focus:ring-2 focus:ring-[#087BEB] focus:border-[#087BEB] transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer"
+                                    className="w-full px-5 py-4 pl-12 bg-[#171411] border-2 border-[#FFC400] border-opacity-20 hover:border-opacity-40 text-gray-200 font-medium rounded-xl focus:ring-2 focus:ring-[#FFC400] focus:border-[#FFC400] transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer"
                                     placeholder="Select due date"
                                     onClick={() => setShowDatePicker(!showDatePicker)}
                                   />
                                   <div className="absolute left-4 top-0 h-full flex items-center pointer-events-none">
-                                    <Calendar className="h-5 w-5 text-[#087BEB]" />
+                                    <Calendar className="h-5 w-5 text-[#FFC400]" />
                                   </div>
 
                                   {/* Custom Calendar Dropdown */}
                                   {showDatePicker && (
-                                    <div className="absolute z-50 bottom-full mb-1 w-full bg-[#111827] rounded-lg shadow-lg border border-[#087BEB] border-opacity-20 p-3">
+                                    <div className="absolute z-50 bottom-full mb-1 w-full bg-[#171411] rounded-lg shadow-lg border border-[#FFC400] border-opacity-20 p-3">
                                       <div className="flex justify-between items-center mb-2">
                                         <button
                                           type="button"
-                                          className="text-gray-400 hover:text-white"
+                                          className="text-[#A8A29E] hover:text-white"
                                           onClick={() => {
                                             // Calculate previous month
                                             const currentDate = existingMember.dueDate ? new Date(existingMember.dueDate) : new Date();
@@ -4949,7 +4949,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                         </div>
                                         <button
                                           type="button"
-                                          className="text-gray-400 hover:text-white"
+                                          className="text-[#A8A29E] hover:text-white"
                                           onClick={() => {
                                             // Calculate next month
                                             const currentDate = existingMember.dueDate ? new Date(existingMember.dueDate) : new Date();
@@ -4975,7 +4975,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                       {/* Days of Week Header */}
                                       <div className="grid grid-cols-7 gap-1 mb-1">
                                         {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((day) => (
-                                          <div key={day} className="text-center text-xs text-gray-500 font-medium py-1">
+                                          <div key={day} className="text-center text-xs text-[#858585] font-medium py-1">
                                             {day}
                                           </div>
                                         ))}
@@ -4990,9 +4990,9 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                             disabled={day.disabled}
                                             className={`
                                         py-1 text-sm rounded-md
-                                        ${day.disabled ? 'text-gray-600 cursor-not-allowed' : 'text-white cursor-pointer hover:bg-[#353c45]'} 
-                                        ${day.isToday ? 'border border-[#087BEB] text-[#087BEB]' : ''} 
-                                        ${day.isSelected ? 'bg-[#087BEB] text-white' : ''}
+                                        ${day.disabled ? 'text-[#B9AFA1] cursor-not-allowed' : 'text-white cursor-pointer hover:bg-[#353535]'} 
+                                        ${day.isToday ? 'border border-[#FFC400] text-[#FFC400]' : ''} 
+                                        ${day.isSelected ? 'bg-[#FFC400] text-white' : ''}
                                       `}
                                             onClick={() => {
                                               if (!day.disabled) {
@@ -5020,7 +5020,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                       <div className="mt-2 flex justify-between">
                                         <button
                                           type="button"
-                                          className="text-sm text-[#087BEB] hover:text-white"
+                                          className="text-sm text-[#FFC400] hover:text-white"
                                           onClick={() => {
                                             const today = new Date();
                                             const year = today.getFullYear();
@@ -5039,7 +5039,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                                         </button>
                                         <button
                                           type="button"
-                                          className="text-sm text-gray-400 hover:text-white"
+                                          className="text-sm text-[#A8A29E] hover:text-white"
                                           onClick={() => setShowDatePicker(false)}
                                         >
                                           Close
@@ -5057,7 +5057,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         )}
 
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Payment Date*</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Payment Date*</label>
                           <CustomCalendar
                             value={existingMember.paymentDate}
                             onChange={(date) => handleExistingMemberInputChange({ target: { name: 'paymentDate', value: date } } as any)}
@@ -5069,7 +5069,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                         </div>
 
                         <div>
-                          <label className="block text-gray-400 text-sm mb-1">Starting At*</label>
+                          <label className="block text-[#A8A29E] text-sm mb-1">Starting At*</label>
                           <CustomCalendar
                             value={existingMember.joinedAt}
                             onChange={(date) => handleExistingMemberInputChange({ target: { name: 'joinedAt', value: date } } as any)}
@@ -5078,7 +5078,7 @@ const GymUsers: React.FC<GymUsersProps> = ({
                           {existingMemberErrors.joinedAt && (
                             <p className="text-red-500 text-xs mt-1">{existingMemberErrors.joinedAt}</p>
                           )}
-                          <p className="text-xs text-gray-500 mt-1">Plan expiry will be calculated from this date</p>
+                          <p className="text-xs text-[#858585] mt-1">Plan expiry will be calculated from this date</p>
                         </div>
 
 
@@ -5090,14 +5090,14 @@ const GymUsers: React.FC<GymUsersProps> = ({
                   <div className="mt-8 flex justify-end space-x-4">
                     <button
                       onClick={handleCloseExistingMemberModal}
-                                            className="px-5 py-2.5 bg-[#111827] text-gray-300 border border-[#334155] rounded-lg hover:border-[#087BEB] hover:text-white hover:bg-[#172235] transition-all duration-200 font-medium"
+                                            className="px-5 py-2.5 bg-[#171411] text-[#D6D3D1] border border-[#353535] rounded-lg hover:border-[#FFC400] hover:text-white hover:bg-[#211C16] transition-all duration-200 font-medium"
                     >
                       Cancel
                     </button>
                     <button
                       onClick={handleAddExistingMember}
                       disabled={isSavingExistingMember}
-                      className="px-5 py-2.5 bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:brightness-110 text-white rounded-lg font-semibold flex items-center shadow-lg shadow-[#087BEB]/10 transition-all duration-200"
+                      className="px-5 py-2.5 bg-gradient-to-r from-[#FFC400] to-[#D5A64A] hover:brightness-110 text-white rounded-lg font-semibold flex items-center shadow-lg shadow-[#FFC400]/10 transition-all duration-200"
                     >
                       {isSavingExistingMember ? (
                         <>

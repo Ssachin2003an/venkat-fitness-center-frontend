@@ -505,7 +505,7 @@ const AppSettings: React.FC = () => {
       {activeSection === 'general' && (
         <div className="flex flex-col sm:flex-row justify-end items-start sm:items-center space-y-4 sm:space-y-0">
           <button
-            className="bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:from-[#0665C5] hover:to-[#E85B00] active:brightness-95 text-[#071321] px-6 py-3.5 rounded-2xl font-semibold text-sm transition-all duration-200 inline-flex items-center justify-center gap-2 border border-white/10 shadow-[0_5px_18px_rgba(8,123,235,0.22)] hover:shadow-[0_7px_22px_rgba(255,101,0,0.24)] focus:outline-none focus:ring-2 focus:ring-[#087BEB]/50 focus:ring-offset-2 focus:ring-offset-[#080D18]"
+            className="bg-gradient-to-r from-[#D5A64A] to-[#D5A64A] hover:from-[#B88622] hover:to-[#B88622] active:brightness-95 text-[#171411] px-6 py-3.5 rounded-2xl font-semibold text-sm transition-all duration-200 inline-flex items-center justify-center gap-2 border border-white/10 shadow-[0_5px_18px_rgba(213,166,74,0.18)] hover:shadow-[0_7px_22px_rgba(213,166,74,0.20)] focus:outline-none focus:ring-2 focus:ring-[#D5A64A]/50 focus:ring-offset-2 focus:ring-offset-[#0D0B09]"
             onClick={async () => {
               if (activeSection === 'general' && gymData.id) {
                 // Validate email and phone number before saving
@@ -587,7 +587,7 @@ const AppSettings: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Sidebar */}
-        <div className="bg-[#111827] rounded-xl shadow-sm border border-[#087BEB]/35 p-4 shadow-[0_12px_35px_rgba(0,0,0,0.18)]">
+        <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 p-4 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-[0_12px_35px_rgba(0,0,0,0.18)]">
           <nav className="space-y-2">
             {sections.map((section) => {
               const Icon = section.icon;
@@ -596,11 +596,11 @@ const AppSettings: React.FC = () => {
                   key={section.id}
                   onClick={() => setActiveSection(section.id)}
                   className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors duration-200 ${activeSection === section.id
-                    ? 'bg-[#087BEB]/15 text-[#35A0FF] font-semibold ring-1 ring-[#087BEB]/35 shadow-[inset_3px_0_0_#087BEB]'
-                    : 'text-gray-300 hover:bg-[#087BEB]/10 hover:text-[#35A0FF]'
+                    ? 'bg-[#D5A64A]/15 text-[#E7C477] font-semibold ring-1 ring-[#D5A64A]/35 shadow-[inset_3px_0_0_#D5A64A]'
+                    : 'text-gray-300 hover:bg-[#D5A64A]/10 hover:text-[#E7C477]'
                     }`}
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#168BFF] via-[#6C9FC5] to-[#FF6500] text-[#071321] shadow-md shadow-black/20"><Icon className="h-4 w-4" /></span>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#E7C477] via-[#B9AFA1] to-[#D5A64A] text-[#171411] shadow-md shadow-black/20"><Icon className="h-4 w-4" /></span>
                   <span className="text-sm">{section.label}</span>
                 </button>
               );
@@ -609,7 +609,7 @@ const AppSettings: React.FC = () => {
         </div>
 
         {/* Main Content */}
-        <div className="lg:col-span-3 relative overflow-hidden rounded-xl border border-[#FF6500]/45 border-t-2 border-t-[#FF6500] bg-[linear-gradient(145deg,#26180F_0%,#191715_48%,#111827_100%)] p-6 shadow-[0_12px_35px_rgba(0,0,0,0.22)]">
+        <div className="lg:col-span-3 relative overflow-hidden bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 p-6 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-[0_12px_35px_rgba(0,0,0,0.22)]">
           {activeSection === 'general' && (
             <div className="space-y-6">
               <div className="flex justify-between items-center">
@@ -621,13 +621,13 @@ const AppSettings: React.FC = () => {
                 (!gymData.phoneNumber || gymData.phoneNumber === '') ? (
                 <div className="flex flex-col items-center justify-center py-10">
                   <div className="text-center mb-6">
-                    <Building className="h-16 w-16 text-[#087BEB] mx-auto mb-4" />
+                    <Building className="h-16 w-16 text-[#D5A64A] mx-auto mb-4" />
                     <h4 className="text-xl font-semibold text-white mb-2">No Gym Created Yet</h4>
                     <p className="text-gray-400">Get started by creating your gym to manage memberships and trainers.</p>
                   </div>
                   <div className="flex items-center space-x-3">
                     <button
-                      className="bg-[#087BEB] hover:bg-[#0665C5] text-white shadow-lg shadow-[#087BEB]/15 px-8 py-4 rounded-lg font-medium transition-colors duration-200 flex items-center space-x-2"
+                      className="bg-[#D5A64A] hover:bg-[#B88622] text-[#171411] shadow-lg shadow-[#D5A64A]/15 px-8 py-4 rounded-lg font-medium transition-colors duration-200 flex items-center space-x-2"
                       onClick={() => {
                         setNewGym({ name: '', phoneNumber: '', email: '' }); // Reset form
                         setShowCreateGymModal(true); // Show modal
@@ -660,7 +660,7 @@ const AppSettings: React.FC = () => {
                       value={gymData.name || ''}
                       onChange={(e) => setGymData({ ...gymData, name: e.target.value })}
                       disabled={isLoadingGymData}
-                      className="w-full px-4 py-3 bg-[#080D18] border border-[#26364D] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#087BEB]/60 focus:border-[#087BEB] placeholder:text-gray-500 transition-colors"
+                      className="w-full px-4 py-3 bg-[#0D0B09] border border-[#353535] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#D5A64A]/60 focus:border-[#D5A64A] placeholder:text-gray-500 transition-colors"
                     />
                   </div>
                   <div>
@@ -683,7 +683,7 @@ const AppSettings: React.FC = () => {
                         }
                       }}
                       disabled={isLoadingGymData}
-                      className={`w-full px-4 py-3 bg-[#0f0f0f] border ${validationErrors.email ? 'border-red-500' : 'border-[#087BEB] border-opacity-30'} text-gray-200 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent`}
+                      className={`w-full px-4 py-3 bg-[#101010] border ${validationErrors.email ? 'border-red-500' : 'border-[#D5A64A] border-opacity-30'} text-gray-200 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent`}
                     />
                     {validationErrors.email && (
                       <p className="mt-1 text-sm text-red-500">{validationErrors.email}</p>
@@ -724,7 +724,7 @@ const AppSettings: React.FC = () => {
                         }
                       }}
                       disabled={isLoadingGymData}
-                      className={`w-full px-4 py-3 bg-[#0f0f0f] border ${validationErrors.phoneNumber ? 'border-red-500' : 'border-[#087BEB] border-opacity-30'} text-gray-200 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent`}
+                      className={`w-full px-4 py-3 bg-[#101010] border ${validationErrors.phoneNumber ? 'border-red-500' : 'border-[#D5A64A] border-opacity-30'} text-gray-200 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent`}
                       placeholder="Enter exactly 10 digits"
                     />
                     {validationErrors.phoneNumber && (
@@ -745,8 +745,8 @@ const AppSettings: React.FC = () => {
                   <h3 className="text-2xl font-bold text-white">User Permissions</h3>
                   <p className="text-gray-400 mt-2">Manage user access and permissions across modules</p>
                 </div>
-                <div className="bg-[#087BEB]/10 p-3 rounded-xl">
-                  <Shield className="h-6 w-6 text-[#087BEB]" />
+                <div className="bg-[#D5A64A]/10 p-3 rounded-xl">
+                  <Shield className="h-6 w-6 text-[#D5A64A]" />
                 </div>
               </div>
 
@@ -758,7 +758,7 @@ const AppSettings: React.FC = () => {
                 />
               ) : (
               /* User Search and Selection */
-              <div className="border border-[#FF6500]/35 rounded-2xl p-6 shadow-lg shadow-black/10 bg-[linear-gradient(145deg,#26180F_0%,#191715_48%,#111827_100%)]">
+              <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 p-6 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-lg shadow-black/10">
                 {/* Search Bar */}
                 <div className="relative mb-6">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -769,16 +769,16 @@ const AppSettings: React.FC = () => {
                     placeholder="Search users by name, email, or ID..."
                     value={userSearchTerm}
                     onChange={(e) => setUserSearchTerm(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 bg-[#080D18] border border-[#26364D] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#087BEB]/60 focus:border-[#087BEB] placeholder:text-gray-500 transition-colors"
+                    className="w-full pl-10 pr-4 py-3 bg-[#0D0B09] border border-[#353535] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#D5A64A]/60 focus:border-[#D5A64A] placeholder:text-gray-500 transition-colors"
                   />
                 </div>
 
                 {/* Search Results - Always show when searching */}
                 {userSearchTerm.trim() && (
-                  <div className="bg-[#080D18] border border-[#FF6500]/30 rounded-xl p-4 mb-6 max-h-60 overflow-y-auto">
+                  <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-4 mb-6 max-h-60 overflow-y-auto">
                     {isLoadingUsers ? (
                       <div className="text-center py-4">
-                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#087BEB] mx-auto mb-2"></div>
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#D5A64A] mx-auto mb-2"></div>
                         <p className="text-gray-400">Loading users...</p>
                       </div>
                     ) : filteredUsers.length > 0 ? (
@@ -791,9 +791,9 @@ const AppSettings: React.FC = () => {
                               setUserSearchTerm(''); // Clear search when user is selected
                               fetchUserPermissions(user.id); // Fetch permissions for the selected user
                             }}
-                            className="flex items-center space-x-3 p-3 hover:bg-[#087BEB] hover:bg-opacity-10 rounded-lg cursor-pointer transition-colors"
+                            className="flex items-center space-x-3 p-3 hover:bg-[#D5A64A] hover:bg-opacity-10 rounded-lg cursor-pointer transition-colors"
                           >
-                            <div className="w-10 h-10 bg-[#087BEB] rounded-full flex items-center justify-center">
+                            <div className="w-10 h-10 bg-[#D5A64A] rounded-full flex items-center justify-center text-[#171411]">
                               <span className="text-white font-medium text-sm">
                                 {user.name.charAt(0).toUpperCase()}
                               </span>
@@ -801,7 +801,7 @@ const AppSettings: React.FC = () => {
                             <div>
                               <div className="text-white font-medium">{user.name}</div>
                               <div className="text-gray-400 text-sm">{user.email}</div>
-                              <div className="text-[#087BEB] text-xs">{user.role}</div>
+                              <div className="text-[#D5A64A] text-xs">{user.role}</div>
                             </div>
                           </div>
                         ))}
@@ -835,7 +835,7 @@ const AppSettings: React.FC = () => {
                   /* User Selected State */
                   <div className="space-y-6">
                     {/* Selected User Info */}
-                    <div className="bg-[#111B2B] border border-[#FF6500]/35 rounded-xl p-6 shadow-lg shadow-black/10">
+                    <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-6 shadow-lg shadow-black/10">
                       <div className="flex items-center justify-between">
                         <h4 className="text-lg font-semibold text-white mb-4">Selected User</h4>
                         <button
@@ -846,7 +846,7 @@ const AppSettings: React.FC = () => {
                         </button>
                       </div>
                       <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-[#087BEB] rounded-full flex items-center justify-center">
+                        <div className="w-12 h-12 bg-[#D5A64A] rounded-full flex items-center justify-center text-[#171411]">
                           <span className="text-white font-medium">
                             {selectedUser.name.charAt(0).toUpperCase()}
                           </span>
@@ -854,7 +854,7 @@ const AppSettings: React.FC = () => {
                         <div>
                           <div className="text-lg font-medium text-white">{selectedUser.name}</div>
                           <div className="text-gray-400">{selectedUser.email}</div>
-                          <div className="inline-block bg-[#087BEB] text-white text-xs px-2 py-1 rounded mt-1">
+                          <div className="inline-block bg-[#D5A64A] text-white text-xs px-2 py-1 rounded mt-1">
                             {selectedUser.role}
                           </div>
                         </div>
@@ -862,54 +862,54 @@ const AppSettings: React.FC = () => {
                     </div>
 
                     {/* Module Permissions */}
-                    <div className="bg-[#111B2B] border border-[#FF6500]/35 rounded-xl p-6 shadow-lg shadow-black/10">
+                    <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-6 shadow-lg shadow-black/10">
                       <div className="mb-6">
                         <h4 className="text-lg font-semibold text-white mb-2">Module Permissions</h4>
                         <p className="text-gray-400 text-sm">Configure access levels for each module</p>
                       </div>
 
                       {/* Permissions Table */}
-                      <div className="bg-[#080D18] border border-[#087BEB]/25 rounded-xl overflow-hidden">
+                      <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] overflow-hidden">
                         {/* Table Header */}
-                        <div className="grid grid-cols-5 bg-[#142238] border-b border-[#087BEB]/30">
+                        <div className="grid grid-cols-5 bg-[#24201B] border-b border-[#D5A64A]/30">
                           <div className="px-6 py-4">
-                            <span className="text-sm font-semibold text-[#087BEB] uppercase tracking-wider">Module Name</span>
+                            <span className="text-sm font-semibold text-[#D5A64A] uppercase tracking-wider">Module Name</span>
                           </div>
                           <div className="px-6 py-4 text-center">
-                            <span className="text-sm font-semibold text-[#087BEB] uppercase tracking-wider">Full Access</span>
+                            <span className="text-sm font-semibold text-[#D5A64A] uppercase tracking-wider">Full Access</span>
                           </div>
                           <div className="px-6 py-4 text-center">
-                            <span className="text-sm font-semibold text-[#087BEB] uppercase tracking-wider">Branch Wise</span>
+                            <span className="text-sm font-semibold text-[#D5A64A] uppercase tracking-wider">Branch Wise</span>
                           </div>
                           <div className="px-6 py-4 text-center">
-                            <span className="text-sm font-semibold text-[#087BEB] uppercase tracking-wider">Create</span>
+                            <span className="text-sm font-semibold text-[#D5A64A] uppercase tracking-wider">Create</span>
                           </div>
                           <div className="px-6 py-4 text-center">
-                            <span className="text-sm font-semibold text-[#087BEB] uppercase tracking-wider">Update</span>
+                            <span className="text-sm font-semibold text-[#D5A64A] uppercase tracking-wider">Update</span>
                           </div>
                         </div>
 
                         {/* Table Body */}
                         {isLoadingUserPermissions ? (
-                          <div className="bg-[#0f0f0f] px-6 py-12">
+                          <div className="bg-[#101010] px-6 py-12">
                             <div className="text-center">
-                              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#087BEB] mx-auto mb-4"></div>
+                              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#D5A64A] mx-auto mb-4"></div>
                               <p className="text-gray-400">Loading user permissions...</p>
                             </div>
                           </div>
                         ) : permissionModules.length === 0 ? (
-                          <div className="bg-[#0f0f0f] px-6 py-12">
+                          <div className="bg-[#101010] px-6 py-12">
                             <div className="text-center">
-                              <div className="w-16 h-16 bg-[#111827] rounded-full flex items-center justify-center mx-auto mb-4">
-                                <Shield className="h-8 w-8 text-[#087BEB] text-opacity-50" />
+                              <div className="w-16 h-16 bg-[#171411] rounded-full flex items-center justify-center mx-auto mb-4">
+                                <Shield className="h-8 w-8 text-[#D5A64A] text-opacity-50" />
                               </div>
                               <p className="text-gray-400">Select a user to view their module permissions</p>
                             </div>
                           </div>
                         ) : (
-                          <div className="divide-y divide-[#26364D]">
+                          <div className="divide-y divide-[#353535]">
                             {permissionModules.map((module, index) => (
-                              <div key={module.id} className={`grid grid-cols-5 px-6 py-5 hover:bg-[#087BEB] hover:bg-opacity-5 transition-colors duration-200 ${index % 2 === 0 ? 'bg-[#101B2B] border-l-2 border-l-[#087BEB]' : 'bg-[#171A20] border-l-2 border-l-[#FF6500]'}`}>
+                              <div key={module.id} className={`grid grid-cols-5 px-6 py-5 hover:bg-[#D5A64A] hover:bg-opacity-5 transition-colors duration-200 ${index % 2 === 0 ? 'bg-[#181818] border-l-2 border-l-[#D5A64A]' : 'bg-[#181818] border-l-2 border-l-[#D5A64A]'}`}>
                                 <div className="flex items-center">
                                   <div>
                                     <div className="text-white font-medium text-sm">{module.name}</div>
@@ -922,8 +922,8 @@ const AppSettings: React.FC = () => {
                                   <button
                                     onClick={() => toggleModulePermission(module.id, 'fullBranchAccess')}
                                     className={`relative inline-flex h-6 w-12 items-center rounded-full transition-all duration-200 focus:outline-none ${module.permissions.fullBranchAccess
-                                      ? 'bg-[#087BEB]'
-                                      : 'bg-[#111827] border border-[#087BEB] border-opacity-30'
+                                      ? 'bg-[#D5A64A]'
+                                      : 'bg-[#171411] border border-[#D5A64A] border-opacity-30'
                                       }`}
                                   >
                                     <span
@@ -938,8 +938,8 @@ const AppSettings: React.FC = () => {
                                   <button
                                     onClick={() => toggleModulePermission(module.id, 'branchWiseAccess')}
                                     className={`relative inline-flex h-6 w-12 items-center rounded-full transition-all duration-200 focus:outline-none ${module.permissions.branchWiseAccess
-                                      ? 'bg-[#087BEB]'
-                                      : 'bg-[#111827] border border-[#087BEB] border-opacity-30'
+                                      ? 'bg-[#D5A64A]'
+                                      : 'bg-[#171411] border border-[#D5A64A] border-opacity-30'
                                       }`}
                                   >
                                     <span
@@ -954,8 +954,8 @@ const AppSettings: React.FC = () => {
                                   <button
                                     onClick={() => toggleModulePermission(module.id, 'writeAccess')}
                                     className={`relative inline-flex h-6 w-12 items-center rounded-full transition-all duration-200 focus:outline-none ${module.permissions.writeAccess
-                                      ? 'bg-[#087BEB]'
-                                      : 'bg-[#111827] border border-[#087BEB] border-opacity-30'
+                                      ? 'bg-[#D5A64A]'
+                                      : 'bg-[#171411] border border-[#D5A64A] border-opacity-30'
                                       }`}
                                   >
                                     <span
@@ -970,8 +970,8 @@ const AppSettings: React.FC = () => {
                                   <button
                                     onClick={() => toggleModulePermission(module.id, 'updateAccess')}
                                     className={`relative inline-flex h-6 w-12 items-center rounded-full transition-all duration-200 focus:outline-none ${module.permissions.updateAccess
-                                      ? 'bg-[#087BEB]'
-                                      : 'bg-[#111827] border border-[#087BEB] border-opacity-30'
+                                      ? 'bg-[#D5A64A]'
+                                      : 'bg-[#171411] border border-[#D5A64A] border-opacity-30'
                                       }`}
                                   >
                                     <span
@@ -994,7 +994,7 @@ const AppSettings: React.FC = () => {
                             disabled={isSavingPermissions}
                             className={`px-6 py-2 rounded-lg font-medium transition-all duration-200 flex items-center space-x-2 ${isSavingPermissions
                                 ? 'bg-gray-600 text-gray-400 cursor-not-allowed'
-                                : 'bg-[#087BEB] hover:bg-[#0665C5] text-white shadow-lg shadow-[#087BEB]/15'
+                                : 'bg-[#D5A64A] hover:bg-[#B88622] text-[#171411] shadow-lg shadow-[#D5A64A]/15'
                               }`}
                           >
                             {isSavingPermissions ? (
@@ -1024,11 +1024,11 @@ const AppSettings: React.FC = () => {
               <h3 className="text-xl font-semibold text-gray-100">Payment Gateway Settings</h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="border border-[#087BEB]/40 bg-[#111B2B] rounded-xl p-6 shadow-lg shadow-black/10">
+                <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-6 shadow-lg shadow-black/10">
                   <div className="flex items-center justify-between mb-4">
                     <h4 className="text-lg font-semibold text-white">Razorpay</h4>
                     <div className="flex items-center">
-                      <input type="checkbox" className="rounded border-[#087BEB] border-opacity-30 bg-[#0f0f0f] text-[#087BEB] focus:ring-[#087BEB]" defaultChecked />
+                      <input type="checkbox" className="rounded border-[#D5A64A] border-opacity-30 bg-[#101010] text-[#D5A64A] focus:ring-[#D5A64A]" defaultChecked />
                       <span className="ml-2 text-sm text-gray-400">Enabled</span>
                     </div>
                   </div>
@@ -1038,7 +1038,7 @@ const AppSettings: React.FC = () => {
                       <input
                         type="password"
                         placeholder="Enter Razorpay API Key"
-                        className="w-full px-4 py-3 bg-[#080D18] border border-[#26364D] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#087BEB]/60 focus:border-[#087BEB] placeholder:text-gray-500 transition-colors"
+                        className="w-full px-4 py-3 bg-[#0D0B09] border border-[#353535] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#D5A64A]/60 focus:border-[#D5A64A] placeholder:text-gray-500 transition-colors"
                       />
                     </div>
                     <div>
@@ -1046,17 +1046,17 @@ const AppSettings: React.FC = () => {
                       <input
                         type="password"
                         placeholder="Enter Razorpay Secret Key"
-                        className="w-full px-4 py-3 bg-[#080D18] border border-[#26364D] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#087BEB]/60 focus:border-[#087BEB] placeholder:text-gray-500 transition-colors"
+                        className="w-full px-4 py-3 bg-[#0D0B09] border border-[#353535] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#D5A64A]/60 focus:border-[#D5A64A] placeholder:text-gray-500 transition-colors"
                       />
                     </div>
                   </div>
                 </div>
 
-                <div className="border border-[#FF6500]/40 bg-[#171A20] rounded-xl p-6 shadow-lg shadow-black/10">
+                <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-6 shadow-lg shadow-black/10">
                   <div className="flex items-center justify-between mb-4">
                     <h4 className="text-lg font-semibold text-white">Stripe</h4>
                     <div className="flex items-center">
-                      <input type="checkbox" className="rounded border-[#087BEB] border-opacity-30 bg-[#0f0f0f] text-[#087BEB] focus:ring-[#087BEB]" />
+                      <input type="checkbox" className="rounded border-[#D5A64A] border-opacity-30 bg-[#101010] text-[#D5A64A] focus:ring-[#D5A64A]" />
                       <span className="ml-2 text-sm text-gray-400">Disabled</span>
                     </div>
                   </div>
@@ -1066,7 +1066,7 @@ const AppSettings: React.FC = () => {
                       <input
                         type="text"
                         placeholder="Enter Stripe Publishable Key"
-                        className="w-full px-4 py-3 bg-[#080D18] border border-[#26364D] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#087BEB]/60 focus:border-[#087BEB] placeholder:text-gray-500 transition-colors"
+                        className="w-full px-4 py-3 bg-[#0D0B09] border border-[#353535] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#D5A64A]/60 focus:border-[#D5A64A] placeholder:text-gray-500 transition-colors"
                       />
                     </div>
                     <div>
@@ -1074,19 +1074,19 @@ const AppSettings: React.FC = () => {
                       <input
                         type="password"
                         placeholder="Enter Stripe Secret Key"
-                        className="w-full px-4 py-3 bg-[#080D18] border border-[#26364D] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#087BEB]/60 focus:border-[#087BEB] placeholder:text-gray-500 transition-colors"
+                        className="w-full px-4 py-3 bg-[#0D0B09] border border-[#353535] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#D5A64A]/60 focus:border-[#D5A64A] placeholder:text-gray-500 transition-colors"
                       />
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="border border-[#087BEB]/35 bg-[#111B2B] rounded-xl p-6">
+              <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-6">
                 <h4 className="text-lg font-semibold text-gray-100 mb-4">Payment Settings</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium text-gray-300 mb-2">Default Currency</label>
-                    <select className="w-full px-4 py-3 bg-[#080D18] border border-[#26364D] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#087BEB]/60 focus:border-[#087BEB] placeholder:text-gray-500 transition-colors">
+                    <select className="w-full px-4 py-3 bg-[#0D0B09] border border-[#353535] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#D5A64A]/60 focus:border-[#D5A64A] placeholder:text-gray-500 transition-colors">
                       <option>INR (₹)</option>
                       <option>USD ($)</option>
                       <option>EUR (€)</option>
@@ -1097,7 +1097,7 @@ const AppSettings: React.FC = () => {
                     <input
                       type="number"
                       defaultValue="100"
-                      className="w-full px-4 py-3 bg-[#080D18] border border-[#26364D] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#087BEB]/60 focus:border-[#087BEB] placeholder:text-gray-500 transition-colors"
+                      className="w-full px-4 py-3 bg-[#0D0B09] border border-[#353535] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#D5A64A]/60 focus:border-[#D5A64A] placeholder:text-gray-500 transition-colors"
                     />
                   </div>
                 </div>
@@ -1109,7 +1109,7 @@ const AppSettings: React.FC = () => {
             <div className="space-y-6">
               <h3 className="text-xl font-semibold text-gray-100">Multi-Branch Management</h3>
 
-              <div className="border border-[#FF6500]/35 rounded-xl p-6 mb-6 shadow-lg shadow-black/10 bg-[linear-gradient(145deg,#26180F_0%,#191715_48%,#111827_100%)]">
+              <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-6 mb-6 shadow-lg shadow-black/10">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h4 className="text-lg font-semibold text-gray-100">Current Branches</h4>
@@ -1154,8 +1154,8 @@ const AppSettings: React.FC = () => {
                       }}
                       disabled={isRefreshingBranches}
                       className={`px-3 py-2 rounded-lg transition-colors duration-200 flex items-center space-x-1 ${isRefreshingBranches
-                        ? 'bg-gray-700 text-gray-400 cursor-not-allowed'
-                        : 'bg-gray-600 hover:bg-gray-500 text-white'
+                        ? 'bg-[#24201B] text-gray-400 cursor-not-allowed'
+                        : 'bg-[#302820] hover:bg-[#40372E] text-[#F5F0E7] border border-[#D5A64A]/25'
                         }`}
                       title="Refresh branch list">
                       <RefreshCw size={16} className={isRefreshingBranches ? 'animate-spin' : ''} />
@@ -1168,7 +1168,7 @@ const AppSettings: React.FC = () => {
                         setNewBranch({ name: '', address: '', active: true, openingTime: '', closingTime: '' });
                         setShowAddBranchForm(true);
                       }}
-                      className="bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:from-[#0665C5] hover:to-[#E85B00] active:brightness-95 text-[#071321] px-6 py-3.5 rounded-2xl font-semibold text-sm transition-all duration-200 inline-flex items-center justify-center gap-2 border border-white/10 shadow-[0_5px_18px_rgba(8,123,235,0.22)] hover:shadow-[0_7px_22px_rgba(255,101,0,0.24)] focus:outline-none focus:ring-2 focus:ring-[#087BEB]/50 focus:ring-offset-2 focus:ring-offset-[#080D18]">
+                      className="bg-gradient-to-r from-[#D5A64A] to-[#D5A64A] hover:from-[#B88622] hover:to-[#B88622] active:brightness-95 text-[#171411] px-6 py-3.5 rounded-2xl font-semibold text-sm transition-all duration-200 inline-flex items-center justify-center gap-2 border border-white/10 shadow-[0_5px_18px_rgba(213,166,74,0.18)] hover:shadow-[0_7px_22px_rgba(213,166,74,0.20)] focus:outline-none focus:ring-2 focus:ring-[#D5A64A]/50 focus:ring-offset-2 focus:ring-offset-[#0D0B09]">
                       Add Branch
                     </button>
                   </div>
@@ -1186,7 +1186,7 @@ const AppSettings: React.FC = () => {
                         type="text"
                         value={newBranch.name}
                         onChange={(e) => setNewBranch({ ...newBranch, name: e.target.value })}
-                        className={`w-full px-4 py-3 bg-[#0f0f0f] border ${!newBranch.name && 'border-red-500'} ${!newBranch.name ? '' : 'border-[#087BEB] border-opacity-30'} text-gray-200 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent`}
+                        className={`w-full px-4 py-3 bg-[#101010] border ${!newBranch.name && 'border-red-500'} ${!newBranch.name ? '' : 'border-[#D5A64A] border-opacity-30'} text-gray-200 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent`}
                         placeholder="Enter branch name"
                         required
                       />
@@ -1198,7 +1198,7 @@ const AppSettings: React.FC = () => {
                         type="text"
                         value={newBranch.address}
                         onChange={(e) => setNewBranch({ ...newBranch, address: e.target.value })}
-                        className={`w-full px-4 py-3 bg-[#0f0f0f] border ${!newBranch.address && 'border-red-500'} ${!newBranch.address ? '' : 'border-[#087BEB] border-opacity-30'} text-gray-200 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent`}
+                        className={`w-full px-4 py-3 bg-[#101010] border ${!newBranch.address && 'border-red-500'} ${!newBranch.address ? '' : 'border-[#D5A64A] border-opacity-30'} text-gray-200 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent`}
                         placeholder="Enter branch address"
                         required
                       />
@@ -1210,7 +1210,7 @@ const AppSettings: React.FC = () => {
                         type="time"
                         value={newBranch.openingTime}
                         onChange={(e) => setNewBranch({ ...newBranch, openingTime: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#080D18] border border-[#26364D] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#087BEB]/60 focus:border-[#087BEB] placeholder:text-gray-500 transition-colors [color-scheme:dark]"
+                        className="w-full px-4 py-3 bg-[#0D0B09] border border-[#353535] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#D5A64A]/60 focus:border-[#D5A64A] placeholder:text-gray-500 transition-colors [color-scheme:dark]"
                       />
                     </div>
                     <div>
@@ -1219,7 +1219,7 @@ const AppSettings: React.FC = () => {
                         type="time"
                         value={newBranch.closingTime}
                         onChange={(e) => setNewBranch({ ...newBranch, closingTime: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#080D18] border border-[#26364D] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#087BEB]/60 focus:border-[#087BEB] placeholder:text-gray-500 transition-colors [color-scheme:dark]"
+                        className="w-full px-4 py-3 bg-[#0D0B09] border border-[#353535] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#D5A64A]/60 focus:border-[#D5A64A] placeholder:text-gray-500 transition-colors [color-scheme:dark]"
                       />
                     </div>
                     <div>
@@ -1228,7 +1228,7 @@ const AppSettings: React.FC = () => {
                           type="checkbox"
                           checked={newBranch.active}
                           onChange={(e) => setNewBranch({ ...newBranch, active: e.target.checked })}
-                          className="rounded border-[#087BEB] border-opacity-30 bg-[#0f0f0f] text-[#087BEB] focus:ring-[#087BEB]"
+                          className="rounded border-[#D5A64A] border-opacity-30 bg-[#101010] text-[#D5A64A] focus:ring-[#D5A64A]"
                         />
                         <span className="text-sm font-medium text-gray-300">Branch Active</span>
                       </label>
@@ -1310,7 +1310,7 @@ const AppSettings: React.FC = () => {
                             }
                           }
                         }}
-                        className="bg-gradient-to-r from-[#087BEB] to-[#FF6500] hover:from-[#0665C5] hover:to-[#E85B00] active:brightness-95 text-[#071321] px-6 py-3.5 rounded-2xl font-semibold text-sm transition-all duration-200 inline-flex items-center justify-center gap-2 border border-white/10 shadow-[0_5px_18px_rgba(8,123,235,0.22)] hover:shadow-[0_7px_22px_rgba(255,101,0,0.24)] focus:outline-none focus:ring-2 focus:ring-[#087BEB]/50 focus:ring-offset-2 focus:ring-offset-[#080D18]">
+                        className="bg-gradient-to-r from-[#D5A64A] to-[#D5A64A] hover:from-[#B88622] hover:to-[#B88622] active:brightness-95 text-[#171411] px-6 py-3.5 rounded-2xl font-semibold text-sm transition-all duration-200 inline-flex items-center justify-center gap-2 border border-white/10 shadow-[0_5px_18px_rgba(213,166,74,0.18)] hover:shadow-[0_7px_22px_rgba(213,166,74,0.20)] focus:outline-none focus:ring-2 focus:ring-[#D5A64A]/50 focus:ring-offset-2 focus:ring-offset-[#0D0B09]">
                         Add Branch
                       </button>
                     </div>
@@ -1335,7 +1335,7 @@ const AppSettings: React.FC = () => {
                             ...editingBranch,
                             data: { ...editingBranch.data, name: e.target.value }
                           })}
-                          className={`w-full px-4 py-3 bg-[#0f0f0f] border ${!editingBranch.data.name && 'border-red-500'} border-[#087BEB] border-opacity-30 text-gray-200 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent`}
+                          className={`w-full px-4 py-3 bg-[#101010] border ${!editingBranch.data.name && 'border-red-500'} border-[#D5A64A] border-opacity-30 text-gray-200 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent`}
                           placeholder="Enter branch name"
                           required
                         />
@@ -1350,7 +1350,7 @@ const AppSettings: React.FC = () => {
                             ...editingBranch,
                             data: { ...editingBranch.data, address: e.target.value }
                           })}
-                          className={`w-full px-4 py-3 bg-[#0f0f0f] border ${!editingBranch.data.address && 'border-red-500'} border-[#087BEB] border-opacity-30 text-gray-200 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent`}
+                          className={`w-full px-4 py-3 bg-[#101010] border ${!editingBranch.data.address && 'border-red-500'} border-[#D5A64A] border-opacity-30 text-gray-200 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent`}
                           placeholder="Enter branch address"
                           required
                         />
@@ -1365,7 +1365,7 @@ const AppSettings: React.FC = () => {
                             ...editingBranch,
                             data: { ...editingBranch.data, openingTime: e.target.value }
                           })}
-                          className="w-full px-4 py-3 bg-[#080D18] border border-[#26364D] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#087BEB]/60 focus:border-[#087BEB] placeholder:text-gray-500 transition-colors [color-scheme:dark]"
+                          className="w-full px-4 py-3 bg-[#0D0B09] border border-[#353535] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#D5A64A]/60 focus:border-[#D5A64A] placeholder:text-gray-500 transition-colors [color-scheme:dark]"
                         />
                       </div>
                       <div>
@@ -1377,7 +1377,7 @@ const AppSettings: React.FC = () => {
                             ...editingBranch,
                             data: { ...editingBranch.data, closingTime: e.target.value }
                           })}
-                          className="w-full px-4 py-3 bg-[#080D18] border border-[#26364D] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#087BEB]/60 focus:border-[#087BEB] placeholder:text-gray-500 transition-colors [color-scheme:dark]"
+                          className="w-full px-4 py-3 bg-[#0D0B09] border border-[#353535] text-gray-100 rounded-xl focus:ring-2 focus:ring-[#D5A64A]/60 focus:border-[#D5A64A] placeholder:text-gray-500 transition-colors [color-scheme:dark]"
                         />
                       </div>
                       <div>
@@ -1389,7 +1389,7 @@ const AppSettings: React.FC = () => {
                               ...editingBranch,
                               data: { ...editingBranch.data, active: e.target.checked }
                             })}
-                            className="rounded border-[#087BEB] border-opacity-30 bg-[#0f0f0f] text-[#087BEB] focus:ring-[#087BEB]"
+                            className="rounded border-[#D5A64A] border-opacity-30 bg-[#101010] text-[#D5A64A] focus:ring-[#D5A64A]"
                           />
                           <span className="text-sm font-medium text-gray-300">Branch Active</span>
                         </label>
@@ -1475,7 +1475,7 @@ const AppSettings: React.FC = () => {
                               }
                             }
                           }}
-                          className="w-full bg-[#087BEB] hover:bg-[#0665C5] active:bg-[#0558AA] text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200 inline-flex items-center justify-center gap-2 border border-[#168BFF]/40 shadow-[0_4px_14px_rgba(8,123,235,0.22)] hover:shadow-[0_6px_18px_rgba(8,123,235,0.32)] focus:outline-none focus:ring-2 focus:ring-[#087BEB]/50 focus:ring-offset-2 focus:ring-offset-[#080D18]">
+                          className="w-full bg-[#D5A64A] hover:bg-[#B88622] active:bg-[#9A701F] text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200 inline-flex items-center justify-center gap-2 border border-[#E7C477]/40 shadow-[0_4px_14px_rgba(213,166,74,0.18)] hover:shadow-[0_6px_18px_rgba(8,123,235,0.32)] focus:outline-none focus:ring-2 focus:ring-[#D5A64A]/50 focus:ring-offset-2 focus:ring-offset-[#0D0B09]">
                           Save Changes
                         </button>
                       </div>
@@ -1490,12 +1490,12 @@ const AppSettings: React.FC = () => {
                     const showTimings = openingTimeFormatted && closingTimeFormatted;
                     
                     return (
-                      <div key={branch.id || index} className={`flex items-center justify-between p-4 rounded-xl border transition-colors ${index % 2 === 0 ? "bg-[linear-gradient(145deg,#26180F_0%,#191715_48%,#111827_100%)] border-[#FF6500]/35" : "bg-[linear-gradient(145deg,#26180F_0%,#191715_48%,#111827_100%)] border-[#FF6500]/35"}`}>
+                      <div key={branch.id || index} className="flex items-center justify-between p-4 bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] transition-colors">
                         <div>
                           <h5 className="font-semibold text-gray-100">{branch.name}</h5>
                           <p className="text-sm text-gray-400">{branch.address}</p>
                           {showTimings && (
-                            <p className="text-sm text-[#FF8A00] mt-1 flex items-center gap-1.5">
+                            <p className="text-sm text-[#D5A64A] mt-1 flex items-center gap-1.5">
                               <Clock size={14} className="flex-shrink-0" />
                               <span>Opens: {openingTimeFormatted} to {closingTimeFormatted}</span>
                             </p>
@@ -1506,7 +1506,7 @@ const AppSettings: React.FC = () => {
                             {branch.active ? 'Active' : 'Inactive'}
                           </span>
                           <button
-                            className="text-[#FF8A00] hover:text-[#FFB15C] font-medium text-sm transition-colors"
+                            className="text-[#D5A64A] hover:text-[#E7C477] font-medium text-sm transition-colors"
                             onClick={() => {
                               setEditingBranch({ index, data: { ...branch } });
                             }}
@@ -1526,21 +1526,21 @@ const AppSettings: React.FC = () => {
             <div className="space-y-6">
               <h3 className="text-xl font-semibold text-gray-100">About RC Fitness Studio</h3>
 
-              <div className="border border-[#FF6500]/35 rounded-xl p-6 shadow-lg shadow-black/10 bg-[linear-gradient(145deg,#26180F_0%,#191715_48%,#111827_100%)]">
+              <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] p-6 shadow-lg shadow-black/10">
                 <div className="space-y-6">
                   {/* App Version */}
-                  <div className="flex items-start justify-between pb-4 border-b border-[#087BEB]/30">
+                  <div className="flex items-start justify-between pb-4 border-b border-[#D5A64A]/30">
                     <div>
                       <h4 className="text-lg font-semibold text-gray-100 mb-1">Application Version</h4>
                       <p className="text-sm text-gray-400">Current version of the software</p>
                     </div>
                     <div className="text-right">
-                      <div className="text-2xl font-bold text-[#087BEB]">v1.0</div>
+                      <div className="text-2xl font-bold text-[#D5A64A]">v1.0</div>
                     </div>
                   </div>
 
                   {/* Release Date */}
-                  <div className="flex items-start justify-between pb-4 border-b border-[#087BEB]/30">
+                  <div className="flex items-start justify-between pb-4 border-b border-[#D5A64A]/30">
                     <div>
                       <h4 className="text-lg font-semibold text-gray-100 mb-1">Release Date</h4>
                       <p className="text-sm text-gray-400">Latest version release information</p>
@@ -1552,7 +1552,7 @@ const AppSettings: React.FC = () => {
                   </div>
 
                   {/* Application Info */}
-                  <div className="pt-2 border-l-2 border-l-[#FF6500] pl-4">
+                  <div className="pt-2 border-l-2 border-l-[#D5A64A] pl-4">
                     <h4 className="text-lg font-semibold text-gray-100 mb-3">Application Information</h4>
                     <div className="space-y-2 text-sm text-gray-300">
                       <p><span className="text-gray-400">Platform:</span> Web Application</p>
@@ -1583,7 +1583,7 @@ const AppSettings: React.FC = () => {
               type="text"
               value={newGym.name}
               onChange={(e) => setNewGym({ ...newGym, name: e.target.value })}
-              className={`w-full px-4 py-3 bg-[#0f0f0f] border ${!newGym.name ? 'border-red-500' : 'border-[#087BEB] border-opacity-30'} text-gray-200 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent`}
+              className={`w-full px-4 py-3 bg-[#101010] border ${!newGym.name ? 'border-red-500' : 'border-[#D5A64A] border-opacity-30'} text-gray-200 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent`}
               placeholder="Enter gym name"
               required
             />
@@ -1613,7 +1613,7 @@ const AppSettings: React.FC = () => {
                   e.preventDefault();
                 }
               }}
-              className={`w-full px-4 py-3 bg-[#0f0f0f] border ${!newGym.phoneNumber || newGym.phoneNumber.length !== 10 ? 'border-red-500' : 'border-[#087BEB] border-opacity-30'} text-gray-200 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent`}
+              className={`w-full px-4 py-3 bg-[#101010] border ${!newGym.phoneNumber || newGym.phoneNumber.length !== 10 ? 'border-red-500' : 'border-[#D5A64A] border-opacity-30'} text-gray-200 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent`}
               placeholder="Enter exactly 10 digits"
               required
             />
@@ -1628,7 +1628,7 @@ const AppSettings: React.FC = () => {
               type="email"
               value={newGym.email}
               onChange={(e) => setNewGym({ ...newGym, email: e.target.value })}
-              className={`w-full px-4 py-3 bg-[#0f0f0f] border ${!newGym.email || !newGym.email.includes('@') || !newGym.email.includes('.com') ? 'border-red-500' : 'border-[#087BEB] border-opacity-30'} text-gray-200 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent`}
+              className={`w-full px-4 py-3 bg-[#101010] border ${!newGym.email || !newGym.email.includes('@') || !newGym.email.includes('.com') ? 'border-red-500' : 'border-[#D5A64A] border-opacity-30'} text-gray-200 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent`}
               placeholder="Enter email address"
               required
             />
@@ -1707,7 +1707,7 @@ const AppSettings: React.FC = () => {
                   });
                 }
               }}
-              className="w-full bg-[#087BEB] hover:bg-[#0665C5] active:bg-[#0558AA] text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200 inline-flex items-center justify-center gap-2 border border-[#168BFF]/40 shadow-[0_4px_14px_rgba(8,123,235,0.22)] hover:shadow-[0_6px_18px_rgba(8,123,235,0.32)] focus:outline-none focus:ring-2 focus:ring-[#087BEB]/50 focus:ring-offset-2 focus:ring-offset-[#080D18]"
+              className="w-full bg-[#D5A64A] hover:bg-[#B88622] active:bg-[#9A701F] text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200 inline-flex items-center justify-center gap-2 border border-[#E7C477]/40 shadow-[0_4px_14px_rgba(213,166,74,0.18)] hover:shadow-[0_6px_18px_rgba(8,123,235,0.32)] focus:outline-none focus:ring-2 focus:ring-[#D5A64A]/50 focus:ring-offset-2 focus:ring-offset-[#0D0B09]"
             >
               Create Gym
             </button>
@@ -1731,8 +1731,8 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-      <div className="bg-[#111827] rounded-2xl shadow-2xl border border-[#FF6500]/40 w-full max-w-md">
-        <div className="flex justify-between items-center p-5 border-b border-[#26364D]">
+      <div className="bg-gradient-to-br from-[#211C16] to-[#111111] border border-[#D5A64A]/60 rounded-tl-[1.25rem] rounded-tr-md rounded-bl-md rounded-br-[1.25rem] shadow-2xl w-full max-w-md">
+        <div className="flex justify-between items-center p-5 border-b border-[#353535]">
           <h3 className="text-xl font-semibold text-gray-100">{title}</h3>
           <button
             onClick={onClose}

@@ -30,57 +30,62 @@ const Toast: React.FC<ToastProps> = ({
   const getIcon = () => {
     switch (type) {
       case 'success':
-        return <CheckCircle className="w-5 h-5 text-white font-bold" strokeWidth={2.5} />;
+        return <CheckCircle className="h-5 w-5" strokeWidth={2.4} />;
       case 'error':
-        return <XCircle className="w-5 h-5 text-white" strokeWidth={2.5} />;
+        return <XCircle className="h-5 w-5" strokeWidth={2.4} />;
       case 'info':
-        return <Info className="w-5 h-5 text-white" strokeWidth={2.5} />;
+        return <Info className="h-5 w-5" strokeWidth={2.4} />;
       default:
-        return <CheckCircle className="w-5 h-5 text-white font-bold" strokeWidth={2.5} />;
+        return <CheckCircle className="h-5 w-5" strokeWidth={2.4} />;
     }
   };
 
-  const getBgColor = () => {
+  const getToastClass = () => {
     switch (type) {
       case 'success':
-        return 'bg-white border-green-200 shadow-green-100/50';
+        return 'vfc-toast-success';
       case 'error':
-        return 'bg-white border-red-200 shadow-red-100/50';
+        return 'vfc-toast-error';
       case 'info':
-        return 'bg-white border-blue-200 shadow-blue-100/50';
+        return 'vfc-toast-info';
       default:
-        return 'bg-white border-green-200 shadow-green-100/50';
+        return 'vfc-toast-success';
     }
   };
 
-  const getIconBgColor = () => {
+  const getIconClass = () => {
     switch (type) {
       case 'success':
-        return 'bg-green-500';
+        return 'bg-vfc-success/15 text-[#5FD16F]';
       case 'error':
-        return 'bg-red-500';
+        return 'bg-red-500/15 text-red-400';
       case 'info':
-        return 'bg-blue-500';
+        return 'bg-vfc-yellow/15 text-vfc-yellow';
       default:
-        return 'bg-green-500';
+        return 'bg-vfc-success/15 text-[#5FD16F]';
     }
   };
 
   if (!isVisible) return null;
 
   const toastContent = (
-    <div className="fixed inset-0 z-[9999] pointer-events-none">
-      <div className="absolute bottom-4 right-4 pointer-events-auto animate-slide-in-right">
-        <div className={`flex items-center px-5 py-4 rounded-xl shadow-2xl border ${getBgColor()} backdrop-blur-sm transition-all duration-300 hover:shadow-xl`}>
-          <div className={`flex items-center justify-center w-9 h-9 rounded-full ${getIconBgColor()} shadow-lg mr-4 flex-shrink-0 transition-transform duration-200 hover:scale-105`}>
+    <div className="pointer-events-none fixed inset-0 z-[9999]">
+      <div className="pointer-events-auto absolute bottom-4 right-4 max-sm:left-4 max-sm:right-4">
+        <div
+          role={type === 'error' ? 'alert' : 'status'}
+          className={`vfc-toast items-center ${getToastClass()} max-sm:max-w-none`}
+        >
+          <div className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full ${getIconClass()}`}>
             {getIcon()}
           </div>
-          <p className="text-gray-800 font-semibold mr-6 text-sm whitespace-nowrap">{message}</p>
-          <button 
-            onClick={onClose} 
-            className="text-gray-400 hover:text-gray-600 flex-shrink-0 transition-all duration-200 hover:bg-gray-100 rounded-full p-1"
+          <p className="mr-2 min-w-0 flex-1 text-sm font-semibold leading-snug text-white">{message}</p>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Dismiss notification"
+            className="flex-shrink-0 rounded-full p-1 text-vfc-grey transition-colors duration-200 hover:bg-vfc-hover hover:text-white"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
       </div>

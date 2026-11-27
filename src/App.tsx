@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
   LayoutDashboard,
   Users,
@@ -58,6 +59,7 @@ const menuItems = [
   }
 ];
 
+const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 function App() {
   const [activeMenu, setActiveMenu] = useState('dashboard');
@@ -612,8 +614,15 @@ function App() {
     }
   };
 
+  // ---- Presentation-only derived values ----
+  const displayName = currentUser?.fullName || currentUser?.name || 'User';
+  const displayRole = currentUser?.roleTitle || currentUser?.role || 'Account';
+  const userInitial = displayName.charAt(0).toUpperCase();
+  const activeItem = menuItems.flatMap(section => section.items).find(item => item.id === activeMenu);
+  const activeSection = menuItems.find(section => section.items.some(item => item.id === activeMenu));
+
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {!isAuthenticated ? (
         // Show DeveloperLogin for /developer/login path, otherwise show regular Login
         isDeveloperLoginPath ? (
@@ -622,67 +631,87 @@ function App() {
           <Login onLogin={handleLogin} />
         )
       ) : (
-        <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#080D18] flex">
+        <div className="flex min-h-screen w-full max-w-full overflow-x-hidden bg-vfc-black text-white">
           {/* Sidebar Overlay (only for mobile screens) */}
           <div
-            className={`fixed inset-0 bg-[#020711]/75 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden ${sidebarOpen ? 'z-40 opacity-100' : 'pointer-events-none -z-10 opacity-0'}`}
+            className={`fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${sidebarOpen ? 'z-40 opacity-100' : 'pointer-events-none -z-10 opacity-0'}`}
             onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
           />
 
           {/* Sidebar */}
           <aside
+            aria-label="Primary navigation"
             className={`
               fixed inset-y-0 left-0 z-50 flex flex-col
-              bg-[#0D1626] text-white
-              border-r border-[#1E3550]
-              shadow-[12px_0_40px_rgba(0,0,0,0.22)]
-              transition-[width,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]
+              border-r border-[#D5A64A]/20
+              bg-[radial-gradient(ellipse_at_0%_0%,rgba(213,166,74,0.13),transparent_34%),linear-gradient(180deg,#1D1913_0%,#12100D_48%,#0B0A08_100%)]
+              text-white shadow-[18px_0_55px_rgba(0,0,0,0.48)]
+              transition-[width,transform] duration-300 ease-vfc
               ${sidebarOpen
-                ? 'w-[288px] translate-x-0'
+                ? 'w-[300px] translate-x-0'
                 : 'w-[78px] -translate-x-full lg:translate-x-0'}
               lg:translate-x-0
             `}
           >
             {/* Brand */}
-            <div className={`
-              relative flex flex-shrink-0 items-center border-b border-[#1E3550]/80
-              ${sidebarOpen ? 'h-[128px] justify-center px-5' : 'h-[112px] justify-center px-2'}
-            `}>
+            <div
+              className={`
+                relative flex flex-shrink-0 items-center justify-center overflow-hidden
+                border-b border-[#D5A64A]/20 bg-[radial-gradient(ellipse_at_50%_45%,rgba(213,166,74,0.16),transparent_68%)]
+                ${sidebarOpen ? 'h-[154px] px-5 py-4' : 'h-[88px] px-2'}
+              `}
+            >
+              <div className="pointer-events-none absolute inset-x-7 bottom-0 h-px bg-gradient-to-r from-transparent via-[#D5A64A]/70 to-transparent" />
+
               {sidebarOpen ? (
-                <div className="flex h-full w-full items-center justify-center py-3">
-                  <img
-                    src={logoImage}
-                    alt="RC Fitness Studio"
-                    className="h-[104px] w-[142px] object-contain drop-shadow-[0_8px_18px_rgba(8,123,235,0.16)]"
-                  />
-                </div>
+                <img
+                  src={logoImage}
+                  alt="Venkat Fitness Center"
+                  className="relative h-[126px] w-auto max-w-[246px] object-contain drop-shadow-[0_10px_24px_rgba(213,166,74,0.20)]"
+                />
               ) : (
                 <img
                   src={logoImage}
-                  alt="RC Fitness"
-                  className="h-[48px] w-[54px] object-contain"
+                  alt="Venkat Fitness Center"
+                  className="h-12 w-12 object-contain"
                 />
+              )}
+
+              {/* Mobile close */}
+              {sidebarOpen && (
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen(false)}
+                  aria-label="Close navigation"
+                  className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-lg text-vfc-grey transition-colors hover:bg-white/10 hover:text-white lg:hidden"
+                >
+                  <X className="h-5 w-5" />
+                </button>
               )}
             </div>
 
             {/* Navigation */}
-            <nav className={`
-              min-h-0 flex-1 overflow-y-auto overflow-x-hidden py-7
-              scrollbar-thin scrollbar-thumb-[#263B56] scrollbar-track-transparent
-              ${sidebarOpen ? 'px-4' : 'px-3'}
-            `}>
+            <nav
+              className={`
+                scrollbar-thin min-h-0 flex-1 overflow-y-auto overflow-x-hidden py-6
+                ${sidebarOpen ? 'px-4' : 'px-3'}
+              `}
+            >
               {menuItems.map((group, groupIndex) => (
                 <div
                   key={group.section}
                   className={groupIndex === menuItems.length - 1 ? 'mb-0' : 'mb-8'}
                 >
-                  {sidebarOpen && (
-                    <div className="mb-3 flex items-center gap-2 px-3">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.19em] text-slate-500">
+                  {sidebarOpen ? (
+                    <div className="mb-3 flex items-center gap-3 px-3">
+                      <span className="text-[9px] font-extrabold uppercase tracking-[0.26em] text-[#D5A64A]/75">
                         {group.section}
                       </span>
-                      <span className="h-px flex-1 bg-gradient-to-r from-[#087BEB]/30 to-transparent" />
+                      <span className="h-px flex-1 bg-gradient-to-r from-[#6B5425]/65 to-transparent" />
                     </div>
+                  ) : (
+                    groupIndex > 0 && <div className="mx-auto mb-4 h-px w-7 bg-[#D5A64A]/35" />
                   )}
 
                   <div className="space-y-1.5">
@@ -693,6 +722,7 @@ function App() {
                       return (
                         <button
                           key={item.id}
+                          type="button"
                           onClick={() => {
                             setActiveMenu(item.id);
                             if (window.innerWidth < 1024) setSidebarOpen(false);
@@ -700,38 +730,43 @@ function App() {
                           title={!sidebarOpen ? item.label : undefined}
                           aria-current={isActive ? 'page' : undefined}
                           className={`
-                            group relative flex w-full items-center rounded-xl
-                            transition-all duration-200 ease-out
-                            focus-visible:outline-none focus-visible:ring-2
-                            focus-visible:ring-[#168BFF] focus-visible:ring-offset-2
-                            focus-visible:ring-offset-[#0D1626]
+                            group relative flex w-full items-center rounded-[16px]
+                            border transition-all duration-200 ease-out
+                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5A64A]
+                            focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808]
                             ${sidebarOpen
-                              ? 'min-h-[48px] gap-3.5 px-3.5 text-left'
-                              : 'mx-auto h-[48px] max-w-[52px] justify-center'}
+                              ? 'min-h-[50px] gap-3 px-3 text-left'
+                              : 'mx-auto h-11 w-11 justify-center'}
                             ${isActive
-                              ? 'border border-[#168BFF]/30 bg-gradient-to-r from-[#087BEB]/20 via-[#13243A] to-[#FF6500]/10 text-white shadow-[0_8px_22px_rgba(0,0,0,0.18)]'
-                              : 'border border-transparent text-slate-300 hover:border-[#244361] hover:bg-[#142238] hover:text-white'}
+                              ? 'border-[#D5A64A]/45 bg-[linear-gradient(105deg,rgba(213,166,74,0.22),rgba(213,166,74,0.075))] text-[#F5D58C] shadow-[inset_0_1px_0_rgba(255,230,170,0.10),0_8px_22px_rgba(0,0,0,0.22)]'
+                              : 'border-transparent text-[#B9B3AA] hover:border-[#D5A64A]/20 hover:bg-white/[0.045] hover:text-[#F5F0E7]'}
                           `}
                         >
                           {isActive && (
-                            <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-gradient-to-b from-[#168BFF] to-[#FF6500]" />
+                            <motion.span
+                              layoutId="vfc-nav-indicator"
+                              transition={{ type: 'spring', stiffness: 500, damping: 38 }}
+                              className="absolute bottom-2.5 left-0 top-2.5 w-[3px] rounded-r-full bg-[#FFD36A] shadow-[0_0_14px_rgba(255,196,0,0.75)]"
+                            />
                           )}
                           <span className={`
-                            flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg
-                            transition-all duration-200
+                            flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl border transition-all duration-200
                             ${isActive
-                              ? 'bg-[#087BEB]/15 text-[#45A4FF]'
-                              : 'text-slate-400 group-hover:bg-[#087BEB]/10 group-hover:text-[#45A4FF]'}
+                              ? 'border-[#D5A64A]/35 bg-[#D5A64A]/20 text-[#FFD36A]'
+                              : 'border-white/[0.045] bg-white/[0.035] text-[#AFA99F] group-hover:border-[#D5A64A]/20 group-hover:bg-[#D5A64A]/10 group-hover:text-[#F5D58C]'}
                           `}>
-                            <Icon className="h-[19px] w-[19px]" strokeWidth={1.9} />
+                            <Icon
+                              className="h-[19px] w-[19px] transition-transform duration-200 group-hover:scale-110"
+                              strokeWidth={isActive ? 2.25 : 1.9}
+                            />
                           </span>
                           {sidebarOpen && (
-                            <span className="min-w-0 flex-1 truncate text-[13px] font-medium tracking-[0.01em]">
+                            <span className={`min-w-0 flex-1 truncate text-[12px] tracking-[0.025em] ${isActive ? 'font-bold' : 'font-medium'}`}>
                               {item.label}
                             </span>
                           )}
-                          {isActive && sidebarOpen && (
-                            <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gradient-to-r from-[#168BFF] to-[#FF6500] shadow-[0_0_10px_rgba(22,139,255,0.55)]" />
+                          {sidebarOpen && isActive && (
+                            <span className="mr-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#FFD36A] shadow-[0_0_8px_rgba(255,211,106,0.8)]" />
                           )}
                         </button>
                       );
@@ -741,33 +776,48 @@ function App() {
               ))}
             </nav>
 
-            {/* Sidebar footer */}
-            <div className={`
-              flex-shrink-0 border-t border-[#1E3550]/80 bg-[#0A1321]/70
-              ${sidebarOpen ? 'p-4' : 'px-3 py-4'}
-            `}>
+            {/* Sidebar footer: profile + logout */}
+            <div className={`flex-shrink-0 border-t border-[#D5A64A]/20 bg-black/30 ${sidebarOpen ? 'space-y-3 p-4' : 'px-3 py-3'}`}>
+              {sidebarOpen && (
+                <button
+                  type="button"
+                  onClick={() => setShowProfileModal(true)}
+                  className="group flex w-full items-center gap-3 rounded-2xl border border-[#D5A64A]/25 bg-[linear-gradient(110deg,rgba(213,166,74,0.10),rgba(255,255,255,0.025))] p-3 text-left transition-all hover:border-[#D5A64A]/65 hover:bg-[#292319] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5A64A]"
+                  title="My Profile"
+                >
+                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-[#FFE09A]/40 bg-gradient-to-br from-[#FFE09A] via-[#D5A64A] to-[#A8751B] font-display text-lg font-bold text-[#171411] shadow-[0_3px_12px_rgba(213,166,74,0.2)]">
+                    {userInitial}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[13px] font-semibold text-white">{displayName}</span>
+                    <span className="mt-0.5 block truncate text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B9AFA1]">{displayRole}</span>
+                  </span>
+                  <ChevronDown className="h-4 w-4 rotate-[-90deg] text-[#8F8066] transition-transform group-hover:translate-x-0.5 group-hover:text-[#FFD36A]" />
+                </button>
+              )}
+
               <button
+                type="button"
                 onClick={handleLogout}
                 disabled={isLoggingOut}
                 title={!sidebarOpen ? 'Logout' : undefined}
                 className={`
-                  group flex min-h-[48px] w-full items-center rounded-xl
-                  text-slate-300 transition-all duration-200
-                  hover:border-red-500/20 hover:bg-red-500/10 hover:text-red-300
+                  group flex min-h-[46px] w-full items-center rounded-xl border border-transparent
+                  text-[#B9B3AA] transition-all duration-200
+                  hover:border-red-500/15 hover:bg-red-500/10 hover:text-red-400
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/60
                   disabled:cursor-not-allowed disabled:opacity-60
-                  ${sidebarOpen ? 'gap-3.5 border border-transparent px-3.5 text-left' : 'justify-center'}
+                  ${sidebarOpen ? 'gap-3.5 px-3.5 text-left' : 'mx-auto h-11 w-11 justify-center'}
                 `}
               >
                 {isLoggingOut ? (
                   <>
-                    <span className="h-5 w-5 flex-shrink-0 animate-spin rounded-full border-2 border-slate-500 border-t-white" />
+                    <span className="h-5 w-5 flex-shrink-0 animate-spin rounded-full border-2 border-[#8F8066] border-t-[#FFD36A]" />
                     {sidebarOpen && <span className="text-[13px] font-medium">Logging out...</span>}
                   </>
                 ) : (
                   <>
-                    <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors group-hover:bg-red-500/10 group-hover:text-red-300">
-                      <LogOut className="h-[19px] w-[19px]" />
-                    </span>
+                    <LogOut className="h-[19px] w-[19px] flex-shrink-0" />
                     {sidebarOpen && <span className="text-[13px] font-medium">Logout</span>}
                   </>
                 )}
@@ -776,24 +826,37 @@ function App() {
           </aside>
 
           {/* Main Content */}
-          <div className={`min-w-0 flex-1 flex flex-col overflow-hidden bg-[#080D18] transition-[margin] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${sidebarOpen ? 'ml-0 lg:ml-[288px]' : 'ml-0 lg:ml-[78px]'}`}>
+          <div
+            className={`flex min-w-0 flex-1 flex-col overflow-hidden bg-vfc-black transition-[margin] duration-300 ease-vfc ${sidebarOpen ? 'ml-0 lg:ml-[280px]' : 'ml-0 lg:ml-[78px]'}`}
+          >
             {/* Header */}
-            <header className="sticky top-0 z-30 min-h-[76px] flex items-center justify-between gap-3 border-b border-[#1E3550]/50 bg-[#080D18]/95 px-3 shadow-[0_8px_24px_rgba(0,0,0,0.12)] backdrop-blur-xl sm:px-6">
-              <div className="flex items-center space-x-4">
+            <header className="sticky top-0 z-30 flex min-h-[68px] items-center justify-between gap-3 border-b border-vfc-border-soft bg-vfc-black/90 px-3 backdrop-blur-xl sm:px-6">
+              <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                 {/* Sidebar Toggle Button (visible on all screens) */}
                 <button
+                  type="button"
                   onClick={() => setSidebarOpen(!sidebarOpen)}
-                  className="text-gray-300 hover:text-white flex items-center justify-center p-2 rounded-lg hover:bg-[#1B2638] transition-colors"
+                  className="flex flex-shrink-0 items-center justify-center rounded-lg border border-transparent p-2 text-vfc-muted transition-all duration-200 hover:border-vfc-border hover:bg-vfc-surface hover:text-vfc-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vfc-yellow active:scale-95"
                   aria-label="Toggle Sidebar"
                   title={sidebarOpen ? "Collapse Sidebar" : "Expand Sidebar"}
                 >
-                  <FiSidebar className="h-6 w-6 text-white" />
+                  <FiSidebar className="h-5 w-5" />
                 </button>
-                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white capitalize truncate">
-                  {menuItems.flatMap(section => section.items).find(item => item.id === activeMenu)?.label || 'Dashboard'}
-                </h2>
+
+                <div className="min-w-0">
+                  {/* Breadcrumb */}
+                  <nav aria-label="Breadcrumb" className="hidden items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-vfc-grey sm:flex">
+                    <span>Venkat Fitness</span>
+                    <span className="text-vfc-border-strong">/</span>
+                    <span>{activeSection?.section || 'Main Menu'}</span>
+                  </nav>
+                  <h2 className="truncate font-display text-2xl font-bold uppercase leading-none tracking-wide text-white sm:mt-1 sm:text-[1.7rem]">
+                    {activeItem?.label || 'Dashboard'}
+                  </h2>
+                </div>
               </div>
-              <div className="flex items-center space-x-4">
+
+              <div className="flex flex-shrink-0 items-center gap-2 sm:gap-3">
                 {/* Branch Display/Dropdown - Show on Dashboard, Gym Users, Trainers, Payments, and Subscriptions pages */}
                 {(activeMenu === 'users' || activeMenu === 'dashboard' || activeMenu === 'trainers' || activeMenu === 'payments' || activeMenu === 'subscriptions') &&
                   !accessDeniedComponents.has(activeMenu) && (
@@ -813,185 +876,220 @@ function App() {
                       ) : (
                         // Dropdown button for all other cases
                         <button
+                          type="button"
                           onClick={() => setShowBranchDropdown(!showBranchDropdown)}
-                          className="flex items-center space-x-2 px-3 py-2 bg-[#111827] text-gray-300 text-sm rounded-lg hover:bg-[#1B2638] transition-colors border border-[#087BEB] border-opacity-20"
+                          aria-haspopup="menu"
+                          aria-expanded={showBranchDropdown}
+                          className="flex h-10 items-center gap-2 rounded-lg border border-vfc-border bg-vfc-charcoal px-3 text-sm text-vfc-muted transition-all duration-200 hover:border-vfc-yellow/50 hover:bg-vfc-surface hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vfc-yellow active:scale-[0.98]"
                         >
-                          <MapPin className="h-4 w-4 text-[#087BEB]" />
-                          <span className="hidden sm:inline">{selectedBranch}</span>
-                          <ChevronDown className="h-4 w-4" />
+                          <MapPin className="h-4 w-4 text-vfc-yellow" />
+                          <span className="hidden max-w-[160px] truncate font-medium sm:inline">{selectedBranch}</span>
+                          <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${showBranchDropdown ? 'rotate-180' : ''}`} />
                         </button>
                       )}
 
-                      {showBranchDropdown && !(activeMenu === 'dashboard' && dashboardHasSingleBranch) && (
-                        <div className="absolute right-0 z-10 mt-2 w-56 rounded-md shadow-lg bg-[#111827] ring-1 ring-[#087BEB] ring-opacity-30">
-                          <div className="py-1" role="menu" aria-orientation="vertical">
-                            {/* Show "All Branches" option only when appropriate */}
-                            {((activeMenu !== 'payments' && activeMenu !== 'subscriptions') ||
-                              (activeMenu === 'payments' && (accessiblePaymentBranches.length === 0 || accessiblePaymentBranches.length > 1)) ||
-                              (activeMenu === 'subscriptions' && (accessibleSubscriptionBranches.length === 0 || accessibleSubscriptionBranches.length > 1))
-                            ) && (
-                                <button
-                                  key="all-branches"
-                                  onClick={() => {
-                                    setSelectedBranch('All Branches');
-                                    setShowBranchDropdown(false);
-                                  }}
-                                  className={`block px-4 py-2 text-sm w-full text-left ${selectedBranch === 'All Branches'
-                                    ? 'bg-[#1B2638] text-[#00A6FF]'
-                                    : 'text-gray-300 hover:bg-[#1B2638] hover:text-[#00A6FF]'
-                                    }`}
-                                  role="menuitem"
-                                >
-                                  All Branches
-                                </button>
-                              )}
-
-                            {isLoadingBranches ? (
-                              <div className="px-4 py-2 text-sm text-gray-400">Loading branches...</div>
-                            ) : branches.length === 0 ? (
-                              <div className="px-4 py-2 text-sm text-gray-400">No branches available</div>
-                            ) : (
-                              // Filter branches based on accessible branches when on payments or subscriptions page
-                              (activeMenu === 'payments' && accessiblePaymentBranches.length > 0
-                                ? branches.filter(branch => accessiblePaymentBranches.includes(branch.name))
-                                : activeMenu === 'subscriptions' && accessibleSubscriptionBranches.length > 0
-                                  ? branches.filter(branch => accessibleSubscriptionBranches.includes(branch.name))
-                                  : branches
-                              ).map((branch) => {
-                                return (
+                      <AnimatePresence>
+                        {showBranchDropdown && !(activeMenu === 'dashboard' && dashboardHasSingleBranch) && (
+                          <motion.div
+                            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                            transition={{ duration: 0.18, ease: EASE_OUT }}
+                            className="absolute right-0 z-50 mt-2 w-60 origin-top-right overflow-hidden rounded-xl border border-vfc-border bg-vfc-charcoal shadow-vfc-modal"
+                          >
+                            <div className="border-b border-vfc-border-soft bg-vfc-deep px-4 py-2.5">
+                              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-vfc-grey">Select Branch</span>
+                            </div>
+                            <div className="scrollbar-thin max-h-72 overflow-y-auto py-1" role="menu" aria-orientation="vertical">
+                              {/* Show "All Branches" option only when appropriate */}
+                              {((activeMenu !== 'payments' && activeMenu !== 'subscriptions') ||
+                                (activeMenu === 'payments' && (accessiblePaymentBranches.length === 0 || accessiblePaymentBranches.length > 1)) ||
+                                (activeMenu === 'subscriptions' && (accessibleSubscriptionBranches.length === 0 || accessibleSubscriptionBranches.length > 1))
+                              ) && (
                                   <button
-                                    key={branch.id}
+                                    key="all-branches"
+                                    type="button"
                                     onClick={() => {
-                                      setSelectedBranch(branch.name);
+                                      setSelectedBranch('All Branches');
                                       setShowBranchDropdown(false);
                                     }}
-                                    className={`block px-4 py-2 text-sm w-full text-left ${selectedBranch === branch.name
-                                      ? 'bg-[#1B2638] text-[#00A6FF]'
-                                      : 'text-gray-300 hover:bg-[#1B2638] hover:text-[#00A6FF]'
+                                    className={`relative block w-full px-4 py-2.5 text-left text-sm transition-colors ${selectedBranch === 'All Branches'
+                                      ? 'bg-vfc-yellow/10 font-semibold text-vfc-yellow'
+                                      : 'text-vfc-muted hover:bg-vfc-surface hover:text-white'
                                       }`}
                                     role="menuitem"
                                   >
-                                    {branch.name}
+                                    {selectedBranch === 'All Branches' && <span className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-vfc-yellow" />}
+                                    All Branches
                                   </button>
-                                );
-                              })
-                            )}
-                          </div>
-                        </div>
-                      )}
+                                )}
+
+                              {isLoadingBranches ? (
+                                <div className="px-4 py-2.5 text-sm text-vfc-grey">Loading branches...</div>
+                              ) : branches.length === 0 ? (
+                                <div className="px-4 py-2.5 text-sm text-vfc-grey">No branches available</div>
+                              ) : (
+                                // Filter branches based on accessible branches when on payments or subscriptions page
+                                (activeMenu === 'payments' && accessiblePaymentBranches.length > 0
+                                  ? branches.filter(branch => accessiblePaymentBranches.includes(branch.name))
+                                  : activeMenu === 'subscriptions' && accessibleSubscriptionBranches.length > 0
+                                    ? branches.filter(branch => accessibleSubscriptionBranches.includes(branch.name))
+                                    : branches
+                                ).map((branch) => {
+                                  return (
+                                    <button
+                                      key={branch.id}
+                                      type="button"
+                                      onClick={() => {
+                                        setSelectedBranch(branch.name);
+                                        setShowBranchDropdown(false);
+                                      }}
+                                      className={`relative block w-full px-4 py-2.5 text-left text-sm transition-colors ${selectedBranch === branch.name
+                                        ? 'bg-vfc-yellow/10 font-semibold text-vfc-yellow'
+                                        : 'text-vfc-muted hover:bg-vfc-surface hover:text-white'
+                                        }`}
+                                      role="menuitem"
+                                    >
+                                      {selectedBranch === branch.name && <span className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-vfc-yellow" />}
+                                      {branch.name}
+                                    </button>
+                                  );
+                                })
+                              )}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
                   )}
 
-                <div className="hidden md:flex items-center space-x-2 text-sm text-gray-300 relative" ref={profileDropdownRef}>
-                  <div
+                {/* Profile menu */}
+                <div className="relative flex items-center text-sm text-vfc-muted" ref={profileDropdownRef}>
+                  <button
+                    type="button"
                     onClick={() => setShowProfileDropdown(!showProfileDropdown)}
-                    className="group flex cursor-pointer items-center gap-2.5 rounded-full border border-[#1E3550] bg-[#101B2B] py-1.5 pl-1.5 pr-3 shadow-[0_4px_14px_rgba(0,0,0,0.16)] transition-all duration-200 hover:border-[#087BEB]/60 hover:bg-[#142238] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168BFF]/70"
+                    aria-haspopup="menu"
+                    aria-expanded={showProfileDropdown}
+                    className="group flex h-12 items-center gap-3 rounded-2xl border border-[#4A3921] bg-gradient-to-r from-[#211B12] to-[#171411] py-1 pl-1.5 pr-3 shadow-[0_5px_20px_rgba(0,0,0,0.24)] transition-all duration-200 hover:border-[#D5A64A]/70 hover:shadow-[0_0_22px_rgba(213,166,74,0.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5A64A]"
                   >
-                    <div className="relative flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#087BEB] via-[#168BFF] to-[#FF6500] p-[1.5px] shadow-[0_0_14px_rgba(8,123,235,0.22)]">
-                      <div className="flex h-full w-full items-center justify-center rounded-full bg-[#101B2B]">
-                        <span className="text-sm font-semibold text-white">
-                          {(currentUser?.fullName || currentUser?.name || 'User').charAt(0).toUpperCase()}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="flex min-w-0 flex-col items-start leading-tight">
-                      <span className="max-w-[150px] truncate text-[13px] font-semibold tracking-[0.01em] text-slate-100 transition-colors group-hover:text-white">
-                        {currentUser?.fullName || currentUser?.name || 'User'}
-                      </span>
-                      <span className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-500">
-                        {currentUser?.roleTitle || currentUser?.role || 'Account'}
-                      </span>
-                    </div>
-                    <span className="ml-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full text-slate-400 transition-all duration-200 group-hover:bg-[#087BEB]/15 group-hover:text-[#45A4FF]">
-                      <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${showProfileDropdown ? 'rotate-180' : ''}`} />
+                    <span className="relative flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl border border-[#F0C66A]/70 bg-gradient-to-br from-[#FFD66B] via-[#D5A64A] to-[#A87322] font-display text-lg font-bold text-[#171411] shadow-[0_0_16px_rgba(213,166,74,0.18)]">
+                      {userInitial}
                     </span>
-                  </div>
+                    <span className="hidden min-w-0 flex-col items-start leading-tight md:flex">
+                      <span className="max-w-[150px] truncate text-[13px] font-bold tracking-[0.01em] text-[#F5F0E7]">
+                        {displayName}
+                      </span>
+                      <span className="mt-1 inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-[#D5A64A]">
+                        {displayRole}
+                      </span>
+                    </span>
+                    <ChevronDown className={`h-4 w-4 flex-shrink-0 text-vfc-grey transition-all duration-200 group-hover:text-vfc-yellow ${showProfileDropdown ? 'rotate-180' : ''}`} />
+                  </button>
 
                   {/* Profile Dropdown Menu */}
-                  {showProfileDropdown && (
-                    <div className="absolute right-0 top-full mt-2 min-w-[18rem] max-w-md w-auto rounded-xl shadow-lg bg-[#111827] border border-[#087BEB] border-opacity-30 z-50 overflow-hidden">
-                      {/* Profile Section */}
-                      <div className="p-4 bg-[#1B2638]">
-                        <div className="flex items-center space-x-3">
-                          <div className="w-10 h-10 flex-shrink-0 bg-[#087BEB] rounded-full flex items-center justify-center">
-                            <span className="text-white font-semibold text-lg">
+                  <AnimatePresence>
+                    {showProfileDropdown && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                        transition={{ duration: 0.18, ease: EASE_OUT }}
+                        className="absolute right-0 top-full z-50 mt-3 w-[19rem] max-w-[calc(100vw-1.5rem)] origin-top-right overflow-hidden rounded-2xl border border-[#5A4524] bg-[#171411] shadow-[0_24px_70px_rgba(0,0,0,0.65)]"
+                      >
+                        {/* Profile Section */}
+                        <div className="relative border-b border-[#3A3024] bg-gradient-to-br from-[#2B2114] via-[#1C1812] to-[#100E0B] p-5">
+                          <div className="absolute inset-x-6 top-0 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#D5A64A] to-transparent" />
+                          <div className="flex items-center gap-3">
+                            <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-[#F0C66A]/60 bg-gradient-to-br from-[#FFD66B] to-[#B77B22] font-display text-xl font-bold text-[#171411] shadow-[0_0_18px_rgba(213,166,74,0.16)]">
                               {currentUser?.name?.charAt(0) || currentUser?.fullName?.charAt(0) || 'A'}
-                            </span>
-                          </div>
-                          <div className="flex flex-col flex-grow overflow-hidden">
-                            <span className="text-white font-bold text-lg truncate">
-                              {currentUser?.fullName || currentUser?.name || 'User'}
-                            </span>
-                            {currentUser?.roleTitle && (
-                              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-600 text-white mt-1 w-fit">
-                                {currentUser.roleTitle}
+                            </div>
+                            <div className="flex min-w-0 flex-grow flex-col overflow-hidden">
+                              <span className="truncate text-base font-bold text-white">
+                                {currentUser?.fullName || currentUser?.name || 'User'}
                               </span>
-                            )}
+                              {currentUser?.roleTitle && (
+                                <span className="mt-1 inline-flex w-fit items-center rounded-full border border-vfc-yellow/30 bg-vfc-yellow/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-vfc-yellow">
+                                  {currentUser.roleTitle}
+                                </span>
+                              )}
+                            </div>
                           </div>
                         </div>
-                      </div>
 
-                      {/* Divider */}
-                      <div className="border-t border-[#087BEB] border-opacity-20"></div>
+                        {/* Menu Options */}
+                        <div className="whitespace-normal bg-[#14110D] p-2" role="menu">
+                          <button
+                            type="button"
+                            role="menuitem"
+                            className="flex w-full items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-left text-sm text-[#C9C0B4] transition-all duration-200 hover:border-[#5A4524]/70 hover:bg-[#282117] hover:text-[#F5F0E7]"
+                            onClick={(e) => {
+                              e.stopPropagation(); // Prevent event bubbling
+                              setShowProfileModal(true);
+                              setShowProfileDropdown(false);
+                            }}
+                          >
+                            <User className="h-4 w-4 flex-shrink-0 text-vfc-yellow" />
+                            <span className="flex-grow break-words">My Profile</span>
+                          </button>
 
-                      {/* Menu Options */}
-                      <div className="py-2 whitespace-normal">
-                        <button
-                          className="flex items-center space-x-3 px-4 py-3 text-sm text-gray-300 w-full text-left hover:bg-gray-800 hover:text-white transition-colors duration-200"
-                          onClick={(e) => {
-                            e.stopPropagation(); // Prevent event bubbling
-                            setShowProfileModal(true);
-                            setShowProfileDropdown(false);
-                          }}
-                        >
-                          <User className="h-4 w-4 flex-shrink-0" />
-                          <span className="flex-grow break-words">My Profile</span>
-                        </button>
-                        {/* Profile Modal */}
-                        {/* Profile Modal - rendered at the root level for better modal behavior */}
+                          <button
+                            type="button"
+                            role="menuitem"
+                            className="flex w-full items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-left text-sm text-[#C9C0B4] transition-all duration-200 hover:border-[#5A4524]/70 hover:bg-[#282117] hover:text-[#F5F0E7]"
+                            onClick={() => {
+                              setShowChangePasswordModal(true);
+                              setShowProfileDropdown(false);
+                            }}
+                          >
+                            <Lock className="h-4 w-4 flex-shrink-0 text-vfc-yellow" />
+                            <span className="flex-grow break-words">Change Password</span>
+                          </button>
 
-                        <button
-                          className="flex items-center space-x-3 px-4 py-3 text-sm text-gray-300 w-full text-left hover:bg-gray-800 hover:text-white transition-colors duration-200"
-                          onClick={() => {
-                            setShowChangePasswordModal(true);
-                            setShowProfileDropdown(false);
-                          }}
-                        >
-                          <Lock className="h-4 w-4 flex-shrink-0" />
-                          <span className="flex-grow break-words">Change Password</span>
-                        </button>
+                          <button
+                            type="button"
+                            role="menuitem"
+                            className="flex w-full items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-left text-sm text-[#C9C0B4] transition-all duration-200 hover:border-[#5A4524]/70 hover:bg-[#282117] hover:text-[#F5F0E7]"
+                            onClick={() => {
+                              alert('Help and Support clicked');
+                              setShowProfileDropdown(false);
+                            }}
+                          >
+                            <HelpCircle className="h-4 w-4 flex-shrink-0 text-vfc-yellow" />
+                            <span className="flex-grow break-words">Help & Support</span>
+                          </button>
 
-                        <button
-                          className="flex items-center space-x-3 px-4 py-3 text-sm text-gray-300 w-full text-left hover:bg-gray-800 hover:text-white transition-colors duration-200"
-                          onClick={() => {
-                            alert('Help and Support clicked');
-                            setShowProfileDropdown(false);
-                          }}
-                        >
-                          <HelpCircle className="h-4 w-4 flex-shrink-0" />
-                          <span className="flex-grow break-words">Help & Support</span>
-                        </button>
+                          <div className="my-2 h-px bg-gradient-to-r from-transparent via-[#51412A] to-transparent" />
 
-                        <button
-                          className="flex items-center space-x-3 px-4 py-3 text-sm w-full text-left hover:bg-red-600 transition-colors duration-200 group"
-                          onClick={() => {
-                            handleLogout();
-                            setShowProfileDropdown(false);
-                          }}
-                        >
-                          <LogOut className="h-4 w-4 text-red-400 group-hover:text-white flex-shrink-0" />
-                          <span className="text-red-400 group-hover:text-white flex-grow break-words">Logout</span>
-                        </button>
-                      </div>
-                    </div>
-                  )}
+                          <button
+                            type="button"
+                            role="menuitem"
+                            className="group flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition-colors duration-200 hover:bg-red-500/10"
+                            onClick={() => {
+                              handleLogout();
+                              setShowProfileDropdown(false);
+                            }}
+                          >
+                            <LogOut className="h-4 w-4 flex-shrink-0 text-red-400" />
+                            <span className="flex-grow break-words text-red-400">Logout</span>
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </div>
             </header>
 
             {/* Page Content */}
-            <main className="flex-1 min-w-0 overflow-auto p-3 sm:p-6 bg-[#080D18]">
-              {renderContent()}
+            <main className="relative min-w-0 flex-1 overflow-auto bg-vfc-black bg-[radial-gradient(ellipse_60%_35%_at_85%_0%,rgba(255,196,0,0.05),transparent_70%)] p-3 sm:p-6 lg:p-8">
+              <motion.div
+                key={activeMenu}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, ease: EASE_OUT }}
+              >
+                {renderContent()}
+              </motion.div>
             </main>
           </div>
         </div>
@@ -1062,7 +1160,7 @@ function App() {
         onClose={() => setShowChangePasswordModal(false)}
         onSave={handleChangePassword}
       />
-    </>
+    </MotionConfig>
   );
 }
 

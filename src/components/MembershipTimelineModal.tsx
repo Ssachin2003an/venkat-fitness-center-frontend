@@ -66,20 +66,20 @@ const MembershipTimelineModal: React.FC<MembershipTimelineModalProps> = ({ isOpe
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="absolute inset-0 bg-[#020617]/80 backdrop-blur-md"
+                        className="absolute inset-0 bg-[#050505]/80 backdrop-blur-md"
                         onClick={onClose}
                     />
                     <motion.div
                         initial={{ scale: 0.9, opacity: 0, y: 20 }}
                         animate={{ scale: 1, opacity: 1, y: 0 }}
                         exit={{ scale: 0.9, opacity: 0, y: 20 }}
-                        className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#087BEB]/30 bg-[#0F1726] shadow-[0_24px_80px_rgba(0,0,0,0.65)] ring-1 ring-white/[0.04]"
+                        className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#D5A64A]/30 bg-[#171411] shadow-[0_24px_80px_rgba(0,0,0,0.65)] ring-1 ring-white/[0.04]"
                     >
                         {/* Header */}
-                        <div className="flex items-center justify-between border-b border-[#087BEB]/20 bg-gradient-to-r from-[#111C2E] via-[#121B2B] to-[#1C1720] px-5 py-4 sm:px-6 sm:py-5">
+                        <div className="flex items-center justify-between border-b border-[#D5A64A]/20 bg-gradient-to-r from-[#1B1712] via-[#211B14] to-[#241D14] px-5 py-4 sm:px-6 sm:py-5">
                             <div className="flex items-center space-x-4">
-                                <div className="rounded-xl border border-[#087BEB]/30 bg-gradient-to-br from-[#087BEB]/20 to-[#FF6500]/15 p-3 shadow-lg shadow-[#087BEB]/10">
-                                    <History className="h-6 w-6 text-[#087BEB]" />
+                                <div className="rounded-xl border border-[#D5A64A]/30 bg-gradient-to-br from-[#D5A64A]/20 to-[#B98A3D]/15 p-3 shadow-lg shadow-[#D5A64A]/10">
+                                    <History className="h-6 w-6 text-[#D5A64A]" />
                                 </div>
                                 <div>
                                     <h2 className="text-xl font-bold text-white">Membership Timeline</h2>
@@ -95,10 +95,10 @@ const MembershipTimelineModal: React.FC<MembershipTimelineModalProps> = ({ isOpe
                         </div>
 
                         {/* Content */}
-                        <div className="flex-1 overflow-y-auto p-5 scrollbar-thin scrollbar-thumb-[#334155] sm:p-6">
+                        <div className="flex-1 overflow-y-auto p-5 scrollbar-thin scrollbar-thumb-[#5A4930] sm:p-6">
                             {isLoading ? (
                                 <div className="flex flex-col items-center justify-center py-20 space-y-4">
-                                    <div className="w-12 h-12 border-4 border-[#087BEB]/30 border-t-[#087BEB] rounded-full animate-spin" />
+                                    <div className="w-12 h-12 border-4 border-[#D5A64A]/30 border-t-[#D5A64A] rounded-full animate-spin" />
                                     <p className="text-gray-400 animate-pulse">Retrieving membership timeline...</p>
                                 </div>
                             ) : !data || (data.memberships.length === 0 && !data.joinedDate) ? (
@@ -112,7 +112,7 @@ const MembershipTimelineModal: React.FC<MembershipTimelineModalProps> = ({ isOpe
                             ) : (
                                 <div className="relative pt-4 pb-8">
                                     {/* Timeline Vertical Line */}
-                                    <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#087BEB] via-[#FF6500] to-[#087BEB] rounded-full opacity-30" />
+                                    <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#D5A64A] via-[#B98A3D] to-[#D5A64A] rounded-full opacity-30" />
 
                                     <div className="space-y-10 relative">
                                         {(() => {
@@ -135,13 +135,13 @@ const MembershipTimelineModal: React.FC<MembershipTimelineModalProps> = ({ isOpe
                                                             className="flex items-start space-x-6"
                                                         >
                                                             <div className="relative z-10">
-                                                                <div className="w-16 h-16 rounded-2xl bg-[#087BEB] bg-opacity-20 border-4 border-[#171B20] flex items-center justify-center shadow-lg shadow-[#087BEB]/10">
-                                                                    <UserCheck className="h-7 w-7 text-[#087BEB]" />
+                                                                <div className="w-16 h-16 rounded-2xl bg-[#D5A64A] bg-opacity-20 border-4 border-[#171411] flex items-center justify-center shadow-lg shadow-[#D5A64A]/10">
+                                                                    <UserCheck className="h-7 w-7 text-[#D5A64A]" />
                                                                 </div>
                                                             </div>
                                                             <div className="flex-1 pt-2">
-                                                                <div className="rounded-xl border border-[#087BEB]/25 bg-[#111C2E] p-4 shadow-lg shadow-black/20">
-                                                                    <p className="text-[#087BEB] text-[10px] font-bold uppercase tracking-widest mb-1">Genesis</p>
+                                                                <div className="rounded-xl border border-[#D5A64A]/25 bg-[#1B1712] p-4 shadow-lg shadow-black/20">
+                                                                    <p className="text-[#D5A64A] text-[10px] font-bold uppercase tracking-widest mb-1">Genesis</p>
                                                                     <h3 className="text-lg font-bold text-white">Joined Future Fitness</h3>
                                                                     <div className="flex items-center text-gray-400 mt-2 text-sm">
                                                                         <Calendar className="h-4 w-4 mr-2" />
@@ -163,15 +163,15 @@ const MembershipTimelineModal: React.FC<MembershipTimelineModalProps> = ({ isOpe
                                                                     className="flex items-start space-x-6"
                                                                 >
                                                                     <div className="relative z-10">
-                                                                        <div className={`w-16 h-16 rounded-2xl bg-[#087BEB] bg-opacity-20 border-4 border-[#171B20] flex items-center justify-center shadow-lg ${
+                                                                        <div className={`w-16 h-16 rounded-2xl bg-[#D5A64A] bg-opacity-20 border-4 border-[#171411] flex items-center justify-center shadow-lg ${
                                                                             membership.notes?.toLowerCase().includes('upgrade') 
-                                                                            ? 'shadow-[#087BEB]/50 animate-pulse-glow' 
-                                                                            : 'shadow-[#087BEB]/10'
+                                                                            ? 'shadow-[#D5A64A]/50 animate-pulse-glow' 
+                                                                            : 'shadow-[#D5A64A]/10'
                                                                         }`}>
                                                                             <Package className={`h-7 w-7 ${
                                                                                 membership.notes?.toLowerCase().includes('upgrade')
-                                                                                ? 'text-[#FF8A00]'
-                                                                                : 'text-[#087BEB]'
+                                                                                ? 'text-[#D5A64A]'
+                                                                                : 'text-[#D5A64A]'
                                                                             }`} />
                                                                         </div>
                                                                     </div>
@@ -179,21 +179,21 @@ const MembershipTimelineModal: React.FC<MembershipTimelineModalProps> = ({ isOpe
                                                                         {/* Glowing Left Border for Upgraded Memberships */}
                                                                         {membership.notes?.toLowerCase().includes('upgrade') && (
                                                                             <>
-                                                                                <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#087BEB] via-[#F0D978] to-[#FF6500] rounded-full animate-glow-pulse" />
+                                                                                <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#D5A64A] via-[#FFD43B] to-[#B98A3D] rounded-full animate-glow-pulse" />
                                                                                 <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-r from-amber-400 to-transparent animate-shimmer" />
                                                                             </>
                                                                         )}
-                                                                        <div className={`bg-[#1D2229] p-5 rounded-xl border shadow-xl transition-all hover:border-[#087BEB] hover:border-opacity-40 ${
+                                                                        <div className={`bg-[#211D18] p-5 rounded-xl border shadow-xl transition-all hover:border-[#D5A64A] hover:border-opacity-40 ${
                                                                             membership.notes?.toLowerCase().includes('upgrade')
-                                                                            ? 'border-[#087BEB]/60 shadow-[#087BEB]/20 animate-border-glow'
-                                                                            : 'border-[#087BEB] border-opacity-10'
+                                                                            ? 'border-[#D5A64A]/60 shadow-[#D5A64A]/20 animate-border-glow'
+                                                                            : 'border-[#D5A64A] border-opacity-10'
                                                                         }`}>
                                                                             <div className="flex justify-between items-start mb-3">
                                                                                 <div>
                                                                                     <p className={`text-[10px] font-bold uppercase tracking-widest mb-1 ${
                                                                                         membership.notes?.toLowerCase().includes('upgrade')
-                                                                                        ? 'text-[#FF8A00] flex items-center gap-1'
-                                                                                        : 'text-[#087BEB]'
+                                                                                        ? 'text-[#D5A64A] flex items-center gap-1'
+                                                                                        : 'text-[#D5A64A]'
                                                                                     }`}>
                                                                                         {membership.notes?.toLowerCase().includes('upgrade') && (
                                                                                             <span className="animate-bounce">⬆️</span>
@@ -224,19 +224,19 @@ const MembershipTimelineModal: React.FC<MembershipTimelineModalProps> = ({ isOpe
 
                                                                             <div className="mt-4 pt-4 border-t border-gray-800/50">
                                                                                 <div className="flex items-center text-xs text-gray-400">
-                                                                                    <MapPin className="h-3.5 w-3.5 mr-1 text-[#D62828]" />
+                                                                                    <MapPin className="h-3.5 w-3.5 mr-1 text-[#D5A64A]" />
                                                                                     {membership.branchName}
                                                                                 </div>
                                                                                 {membership.notes && (
                                                                                     <div className={`mt-3 flex items-start space-x-2 rounded-lg p-2.5 ${
                                                                                         membership.notes.toLowerCase().includes('upgrade')
-                                                                                        ? 'bg-[#087BEB]/10 border border-[#087BEB]/40 animate-slide-in-left'
-                                                                                        : 'bg-[#087BEB]/10 border border-[#087BEB]/20'
+                                                                                        ? 'bg-[#D5A64A]/10 border border-[#D5A64A]/40 animate-slide-in-left'
+                                                                                        : 'bg-[#D5A64A]/10 border border-[#D5A64A]/20'
                                                                                     }`}>
                                                                                         <FileText className={`h-3.5 w-3.5 mt-0.5 flex-shrink-0 ${
                                                                                             membership.notes.toLowerCase().includes('upgrade')
-                                                                                            ? 'text-[#FF8A00]'
-                                                                                            : 'text-[#087BEB]'
+                                                                                            ? 'text-[#D5A64A]'
+                                                                                            : 'text-[#D5A64A]'
                                                                                         }`} />
                                                                                         <p className={`text-xs leading-relaxed ${
                                                                                             membership.notes.toLowerCase().includes('upgrade')
@@ -263,15 +263,15 @@ const MembershipTimelineModal: React.FC<MembershipTimelineModalProps> = ({ isOpe
                                                             className="flex items-start space-x-6"
                                                         >
                                                             <div className="relative z-10">
-                                                                <div className={`w-16 h-16 rounded-2xl border-4 border-[#0F1726] flex items-center justify-center shadow-lg ${
+                                                                <div className={`w-16 h-16 rounded-2xl border-4 border-[#171411] flex items-center justify-center shadow-lg ${
                                                                     membership.notes?.toLowerCase().includes('upgrade')
-                                                                    ? 'bg-[#087BEB]/20 shadow-[#087BEB]/50 animate-pulse-glow'
-                                                                    : 'bg-[#087BEB]/20 border-[#087BEB]/40 shadow-[#087BEB]/20'
+                                                                    ? 'bg-[#D5A64A]/20 shadow-[#D5A64A]/50 animate-pulse-glow'
+                                                                    : 'bg-[#D5A64A]/20 border-[#D5A64A]/40 shadow-[#D5A64A]/20'
                                                                 }`}>
                                                                     <Package className={`h-7 w-7 ${
                                                                         membership.notes?.toLowerCase().includes('upgrade')
-                                                                        ? 'text-[#FF8A00]'
-                                                                        : 'text-[#087BEB] animate-pulse'
+                                                                        ? 'text-[#D5A64A]'
+                                                                        : 'text-[#D5A64A] animate-pulse'
                                                                     }`} />
                                                                 </div>
                                                             </div>
@@ -279,21 +279,21 @@ const MembershipTimelineModal: React.FC<MembershipTimelineModalProps> = ({ isOpe
                                                                 {/* Glowing Left Border for Upgraded Upcoming Memberships */}
                                                                 {membership.notes?.toLowerCase().includes('upgrade') && (
                                                                     <>
-                                                                        <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#087BEB] via-[#F0D978] to-[#FF6500] rounded-full animate-glow-pulse" />
+                                                                        <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#D5A64A] via-[#FFD43B] to-[#B98A3D] rounded-full animate-glow-pulse" />
                                                                         <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-r from-amber-400 to-transparent animate-shimmer" />
                                                                     </>
                                                                 )}
-                                                                <div className={`rounded-xl border bg-[#111C2E] p-5 shadow-lg shadow-black/20 transition-all hover:border-[#168BFF]/50 ${
+                                                                <div className={`rounded-xl border bg-[#1B1712] p-5 shadow-lg shadow-black/20 transition-all hover:border-[#FFD43B]/50 ${
                                                                     membership.notes?.toLowerCase().includes('upgrade')
-                                                                    ? 'border-[#087BEB]/60 shadow-[#087BEB]/20 bg-[#087BEB]/5 animate-border-glow'
-                                                                    : 'border-[#087BEB] shadow-[#087BEB]/20 bg-[#087BEB]/10'
+                                                                    ? 'border-[#D5A64A]/60 shadow-[#D5A64A]/20 bg-[#D5A64A]/5 animate-border-glow'
+                                                                    : 'border-[#D5A64A] shadow-[#D5A64A]/20 bg-[#D5A64A]/10'
                                                                 }`}>
                                                                     <div className="flex justify-between items-start mb-3">
                                                                         <div>
                                                                             <p className={`text-[10px] font-bold uppercase tracking-widest mb-1 ${
                                                                                 membership.notes?.toLowerCase().includes('upgrade')
-                                                                                ? 'text-[#FF8A00] flex items-center gap-1'
-                                                                                : 'text-[#087BEB]'
+                                                                                ? 'text-[#D5A64A] flex items-center gap-1'
+                                                                                : 'text-[#D5A64A]'
                                                                             }`}>
                                                                                 {membership.notes?.toLowerCase().includes('upgrade') ? (
                                                                                     <>
@@ -308,8 +308,8 @@ const MembershipTimelineModal: React.FC<MembershipTimelineModalProps> = ({ isOpe
                                                                         </div>
                                                                         <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                                                                             membership.notes?.toLowerCase().includes('upgrade')
-                                                                            ? 'bg-[#087BEB]/20 text-[#FF8A00] border border-[#087BEB]/50'
-                                                                            : 'bg-[#087BEB]/20 text-[#087BEB] border border-[#087BEB]/50'
+                                                                            ? 'bg-[#D5A64A]/20 text-[#D5A64A] border border-[#D5A64A]/50'
+                                                                            : 'bg-[#D5A64A]/20 text-[#D5A64A] border border-[#D5A64A]/50'
                                                                         }`}>
                                                                             {membership.subscriptionType}
                                                                         </span>
@@ -333,13 +333,13 @@ const MembershipTimelineModal: React.FC<MembershipTimelineModalProps> = ({ isOpe
                                                                     <div className="mt-4 pt-4 border-t border-gray-800/50">
                                                                         <div className="flex items-center justify-between">
                                                                             <div className="flex items-center text-xs text-gray-400">
-                                                                                <MapPin className="h-3.5 w-3.5 mr-1 text-[#D62828]" />
+                                                                                <MapPin className="h-3.5 w-3.5 mr-1 text-[#D5A64A]" />
                                                                                 {membership.branchName}
                                                                             </div>
                                                                             <div className={`flex items-center text-[10px] font-bold px-2 py-1 rounded ${
                                                                                 membership.notes?.toLowerCase().includes('upgrade')
-                                                                                ? 'text-[#FF8A00] bg-amber-400/10'
-                                                                                : 'text-[#087BEB] bg-[#087BEB]/10'
+                                                                                ? 'text-[#D5A64A] bg-amber-400/10'
+                                                                                : 'text-[#D5A64A] bg-[#D5A64A]/10'
                                                                             }`}>
                                                                                 <ArrowRight className="h-3 w-3 mr-1 animate-bounce-x" /> ACTIVE SOON
                                                                             </div>
@@ -347,13 +347,13 @@ const MembershipTimelineModal: React.FC<MembershipTimelineModalProps> = ({ isOpe
                                                                         {membership.notes && (
                                                                             <div className={`mt-3 flex items-start space-x-2 rounded-lg p-2.5 ${
                                                                                 membership.notes.toLowerCase().includes('upgrade')
-                                                                                ? 'bg-[#087BEB]/10 border border-[#087BEB]/40 animate-slide-in-left'
-                                                                                : 'bg-[#087BEB]/10 border border-[#087BEB]/20'
+                                                                                ? 'bg-[#D5A64A]/10 border border-[#D5A64A]/40 animate-slide-in-left'
+                                                                                : 'bg-[#D5A64A]/10 border border-[#D5A64A]/20'
                                                                             }`}>
                                                                                 <FileText className={`h-3.5 w-3.5 mt-0.5 flex-shrink-0 ${
                                                                                     membership.notes.toLowerCase().includes('upgrade')
-                                                                                    ? 'text-[#FF8A00]'
-                                                                                    : 'text-[#087BEB]'
+                                                                                    ? 'text-[#D5A64A]'
+                                                                                    : 'text-[#D5A64A]'
                                                                                 }`} />
                                                                                 <p className={`text-xs leading-relaxed ${
                                                                                     membership.notes.toLowerCase().includes('upgrade')
@@ -376,13 +376,13 @@ const MembershipTimelineModal: React.FC<MembershipTimelineModalProps> = ({ isOpe
                         </div>
 
                         {/* Footer */}
-                        <div className="flex items-center justify-between border-t border-[#087BEB]/20 bg-[#111C2E] px-5 py-4 sm:px-6">
+                        <div className="flex items-center justify-between border-t border-[#D5A64A]/20 bg-[#1B1712] px-5 py-4 sm:px-6">
                             <div className="text-xs text-gray-500">
-                                Total <span className="text-[#087BEB] font-bold">{data?.totalMemberships || 0}</span> membership record{(data?.totalMemberships || 0) !== 1 ? 's' : ''}
+                                Total <span className="text-[#D5A64A] font-bold">{data?.totalMemberships || 0}</span> membership record{(data?.totalMemberships || 0) !== 1 ? 's' : ''}
                             </div>
                             <button
                                 onClick={onClose}
-                                className="rounded-xl bg-gradient-to-r from-[#087BEB] via-[#168BFF] to-[#FF6500] px-7 py-2.5 font-bold text-white shadow-lg shadow-[#087BEB]/20 transition-all hover:-translate-y-0.5 hover:brightness-110"
+                                className="rounded-xl bg-gradient-to-r from-[#D5A64A] via-[#FFD43B] to-[#B98A3D] px-7 py-2.5 font-bold text-white shadow-lg shadow-[#D5A64A]/20 transition-all hover:-translate-y-0.5 hover:brightness-110"
                             >
                                 Close
                             </button>

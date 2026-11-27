@@ -217,7 +217,7 @@ const ProfileModal: React.FC<ProfileModalProps> = memo(({ isOpen, onClose, onUse
     try {
       // Prepare the data to send to the API - only include changed fields
       const updateData: any = {};
-      
+
       // Only include fields that have been modified
       if (editableUser.email !== user.email) {
         updateData.email = editableUser.email;
@@ -267,11 +267,11 @@ const ProfileModal: React.FC<ProfileModalProps> = memo(({ isOpen, onClose, onUse
       }
     } catch (error: any) {
       console.error('Error updating profile:', error);
-      
+
       // Check if it's the email conflict error and display specific message
       const errorMessage = error.message || 'An error occurred while updating your profile';
       const isEmailConflictError = errorMessage === "Email already exists for another user";
-      
+
       setError(errorMessage);
 
       // Show error toast with the specific message
@@ -297,200 +297,217 @@ const ProfileModal: React.FC<ProfileModalProps> = memo(({ isOpen, onClose, onUse
 
   if (!isOpen) return null;
 
+  const readOnlyField = 'flex min-h-[48px] items-center rounded-xl border border-[#3A3024] bg-[#100E0B] px-4 py-3 text-sm font-medium text-[#F5F0E7] shadow-inner shadow-black/20';
+
+  const roleBadgeClass =
+    user.role === 'Trainer'
+      ? 'vfc-badge-gold'
+      : user.role === 'Admin'
+        ? 'vfc-badge-neutral'
+        : 'vfc-badge-gold';
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 backdrop-blur-sm">
-      <div className={`bg-[#23292F] rounded-2xl shadow-2xl w-full max-w-xl p-8 relative border border-gray-700 transition-all duration-300 ${animateIn ? 'opacity-100 transform-none' : 'opacity-0 -translate-y-4'}`}>
+    <div className="vfc-overlay z-50">
+      <div
+        className={`vfc-modal w-full max-w-2xl overflow-hidden rounded-2xl border border-[#5A4524] bg-[#171411] shadow-[0_28px_90px_rgba(0,0,0,0.7)] ${animateIn ? '' : 'opacity-0'}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="My Profile"
+      >
         {/* Header with close button */}
-        <div className="flex justify-between items-center mb-3 pb-1">
-          <div className="flex items-center">
-            <div className="bg-[#7BC843]/20 p-2 rounded-lg mr-3">
-              <User className="h-6 w-6 text-[#7BC843]" />
+        <div className="vfc-modal-header border-b border-[#3A3024] bg-gradient-to-r from-[#211B12] via-[#171411] to-[#211B12] px-6 py-5">
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#D5A64A]/35 bg-[#D5A64A]/10 text-[#D5A64A] shadow-[0_0_24px_rgba(213,166,74,0.12)]">
+              <User className="h-6 w-6" />
             </div>
-            <h2 className="text-2xl font-bold text-white">
-              My Profile
-            </h2>
+            <div>
+              <h2 className="font-display text-xl font-bold uppercase tracking-wide text-[#F5F0E7]">My Profile</h2>
+              <p className="mt-1 text-xs text-[#B9AFA1]">
+                {isEditing ? "Update your personal information below." : "View and manage your personal information."}
+              </p>
+            </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="text-gray-400 hover:text-white text-xl font-bold p-1.5 rounded-full hover:bg-gray-700 transition-all"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#453927] bg-[#211B12] text-[#B9AFA1] transition hover:border-[#D5A64A] hover:bg-[#302820] hover:text-[#F5F0E7]"
             aria-label="Close"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <p className="text-gray-400 text-sm mb-6 border-b border-gray-700 pb-4">
-          {isEditing ? "Update your personal information below." : "View and manage your personal information."}
-        </p>
-
-        {/* Loading indicator */}
-        {isLoading && !error && (
-          <div className="flex items-center justify-center my-12">
-            <div className="w-8 h-8 border-4 border-[#7BC843]/20 border-t-[#7BC843] rounded-full animate-spin"></div>
-            <span className="ml-3 text-gray-300">Loading profile data...</span>
-          </div>
-        )}
-
-        {/* Error message */}
-        {error && (
-          <div className="mb-6 p-4 bg-red-500/20 border border-red-500/40 rounded-lg text-red-400 text-sm flex items-start animate-fadeIn">
-            <AlertCircle className="h-5 w-5 mr-3 mt-0.5 text-red-400 flex-shrink-0" />
-            <div>{error}</div>
-          </div>
-        )}
-
-        {!isLoading && !error && (
-          <>
-            {/* Profile Header */}
-            <div className="flex flex-col items-center mb-8">
-              <div className="w-20 h-20 bg-[#7BC843] rounded-full flex items-center justify-center text-3xl font-bold text-black mb-3 shadow-lg">
-                {user.fullName.charAt(0) || 'U'}
-              </div>
-              <div className="text-2xl font-bold text-white mb-1">
-                {isEditing ? (
-                  <input
-                    type="text"
-                    name="fullName"
-                    value={editableUser.fullName}
-                    onChange={handleInputChange}
-                    className="bg-gray-800/50 border border-gray-600 rounded-lg px-4 py-2 text-white text-center focus:ring-2 focus:ring-[#7BC843] focus:border-transparent transition-colors"
-                    disabled // Name is not editable in this version
-                  />
-                ) : (
-                  user.fullName
-                )}
-              </div>
-              <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${user.role === 'Trainer' ? 'bg-[#D4AF37]/80 text-white' :
-                user.role === 'Admin' ? 'bg-purple-600/80 text-white' : 'bg-green-600/80 text-white'
-                }`}>
-                {user.role || 'Member'}
-              </span>
+        <div className="vfc-modal-body scrollbar-thin max-h-[72vh] space-y-7 overflow-y-auto bg-[#171411] px-6 py-6">
+          {/* Loading indicator */}
+          {isLoading && !error && (
+            <div className="my-12 flex items-center justify-center">
+              <div className="vfc-spinner !h-8 !w-8 !border-[3px]"></div>
+              <span className="ml-3 text-vfc-muted">Loading profile data...</span>
             </div>
+          )}
 
-            {/* Profile Details */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-gray-200 mb-6">
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-gray-300">Gender</label>
-                {isEditing ? (
-                  <select
-                    name="gender"
-                    value={editableUser.gender}
-                    onChange={(e) => setEditableUser({ ...editableUser, gender: e.target.value })}
-                    className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600 text-white rounded-lg focus:ring-2 focus:ring-[#7BC843] focus:border-transparent transition-colors"
-                  >
-                    <option value="">Select Gender</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Other">Other</option>
-                  </select>
-                ) : (
-                  <div className="text-white px-4 py-3 bg-gray-800/30 rounded-lg border border-gray-700/50">{user.gender || '-'}</div>
-                )}
+          {/* Error message */}
+          {error && (
+            <div role="alert" className="animate-fade-in flex items-start rounded-lg border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-400">
+              <AlertCircle className="mr-3 mt-0.5 h-5 w-5 flex-shrink-0 text-red-400" />
+              <div>{error}</div>
+            </div>
+          )}
+
+          {!isLoading && !error && (
+            <>
+              {/* Profile Header */}
+              <div className="relative mb-2 flex flex-col items-center rounded-2xl border border-[#4B3A22] bg-gradient-to-br from-[#241D13] via-[#191612] to-[#100E0B] px-8 py-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+                <div className="mb-3 flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#F0C66A] bg-gradient-to-br from-[#FFD66B] via-[#D5A64A] to-[#9C6B20] font-display text-5xl font-bold text-[#171411] shadow-[0_0_35px_rgba(213,166,74,0.24)] ring-4 ring-[#D5A64A]/10">
+                  {user.fullName.charAt(0) || 'U'}
+                </div>
+                <div className="mb-2 text-center font-display text-2xl font-bold tracking-wide text-[#F5F0E7]">
+                  {isEditing ? (
+                    <input
+                      type="text"
+                      name="fullName"
+                      value={editableUser.fullName}
+                      onChange={handleInputChange}
+                      className="vfc-input text-center"
+                      disabled // Name is not editable in this version
+                    />
+                  ) : (
+                    user.fullName
+                  )}
+                </div>
+                <span className={`vfc-badge ${roleBadgeClass} !border-[#D5A64A]/40 !bg-[#D5A64A]/10 !text-[#E6BC69]`}>
+                  {user.role || 'Member'}
+                </span>
               </div>
 
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-gray-300">Email</label>
-                {isEditing ? (
-                  <input
-                    type="email"
-                    name="email"
-                    value={editableUser.email}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600 text-white rounded-lg focus:ring-2 focus:ring-[#7BC843] focus:border-transparent transition-colors"
-                  />
-                ) : (
-                  <div className="text-white px-4 py-3 bg-gray-800/30 rounded-lg border border-gray-700/50">{user.email || '-'}</div>
-                )}
-              </div>
+              {/* Profile Details */}
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div>
+                  <label className="vfc-label">Gender</label>
+                  {isEditing ? (
+                    <select
+                      name="gender"
+                      value={editableUser.gender}
+                      onChange={(e) => setEditableUser({ ...editableUser, gender: e.target.value })}
+                      className="vfc-select"
+                    >
+                      <option value="">Select Gender</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  ) : (
+                    <div className={readOnlyField}>{user.gender || '-'}</div>
+                  )}
+                </div>
 
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-gray-300">Phone</label>
-                {isEditing ? (
-                  <input
-                    type="text"
-                    name="phone"
-                    value={editableUser.phone}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600 text-white rounded-lg focus:ring-2 focus:ring-[#7BC843] focus:border-transparent transition-colors"
-                  />
-                ) : (
-                  <div className="text-white px-4 py-3 bg-gray-800/30 rounded-lg border border-gray-700/50">{user.phone || '-'}</div>
-                )}
-              </div>
+                <div>
+                  <label className="vfc-label">Email</label>
+                  {isEditing ? (
+                    <input
+                      type="email"
+                      name="email"
+                      value={editableUser.email}
+                      onChange={handleInputChange}
+                      className="vfc-input"
+                    />
+                  ) : (
+                    <div className={`${readOnlyField} break-all`}>{user.email || '-'}</div>
+                  )}
+                </div>
 
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-gray-300">Branch</label>
-                <div className="text-white px-4 py-3 bg-gray-800/30 rounded-lg border border-gray-700/50">{user.branchName || '-'}</div>
-              </div>
+                <div>
+                  <label className="vfc-label">Phone</label>
+                  {isEditing ? (
+                    <input
+                      type="text"
+                      name="phone"
+                      value={editableUser.phone}
+                      onChange={handleInputChange}
+                      className="vfc-input"
+                    />
+                  ) : (
+                    <div className={readOnlyField}>{user.phone || '-'}</div>
+                  )}
+                </div>
 
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-gray-300">Date of Joining</label>
-                <div className="text-white px-4 py-3 bg-gray-800/30 rounded-lg border border-gray-700/50">
-                  {user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '-'}
+                <div>
+                  <label className="vfc-label">Branch</label>
+                  <div className={readOnlyField}>{user.branchName || '-'}</div>
+                </div>
+
+                <div>
+                  <label className="vfc-label">Date of Joining</label>
+                  <div className={readOnlyField}>
+                    {user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '-'}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="vfc-label">Date of Birth</label>
+                  {isEditing ? (
+                    <CustomCalendar
+                      value={editableUser.dob ? editableUser.dob.split('T')[0] : ''}
+                      onChange={(date) => handleInputChange({ target: { name: 'dob', value: date } } as any)}
+                      placeholder="Select date of birth"
+                    />
+                  ) : (
+                    <div className={readOnlyField}>
+                      {user.dob ? new Date(user.dob).toLocaleDateString() : '-'}
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <label className="vfc-label">Role</label>
+                  <div className={readOnlyField}>{user.role || '-'}</div>
                 </div>
               </div>
-
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-gray-300">Date of Birth</label>
-                {isEditing ? (
-                  <CustomCalendar
-                    value={editableUser.dob ? editableUser.dob.split('T')[0] : ''}
-                    onChange={(date) => handleInputChange({ target: { name: 'dob', value: date } } as any)}
-                    placeholder="Select date of birth"
-                  />
-                ) : (
-                  <div className="text-white px-4 py-3 bg-gray-800/30 rounded-lg border border-gray-700/50">
-                    {user.dob ? new Date(user.dob).toLocaleDateString() : '-'}
-                  </div>
-                )}
-              </div>
-
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-gray-300">Role</label>
-                <div className="text-white px-4 py-3 bg-gray-800/30 rounded-lg border border-gray-700/50">{user.role || '-'}</div>
-              </div>
-            </div>
-          </>
-        )}
+            </>
+          )}
+        </div>
 
         {/* Action Buttons */}
         {!isLoading && !error && (
-          <div className="flex justify-end pt-5 mt-2 border-t border-gray-700">
+          <div className="vfc-modal-footer border-t border-[#3A3024] bg-[#100E0B] px-6 py-4">
             {isEditing ? (
               <>
                 <button
+                  type="button"
                   onClick={() => {
                     setIsEditing(false);
                     setEditableUser({ ...user });
                   }}
-                  className="px-5 py-2 mr-3 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition-colors flex items-center shadow-sm"
+                  className="vfc-btn vfc-btn-secondary"
                   disabled={isLoading}
                 >
-                  <X className="h-4 w-4 mr-2" /> Cancel
+                  <X className="h-4 w-4" /> Cancel
                 </button>
                 <button
+                  type="button"
                   onClick={handleSave}
-                  className="px-5 py-2 bg-[#7BC843] text-black rounded-lg hover:bg-green-500 transition-all flex items-center font-medium disabled:opacity-50 disabled:cursor-not-allowed shadow-lg transform hover:scale-[1.02] active:scale-[0.98]"
+                  className="vfc-btn vfc-btn-primary !rounded-xl !border-[#D5A64A] !bg-gradient-to-r !from-[#E8BD61] !to-[#C58E2D] !font-bold !text-[#171411] shadow-[0_8px_22px_rgba(213,166,74,0.18)] hover:!brightness-110"
                   disabled={isLoading}
                 >
                   {isLoading ? (
                     <>
-                      <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin mr-2"></div>
+                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-black border-t-transparent"></div>
                       Saving...
                     </>
                   ) : (
                     <>
-                      <Save className="h-4 w-4 mr-2" /> Save Changes
+                      <Save className="h-4 w-4" /> Save Changes
                     </>
                   )}
                 </button>
               </>
             ) : (
               <button
+                type="button"
                 onClick={() => setIsEditing(true)}
-                className="px-5 py-2 bg-[#7BC843] text-black rounded-lg hover:bg-green-500 transition-all flex items-center font-medium shadow-lg transform hover:scale-[1.02] active:scale-[0.98]"
+                className="vfc-btn vfc-btn-primary"
               >
-                <Edit className="h-4 w-4 mr-2" /> Edit Profile
+                <Edit className="h-4 w-4" /> Edit Profile
               </button>
             )}
           </div>

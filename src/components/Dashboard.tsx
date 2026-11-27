@@ -123,7 +123,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
   // Full Page Skeleton Loader Component with Shimmer Effect
   const SkeletonLoader = () => (
-    <div className="space-y-6 bg-[#080D18] p-6 rounded-lg animate-pulse">
+    <div className="space-y-6 bg-[#171411] p-6 rounded-lg animate-pulse">
       <style>
         {`
           @keyframes shimmer {
@@ -135,7 +135,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
             }
           }
           .shimmer {
-            background: linear-gradient(90deg, #1B2638 25%, #243449 50%, #1B2638 75%);
+            background: linear-gradient(90deg, #302820 25%, #302820 50%, #302820 75%);
             background-size: 200% 100%;
             animation: shimmer 2.5s infinite ease-in-out;
           }
@@ -150,7 +150,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
       {/* Stats Cards Skeleton */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
         {[...Array(5)].map((_, i) => (
-          <div key={i} className="bg-[#111827] rounded-xl shadow-sm p-6">
+          <div key={i} className="bg-[#171411] rounded-xl shadow-sm p-6">
             <div className="flex items-center justify-between mb-4">
               <div className="shimmer h-12 w-12 rounded-lg"></div>
             </div>
@@ -163,7 +163,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
       {/* Charts and Quick Actions Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Member Growth Chart Skeleton */}
-        <div className="lg:col-span-5 bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-6">
+        <div className="lg:col-span-5 bg-[#171411] rounded-xl shadow-sm border border-[#D5A64A] border-opacity-30 p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="shimmer h-6 w-36 rounded"></div>
             <div className="shimmer h-5 w-5 rounded"></div>
@@ -173,12 +173,12 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
               <div key={i} className="shimmer flex-1 rounded" style={{ height: `${Math.random() * 70 + 30}%` }}></div>
             ))}
           </div>
-          <div className="mt-20 grid grid-cols-2 gap-4 pt-4 border-t border-gray-600">
-            <div className="bg-gray-800 rounded-lg p-3">
+          <div className="mt-20 grid grid-cols-2 gap-4 pt-4 border-t border-[#353535]">
+            <div className="bg-[#181818] rounded-lg p-3">
               <div className="shimmer h-4 w-24 rounded mb-2"></div>
               <div className="shimmer h-6 w-16 rounded"></div>
             </div>
-            <div className="bg-gray-800 rounded-lg p-3">
+            <div className="bg-[#181818] rounded-lg p-3">
               <div className="shimmer h-4 w-28 rounded mb-2"></div>
               <div className="shimmer h-6 w-16 rounded"></div>
             </div>
@@ -187,7 +187,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
         {/* Quick Actions Skeleton */}
         <div className="lg:col-span-3 space-y-6">
-          <div className="bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-4 h-fit">
+          <div className="bg-[#171411] rounded-xl shadow-sm border border-[#D5A64A] border-opacity-30 p-4 h-fit">
             <div className="shimmer h-6 w-32 rounded mb-4"></div>
             <div className="flex flex-col gap-3">
               {[...Array(3)].map((_, i) => (
@@ -196,7 +196,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
             </div>
           </div>
           {/* Birthday Card Skeleton */}
-          <div className="bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-4 h-fit">
+          <div className="bg-[#171411] rounded-xl shadow-sm border border-[#D5A64A] border-opacity-30 p-4 h-fit">
             <div className="flex items-center space-x-2 mb-4">
               <div className="shimmer h-8 w-8 rounded-lg"></div>
               <div>
@@ -209,14 +209,14 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
         </div>
 
         {/* Recent Activities Skeleton */}
-        <div className="lg:col-span-4 bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-4">
+        <div className="lg:col-span-4 bg-[#171411] rounded-xl shadow-sm border border-[#D5A64A] border-opacity-30 p-4">
           <div className="flex items-center justify-between mb-4">
             <div className="shimmer h-6 w-36 rounded"></div>
             <div className="shimmer h-8 w-20 rounded"></div>
           </div>
           <div className="space-y-3">
             {[...Array(5)].map((_, i) => (
-              <div key={i} className="flex items-start gap-3 p-3 bg-gray-800/50 rounded-lg">
+              <div key={i} className="flex items-start gap-3 p-3 bg-[#181818]/50 rounded-lg">
                 <div className="shimmer h-8 w-8 rounded-full flex-shrink-0"></div>
                 <div className="flex-1 space-y-2">
                   <div className="shimmer h-4 w-full rounded"></div>
@@ -231,14 +231,14 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
       {/* Revenue and Charts Row Skeleton */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Revenue Summary Skeleton */}
-        <div className="lg:col-span-8 bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-6">
+        <div className="lg:col-span-8 bg-[#171411] rounded-xl shadow-sm border border-[#D5A64A] border-opacity-30 p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="shimmer h-6 w-40 rounded"></div>
             <div className="shimmer h-5 w-5 rounded"></div>
           </div>
           <div className="grid grid-cols-3 gap-4 mb-6">
             {[...Array(3)].map((_, i) => (
-              <div key={i} className="bg-gray-800 rounded-lg p-4">
+              <div key={i} className="bg-[#181818] rounded-lg p-4">
                 <div className="shimmer h-4 w-24 rounded mb-2"></div>
                 <div className="shimmer h-8 w-28 rounded"></div>
               </div>
@@ -248,7 +248,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
         </div>
 
         {/* Doughnut Chart Skeleton */}
-        <div className="lg:col-span-4 bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-6">
+        <div className="lg:col-span-4 bg-[#171411] rounded-xl shadow-sm border border-[#D5A64A] border-opacity-30 p-6">
           <div className="shimmer h-6 w-36 rounded mb-4"></div>
           <div className="flex items-center justify-center">
             <div className="shimmer h-48 w-48 rounded-full"></div>
@@ -1829,7 +1829,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
       value: isLoadingStats ? 'Loading...' : totalMembers.toLocaleString(),
       trend: 'up',
       icon: Users,
-      color: 'bg-[#087BEB]'
+      color: 'bg-[#D5A64A]'
     },
     {
       title: 'Active Members',
@@ -1843,14 +1843,14 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
       value: isLoadingStats ? 'Loading...' : inactiveMembers.toLocaleString(),
       trend: 'up',
       icon: UserRoundX,
-      color: 'bg-orange-500'
+      color: 'bg-amber-500'
     },
     {
       title: "This Month's Revenue",
       value: isLoadingStats ? 'Loading...' : `₹${currentStats.thisMonthRevenue.toLocaleString()}`,
       trend: 'up',
       icon: IndianRupee,
-      color: 'bg-[#087BEB]'
+      color: 'bg-[#D5A64A]'
     },
     {
       title: 'Pending Payments',
@@ -1936,8 +1936,8 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
             label: 'New Members',
             data: zeroData,
             backgroundColor: 'rgba(212, 175, 55, 0.2)',
-            borderColor: '#087BEB',
-            pointBackgroundColor: '#087BEB',
+            borderColor: '#D5A64A',
+            pointBackgroundColor: '#D5A64A',
             pointBorderColor: '#fff',
             pointRadius: 4,
             tension: 0.3,
@@ -1946,9 +1946,9 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
           {
             label: 'Cumulative Total',
             data: zeroData,
-            backgroundColor: 'rgba(59, 130, 246, 0.2)',
-            borderColor: '#3b82f6',
-            pointBackgroundColor: '#3b82f6',
+            backgroundColor: 'rgba(213, 166, 74, 0.2)',
+            borderColor: '#D5A64A',
+            pointBackgroundColor: '#D5A64A',
             pointBorderColor: '#fff',
             pointRadius: 4,
             tension: 0.3,
@@ -1994,9 +1994,9 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
             return {
               ...dataset,
               data: filteredData,
-              backgroundColor: datasetIndex === 0 ? 'rgba(212, 175, 55, 0.2)' : 'rgba(59, 130, 246, 0.2)',
-              borderColor: datasetIndex === 0 ? '#087BEB' : '#3b82f6',
-              pointBackgroundColor: datasetIndex === 0 ? '#087BEB' : '#3b82f6',
+              backgroundColor: datasetIndex === 0 ? 'rgba(212, 175, 55, 0.2)' : 'rgba(213, 166, 74, 0.2)',
+              borderColor: datasetIndex === 0 ? '#D5A64A' : '#D5A64A',
+              pointBackgroundColor: datasetIndex === 0 ? '#D5A64A' : '#D5A64A',
               pointBorderColor: '#fff',
               pointRadius: 4,
               tension: 0.3,
@@ -2049,9 +2049,9 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
             return {
               ...dataset,
               data: filteredData,
-              backgroundColor: datasetIndex === 0 ? 'rgba(212, 175, 55, 0.2)' : 'rgba(59, 130, 246, 0.2)',
-              borderColor: datasetIndex === 0 ? '#087BEB' : '#3b82f6',
-              pointBackgroundColor: datasetIndex === 0 ? '#087BEB' : '#3b82f6',
+              backgroundColor: datasetIndex === 0 ? 'rgba(212, 175, 55, 0.2)' : 'rgba(213, 166, 74, 0.2)',
+              borderColor: datasetIndex === 0 ? '#D5A64A' : '#D5A64A',
+              pointBackgroundColor: datasetIndex === 0 ? '#D5A64A' : '#D5A64A',
               pointBorderColor: '#fff',
               pointRadius: 4,
               tension: 0.3,
@@ -2110,10 +2110,10 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
       datasets: [
         {
           data: chartData.data,
-          backgroundColor: ['rgba(8, 123, 235, 0.92)', 'rgba(255, 101, 0, 0.92)'],
-          borderColor: ['#087BEB', '#FF6500'],
+          backgroundColor: ['rgba(213, 166, 74, 0.92)', 'rgba(185, 133, 36, 0.92)'],
+          borderColor: ['#D5A64A', '#D5A64A'],
           borderWidth: 2,
-          hoverBackgroundColor: ['#1597FF', '#FF8A00'],
+          hoverBackgroundColor: ['#D5A64A', '#E6A800'],
           hoverBorderWidth: 3,
         },
       ],
@@ -2207,7 +2207,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
       {
         name: 'Total Revenue',
         value: chartData.data[0],
-        color: '#087BEB',
+        color: '#D5A64A',
         percentage: chartData.total > 0 ? Math.round((chartData.data[0] / chartData.total) * 100) : 0
       },
       {
@@ -2256,8 +2256,8 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                       className="rc-revenue-progress-fill"
                       style={{
                         width: `${item.percentage}%`,
-                        backgroundColor: '#ff6500',
-                        ['--rc-revenue-fill' as any]: 'linear-gradient(90deg, #ff6500 0%, #ff9a3d 100%)'
+                        backgroundColor: '#D5A64A',
+                        ['--rc-revenue-fill' as any]: 'linear-gradient(90deg, #D5A64A 0%, #E6A800 100%)'
                       }}
                     />
                   </div>
@@ -2280,427 +2280,162 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
       {showActivitiesPage ? (
         <Activities onBack={() => setShowActivitiesPage(false)} />
       ) : (
-        <div className="rc-dashboard-redesign space-y-7 bg-[#080D18] p-4 sm:p-6 lg:p-7 rounded-2xl">
+        <div className="rc-dashboard-redesign space-y-7 bg-[#171411] p-4 sm:p-6 lg:p-7 rounded-2xl">
 
           <style>{`
+            /* VENKAT FITNESS — distinct performance command-centre layout */
             .rc-dashboard-redesign {
-              --rc-red: #e6321b;
-              --rc-red-dark: #8f170e;
-              --rc-black: #090909;
-              --rc-card: #141414;
-              --rc-muted: #aaa;
-              color: #f7f5f2;
-              background: #090909 !important;
+              --vf-bg: #0b0a09;
+              --vf-panel: #171411;
+              --vf-panel-2: #211b15;
+              --vf-gold: #D5A64A;
+              --vf-gold-bright: #F0C56A;
+              --vf-muted: #B9AFA1;
+              color: #F5F0E7 !important;
+              background: var(--vf-bg) !important;
+              padding: 18px !important;
               border-radius: 0 !important;
-              padding: 0 !important;
-              overflow: hidden;
+              overflow: visible !important;
             }
-            /* Editorial fitness campaign hero */
-            .rc-dashboard-redesign > .mb-4 {
-              position: relative;
-              isolation: isolate;
-              overflow: hidden;
-              min-height: clamp(210px, 23vw, 285px);
-              display: flex;
-              align-items: center;
-              padding: clamp(24px, 3vw, 42px) !important;
-              margin: 0 0 18px !important;
-              border: 0 !important;
-              border-radius: 0 !important;
-              background:
-                radial-gradient(ellipse at 78% 35%, rgba(8,123,235,.48), transparent 34%),
-                linear-gradient(110deg,#080d18 0%,#152b48 38%,#9f2418 72%,#e6321b 100%) !important;
-              box-shadow: inset 0 -90px 100px rgba(0,0,0,.25);
-            }
-            .rc-dashboard-redesign > .mb-4:before {
-              content: "STRONGER";
-              position: absolute;
-              z-index: -1;
-              right: -2%;
-              top: 7%;
-              color: rgba(8,123,235,.17);
-              font-size: clamp(72px, 12vw, 170px);
-              line-height: .78;
-              font-weight: 1000;
-              letter-spacing: -.095em;
-              white-space: nowrap;
-              transform: scaleY(1.12);
-            }
-            .rc-dashboard-redesign > .mb-4:after { content: none !important; }
-            .rc-dashboard-redesign > .mb-4 h3 {
-              position: relative;
-              max-width: 610px;
-              margin-top: 18px;
-              color: #fff !important;
-              font-size: clamp(38px, 4.6vw, 64px) !important;
-              line-height: .91 !important;
-              font-weight: 950 !important;
-              letter-spacing: -.075em;
-              text-transform: uppercase;
-              text-wrap: balance;
-            }
-            .rc-dashboard-redesign > .mb-4 h3:after { content: none !important; }
-            /* Metric strip */
-            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 > div:nth-child(odd) {
-              box-shadow: inset 0 3px 0 rgba(8,123,235,.72) !important;
-            }
-            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 > div:nth-child(even) {
-              box-shadow: inset 0 3px 0 rgba(230,50,27,.72) !important;
-            }
-            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 {
-              gap: 14px !important;
-              background: transparent !important;
-              margin: 0 0 30px !important;
-              align-items: stretch;
-            }
+
+            /* No promotional hero: dashboard begins directly with live data. */
+
+            /* Restore the original KPI card layout; only the silhouette is updated. */
             .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 > div {
-              position: relative;
+              border: 1px solid rgba(213,166,74,.48) !important;
+              border-radius: 28px 0 28px 0 !important;
+              background: #171411 !important;
+              box-shadow: 0 3px 12px rgba(213,166,74,.10), 0 8px 20px rgba(0,0,0,.18) !important;
               overflow: hidden;
-              min-height: 154px;
-              min-width: 0;
-              padding: 22px !important;
-              border: 1px solid rgba(8,123,235,.24) !important;
-              border-radius: 14px !important;
-              background: linear-gradient(145deg,#14243a,#15191f 58%,#211714) !important;
-              box-shadow: 0 8px 24px rgba(0,0,0,.18) !important;
-              transition: background .2s ease, transform .2s ease;
+              transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
             }
             .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 > div:hover {
+              border-color: rgba(240,197,106,.82) !important;
+              box-shadow: 0 5px 18px rgba(213,166,74,.16), 0 10px 24px rgba(0,0,0,.24) !important;
               transform: translateY(-2px);
-              border-color: rgba(8,123,235,.55) !important;
-              background: linear-gradient(145deg,#18304a,#1c1b1d 58%,#2b1712) !important;
             }
-            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 > div h3 {
-              margin-top: 22px;
-              font-size: clamp(30px,3vw,42px) !important;
-              line-height: 1;
-              letter-spacing: -.06em;
+
+            /* Asymmetric analytics workspace */
+            .rc-dashboard-redesign .lg\:col-span-5,
+            .rc-dashboard-redesign .lg\:col-span-7,
+            .rc-dashboard-redesign .lg\:col-span-3,
+            .rc-dashboard-redesign .lg\:col-span-4 { min-width: 0; }
+            .rc-dashboard-redesign > .grid.grid-cols-1.lg\:grid-cols-12 {
+              gap: 14px !important;
+              align-items: start;
             }
-            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 > div p {
-              color: #b9b4b1 !important;
-              font-size: 10px !important;
-              text-transform: uppercase;
-              letter-spacing: .14em;
-            }
-            .rc-dashboard-redesign .lg\\:col-span-5,
-            .rc-dashboard-redesign .lg\\:col-span-7,
-            .rc-dashboard-redesign .lg\\:col-span-3,
-            .rc-dashboard-redesign .lg\\:col-span-4 { min-width: 0; }
-            .rc-dashboard-redesign .lg\\:col-span-5 > div,
-            .rc-dashboard-redesign .lg\\:col-span-3 > div,
-            .rc-dashboard-redesign .lg\\:col-span-4 > div,
-            .rc-dashboard-redesign .w-full > div,
-            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2 > div {
-              border: 1px solid rgba(255,255,255,.09) !important;
-              border-radius: 3px !important;
-              background: #151515 !important;
-              box-shadow: 0 18px 42px rgba(0,0,0,.24) !important;
-            }
-            .rc-dashboard-redesign > .grid.grid-cols-1.lg\\:grid-cols-12 > .lg\\:col-span-5 {
-              border-top: 3px solid #087BEB !important;
-              padding: 26px !important;
-            }
-            .rc-dashboard-redesign h3 { color: #fff; letter-spacing: -.035em; }
-            .rc-dashboard-redesign button { transition: transform .18s ease, filter .18s ease; }
-            .rc-dashboard-redesign button:hover { filter: brightness(1.1); transform: translateY(-2px); }
-            .rc-dashboard-redesign .bg-\\[\\#087BEB\\] {
-              background: #087BEB !important;
-              border: 0 !important;
-              border-radius: 8px !important;
-            }
-            /* Revenue chart: keep the chart clean and make progress fills visible. */
-            .rc-dashboard-redesign .rc-revenue-progress-track {
-              display: block !important;
-              width: 100% !important;
-              height: 11px !important;
-              overflow: hidden !important;
-              border: 0 !important;
-              border-radius: 9999px !important;
-              background: #263445 !important;
-              box-shadow: inset 0 1px 2px rgba(0,0,0,.22) !important;
-            }
-            .rc-dashboard-redesign .rc-revenue-progress-track > .rc-revenue-progress-fill {
-              display: block !important;
-              height: 100% !important;
-              min-width: 0 !important;
-              border: 0 !important;
-              border-radius: 9999px !important;
-              background: linear-gradient(90deg, #ff6500 0%, #ff9a3d 100%) !important;
-              opacity: 1 !important;
-              box-shadow: none !important;
-              transition: width .5s ease !important;
-            }
-            .rc-dashboard-redesign .rc-revenue-chart .w-full > div {
-              border: 0 !important;
-              border-radius: 0 !important;
-              background: transparent !important;
-              box-shadow: none !important;
-            }
-            .rc-dashboard-redesign .rc-revenue-chart .rc-revenue-progress-track {
-              background: #263445 !important;
-            }
-            @media (max-width: 640px) {
-              .rc-dashboard-redesign .rc-revenue-chart { min-height: 0 !important; }
-              .rc-dashboard-redesign .rc-revenue-chart .flex-col { gap: 12px !important; }
-              .rc-dashboard-redesign .rc-revenue-chart .sm\:w-\[38\%\] { width: 100% !important; }
-            }
-            .rc-dashboard-redesign .rc-subscription-breakdown-card {
-              background: #151515 !important;
-              border: 1px solid rgba(255,255,255,.09) !important;
-              border-radius: 12px !important;
-              padding: 28px 30px !important;
-              box-shadow: 0 12px 30px rgba(0,0,0,.16) !important;
-              font-family: inherit !important;
-            }
+            /* Match all dashboard content panels to the five KPI cards.
+               Attribute selectors avoid escaping Tailwind colons in CSS. */
+            .rc-dashboard-redesign > .grid.grid-cols-1.lg\\:grid-cols-12 > [class~="lg:col-span-5"],
+            .rc-dashboard-redesign [class~="lg:col-span-7"] > .w-full > div,
+            .rc-dashboard-redesign [class~="lg:col-span-3"] > div,
+            .rc-dashboard-redesign [class~="lg:col-span-4"] > div,
             .rc-dashboard-redesign .rc-subscription-breakdown-card,
-            .rc-dashboard-redesign .rc-subscription-breakdown-card * {
+            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2 > div {
+              border: 1px solid rgba(213,166,74,.48) !important;
+              border-radius: 28px 0 28px 0 !important;
+              background: #171411 !important;
+              box-shadow: 0 3px 12px rgba(213,166,74,.10), 0 8px 20px rgba(0,0,0,.18) !important;
+              overflow: hidden;
+              transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+            }
+            .rc-dashboard-redesign > .grid.grid-cols-1.lg\\:grid-cols-12 > [class~="lg:col-span-5"]:hover,
+            .rc-dashboard-redesign [class~="lg:col-span-7"] > .w-full > div:hover,
+            .rc-dashboard-redesign [class~="lg:col-span-3"] > div:hover,
+            .rc-dashboard-redesign [class~="lg:col-span-4"] > div:hover,
+            .rc-dashboard-redesign .rc-subscription-breakdown-card:hover,
+            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2 > div:hover {
+              border-color: rgba(240,197,106,.82) !important;
+              box-shadow: 0 5px 18px rgba(213,166,74,.16), 0 10px 24px rgba(0,0,0,.24) !important;
+              transform: translateY(-2px);
+            }
+            .rc-dashboard-redesign .lg\:col-span-7 > .grid,
+            .rc-dashboard-redesign .lg\:col-span-7 > div {
+              min-width: 0;
+            }
+            .rc-dashboard-redesign .lg\:col-span-3 > div,
+            .rc-dashboard-redesign .lg\:col-span-4 > div { padding: 16px !important; }
+            .rc-dashboard-redesign .rc-subscription-breakdown-card {
+              padding: 20px 22px !important;
               font-family: inherit !important;
             }
+            .rc-dashboard-redesign .rc-subscription-breakdown-card * { font-family: inherit !important; }
+            .rc-dashboard-redesign h3 { color: #F5F0E7 !important; letter-spacing: -.025em; }
+            .rc-dashboard-redesign button { transition: transform .18s ease, filter .18s ease, border-color .18s ease !important; }
+            .rc-dashboard-redesign button:hover { filter: brightness(1.08); }
+            .rc-dashboard-redesign select,
+            .rc-dashboard-redesign input {
+              background: #100e0c !important;
+              border: 1px solid rgba(213,166,74,.34) !important;
+              color: #F5F0E7 !important;
+              border-radius: 7px !important;
+            }
+            .rc-dashboard-redesign .bg-\[\#D5A64A\] { background: var(--vf-gold) !important; border: 0 !important; }
+            .rc-dashboard-redesign .bg-\[\#171411\] { background: #171411 !important; }
+            .rc-dashboard-redesign .border-\[\#D5A64A\] { border-color: rgba(213,166,74,.38) !important; }
+            .rc-dashboard-redesign .text-\[\#D5A64A\] { color: var(--vf-gold) !important; }
+            .rc-dashboard-redesign .text-gray-400 { color: #A79D90 !important; }
+            .rc-dashboard-redesign .text-gray-300 { color: #D0C6B8 !important; }
+            .rc-dashboard-redesign .text-white { color: #F5F0E7 !important; }
+            .rc-dashboard-redesign .border-t,
+            .rc-dashboard-redesign .border-b { border-color: rgba(213,166,74,.16) !important; }
+
+            /* Data bars and charts use a restrained metallic gold treatment */
+            .rc-dashboard-redesign .rc-revenue-progress-track,
             .rc-dashboard-redesign .rc-subscription-progress-track {
               display: block !important;
               position: relative !important;
-              height: 11px !important;
-              min-height: 11px !important;
+              height: 9px !important;
+              min-height: 9px !important;
               overflow: hidden !important;
-              background: #263445 !important;
-              box-shadow: inset 0 1px 2px rgba(0,0,0,.22) !important;
+              background: #393027 !important;
               border: 0 !important;
-              border-radius: 9999px !important;
-              isolation: isolate;
-            }
-            .rc-dashboard-redesign .rc-subscription-progress-track > .rc-subscription-progress-fill {
-              display: block !important;
-              position: absolute !important;
-              inset: 0 auto 0 0 !important;
-              height: 100% !important;
-              min-height: 100% !important;
-              background: linear-gradient(90deg, #ff6500 0%, #ff9a3d 100%) !important;
-              background-image: linear-gradient(90deg, #ff6500 0%, #ff9a3d 100%) !important;
-              opacity: 1 !important;
-              border: 0 !important;
-              border-radius: 9999px !important;
-              box-shadow: none !important;
-              z-index: 1 !important;
-            }
-            .rc-dashboard-redesign .rc-subscription-breakdown-title {
-              color: #d6dbe5 !important;
-              font-size: 20px !important;
-              font-weight: 600 !important;
-              letter-spacing: -.03em !important;
-              text-transform: none;
-            }
-            .rc-dashboard-redesign .rc-subscription-breakdown-subtitle {
-              color: #9ca6b5 !important;
-              font-size: 14px !important;
-              font-weight: 400 !important;
-              margin-top: 6px !important;
-            }
-            .rc-dashboard-redesign .rc-subscription-period-label {
-              color: #d4d9e2 !important;
-              font-size: 15px !important;
-              font-weight: 400 !important;
-            }
-            .rc-dashboard-redesign .rc-subscription-period-value {
-              color: #f8fafc !important;
-              font-size: 15px !important;
-              font-weight: 600 !important;
-            }
-            .rc-dashboard-redesign .rc-subscription-period-percent {
-              color: #9ca6b5 !important;
-              font-weight: 400 !important;
-              margin-left: 8px;
-            }
-            @media (max-width: 640px) {
-              .rc-dashboard-redesign .rc-subscription-breakdown-card { padding: 22px 18px !important; border-radius: 16px !important; }
-              .rc-dashboard-redesign .rc-subscription-breakdown-title { font-size: 18px !important; }
-              .rc-dashboard-redesign .rc-subscription-breakdown-subtitle { font-size: 13px !important; }
-            }
-            .rc-dashboard-redesign .bg-\\[\\#111827\\] { background-color: #151515 !important; }
-            .rc-dashboard-redesign .border-\\[\\#087BEB\\] { border-color: rgba(8,123,235,.48) !important; }
-            .rc-dashboard-redesign .text-\\[\\#087BEB\\] { color: #1597ff !important; }
-            .rc-dashboard-redesign select,
-            .rc-dashboard-redesign input { background-color: #101010 !important; border-color: rgba(8,123,235,.45) !important; color: #fff !important; }
-            .rc-dashboard-redesign .text-gray-400 { color: #aaa !important; }
-            .rc-dashboard-redesign .text-white { color: #f7f5f2 !important; }
-            .rc-dashboard-redesign .border-t { border-color: rgba(255,255,255,.13) !important; }
-            @media (max-width: 1023px) {
-              .rc-dashboard-redesign > .mb-4 { min-height: 230px; padding: 26px 24px !important; }
-              .rc-dashboard-redesign > .mb-4:after { left: 24px; }
-            }
-            @media (max-width: 640px) {
-              .rc-dashboard-redesign { padding: 0 !important; }
-              .rc-dashboard-redesign > .mb-4 { min-height: 220px; padding: 24px 18px !important; }
-              .rc-dashboard-redesign > .mb-4:after { left: 18px; top: 20px; font-size: 8px; }
-              .rc-dashboard-redesign > .mb-4 h3 { margin-top: 24px; font-size: 38px !important; }
-              .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 { gap: 10px !important; }
-              .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 > div { min-height: 128px; padding: 16px !important; border-radius: 12px !important; }
-            }
-
-            /* RC FITNESS dashboard visual refresh — styling only */
-            .rc-dashboard-redesign {
-              --rc-blue: #087BEB;
-              --rc-orange: #FF6500;
-              color: #F8FAFC !important;
-              background: #080D18 !important;
-              padding: 16px !important;
-              border-radius: 18px !important;
-              overflow: visible !important;
-            }
-            .rc-dashboard-redesign > .mb-4 {
-              min-height: clamp(150px, 17vw, 205px) !important;
-              margin: 0 0 14px !important;
-              padding: clamp(24px, 3vw, 38px) !important;
-              border: 1px solid rgba(8,123,235,.28) !important;
-              border-radius: 18px !important;
-              background:
-                radial-gradient(ellipse at 82% 20%, rgba(255,101,0,.28), transparent 38%),
-                radial-gradient(ellipse at 25% 90%, rgba(8,123,235,.22), transparent 42%),
-                linear-gradient(112deg,#101d31 0%,#13243b 48%,#261b1a 100%) !important;
-              box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 14px 34px rgba(0,0,0,.2) !important;
-            }
-            .rc-dashboard-redesign > .mb-4:before {
-              content: "STRONGER";
-              right: 1% !important;
-              top: 12% !important;
-              color: rgba(255,101,0,.13) !important;
-              font-size: clamp(62px, 10vw, 142px) !important;
-              letter-spacing: -.09em !important;
-            }
-            .rc-dashboard-redesign > .mb-4 h3 {
-              margin-top: 0 !important;
-              font-size: clamp(34px, 4vw, 56px) !important;
-              line-height: .98 !important;
-              letter-spacing: -.065em !important;
-              text-shadow: 0 4px 24px rgba(0,0,0,.22);
-            }
-            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 {
-              gap: 12px !important;
-              margin: 0 0 18px !important;
-            }
-            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 > div {
-              min-height: 126px !important;
-              padding: 16px !important;
-              border: 1px solid rgba(8,123,235,.22) !important;
-              border-radius: 14px !important;
-              background:
-                radial-gradient(ellipse at 100% 100%, rgba(255,101,0,.10), transparent 52%),
-                linear-gradient(145deg,#142236 0%,#111827 72%,#17191e 100%) !important;
-              box-shadow: inset 0 2px 0 rgba(8,123,235,.75), 0 8px 24px rgba(0,0,0,.18) !important;
-              transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease !important;
-            }
-            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 > div:nth-child(even) {
-              box-shadow: inset 0 2px 0 rgba(255,101,0,.85), 0 8px 24px rgba(0,0,0,.18) !important;
-              border-color: rgba(255,101,0,.2) !important;
-              background:
-                radial-gradient(ellipse at 100% 100%, rgba(255,101,0,.14), transparent 54%),
-                linear-gradient(145deg,#211c1a 0%,#17191e 70%,#111827 100%) !important;
-            }
-            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 > div:hover {
-              transform: translateY(-3px) !important;
-              border-color: rgba(8,123,235,.58) !important;
-              box-shadow: inset 0 2px 0 #087BEB, 0 14px 28px rgba(8,123,235,.12) !important;
-            }
-            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 > div:nth-child(even):hover {
-              border-color: rgba(255,101,0,.58) !important;
-              box-shadow: inset 0 2px 0 #FF6500, 0 14px 28px rgba(255,101,0,.10) !important;
-            }
-            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 > div h3 {
-              margin-top: 14px !important;
-              font-size: clamp(26px,2.2vw,34px) !important;
-              letter-spacing: -.055em !important;
-            }
-            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 > div p {
-              color: #9BA8BA !important;
-              font-size: 9px !important;
-              letter-spacing: .16em !important;
-            }
-            /* Main dashboard panels */
-            .rc-dashboard-redesign .lg\\:col-span-5,
-            .rc-dashboard-redesign .lg\\:col-span-7,
-            .rc-dashboard-redesign .lg\\:col-span-3,
-            .rc-dashboard-redesign .lg\\:col-span-4 { min-width: 0; }
-            .rc-dashboard-redesign .lg\\:col-span-5,
-            .rc-dashboard-redesign .lg\\:col-span-3 > div,
-            .rc-dashboard-redesign .lg\\:col-span-4 > div,
-            .rc-dashboard-redesign .rc-subscription-breakdown-card,
-            .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2 > div {
-              border: 1px solid rgba(117,145,181,.17) !important;
-              border-radius: 14px !important;
-              background: linear-gradient(145deg,#121b29 0%,#111827 56%,#17191e 100%) !important;
-              box-shadow: 0 10px 28px rgba(0,0,0,.20) !important;
-            }
-            .rc-dashboard-redesign > .grid.grid-cols-1.lg\\:grid-cols-12 > .lg\\:col-span-5 {
-              border-top: 2px solid #087BEB !important;
-              padding: 20px !important;
-            }
-            .rc-dashboard-redesign .lg\\:col-span-3 > div,
-            .rc-dashboard-redesign .lg\\:col-span-4 > div {
-              padding: 16px !important;
-            }
-            .rc-dashboard-redesign h3 {
-              color: #F8FAFC !important;
-              letter-spacing: -.035em;
-            }
-            .rc-dashboard-redesign button {
-              transition: transform .18s ease, filter .18s ease, border-color .18s ease !important;
-            }
-            .rc-dashboard-redesign button:hover { filter: brightness(1.08); transform: translateY(-1px); }
-            .rc-dashboard-redesign select,
-            .rc-dashboard-redesign input {
-              background-color: #0D1726 !important;
-              border-color: rgba(8,123,235,.32) !important;
-              color: #F8FAFC !important;
-              border-radius: 8px !important;
-            }
-            .rc-dashboard-redesign .bg-gray-800 {
-              background: #172538 !important;
-            }
-            .rc-dashboard-redesign .border-t,
-            .rc-dashboard-redesign .border-b {
-              border-color: rgba(148,163,184,.16) !important;
-            }
-            .rc-dashboard-redesign .rc-subscription-breakdown-card {
-              padding: 20px 22px !important;
-            }
-            .rc-dashboard-redesign .rc-revenue-progress-track,
-            .rc-dashboard-redesign .rc-subscription-progress-track {
-              background: #26364A !important;
               border-radius: 999px !important;
+              box-shadow: inset 0 1px 2px rgba(0,0,0,.4) !important;
             }
             .rc-dashboard-redesign .rc-revenue-progress-fill,
             .rc-dashboard-redesign .rc-subscription-progress-fill {
-              background: linear-gradient(90deg,#087BEB 0%,#FF6500 100%) !important;
+              display: block !important;
+              height: 100% !important;
+              min-height: 100% !important;
+              background: linear-gradient(90deg, #B88622, #F0C56A) !important;
+              border: 0 !important;
               border-radius: 999px !important;
+              opacity: 1 !important;
             }
-            .rc-dashboard-redesign .text-gray-400 { color: #9BA8BA !important; }
-            .rc-dashboard-redesign .text-gray-300 { color: #C7D2E0 !important; }
-            @media (max-width: 1023px) {
-              .rc-dashboard-redesign { padding: 12px !important; }
-              .rc-dashboard-redesign > .mb-4 { min-height: 170px !important; }
-            }
-            @media (max-width: 640px) {
-              .rc-dashboard-redesign { padding: 8px !important; border-radius: 12px !important; }
-              .rc-dashboard-redesign > .mb-4 { min-height: 150px !important; padding: 20px !important; border-radius: 14px !important; }
-              .rc-dashboard-redesign > .mb-4 h3 { font-size: 34px !important; }
-              .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 { gap: 10px !important; }
-              .rc-dashboard-redesign > .grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-5 > div { min-height: 112px !important; padding: 13px !important; border-radius: 12px !important; }
-              .rc-dashboard-redesign > .grid.grid-cols-1.lg\\:grid-cols-12 > .lg\\:col-span-5 { padding: 14px !important; }
-            }
+            .rc-dashboard-redesign .rc-subscription-breakdown-title { color: #F5F0E7 !important; font-size: 19px !important; font-weight: 700 !important; }
+            .rc-dashboard-redesign .rc-subscription-breakdown-subtitle { color: #A79D90 !important; font-size: 13px !important; }
+            .rc-dashboard-redesign .rc-subscription-period-label { color: #D0C6B8 !important; font-size: 14px !important; }
+            .rc-dashboard-redesign .rc-subscription-period-value { color: #F5F0E7 !important; font-size: 14px !important; font-weight: 700 !important; }
+            .rc-dashboard-redesign .rc-subscription-period-percent { color: #A79D90 !important; margin-left: 8px; }
 
+            /* Semantic states stay recognizable */
+            .rc-dashboard-redesign .text-green-400,
+            .rc-dashboard-redesign .text-green-500 { color: #48B879 !important; }
+            .rc-dashboard-redesign .text-red-400,
+            .rc-dashboard-redesign .text-red-500 { color: #E56B61 !important; }
+
+            @media (max-width: 1100px) {
+              .rc-dashboard-redesign > .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3.xl\:grid-cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            }
+            @media (max-width: 760px) {
+              .rc-dashboard-redesign { padding: 10px !important; }
+              .rc-dashboard-redesign > .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3.xl\:grid-cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px !important; }
+              .rc-dashboard-redesign > .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3.xl\:grid-cols-5 > div { padding: 20px !important; }
+              .rc-dashboard-redesign > .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3.xl\:grid-cols-5 > div > div:first-child > div { width: 32px !important; height: 32px !important; }
+              .rc-dashboard-redesign > .grid.grid-cols-1.lg\:grid-cols-12 > .lg\:col-span-5 { padding: 15px !important; }
+              .rc-dashboard-redesign .rc-subscription-breakdown-card { padding: 17px !important; }
+            }
+            @media (max-width: 380px) {
+              .rc-dashboard-redesign > .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3.xl\:grid-cols-5 { grid-template-columns: 1fr; }
+            }
           `}</style>
-          {/* Editorial hero: presentation only; branch context remains visible */}
-          <div className="mb-4">
-            <div className="relative z-10 max-w-2xl">
-              <h3 className="text-xl text-gray-300 font-medium">FORGE<br />YOUR &nbsp; BEST  &nbsp;SELF</h3>
-            </div>
-          </div>
-
           {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
             {isLoadingStats ? (
               // Shimmer effect for loading stats cards
               Array.from({ length: 5 }).map((_, index) => (
-                <div key={index} className="bg-[#111827] rounded-xl shadow-sm p-6">
+                <div key={index} className="bg-[#171411] rounded-xl shadow-sm p-6">
                   <div className="flex items-center justify-between mb-4">
                     <Shimmer className="w-12 h-12 rounded-lg" />
                   </div>
@@ -2715,7 +2450,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                 return (
                   <div
                     key={index}
-                    className={`bg-[#111827] rounded-xl shadow-sm p-6 hover:shadow-md transition-shadow duration-200 ${isInactiveCard ? 'cursor-pointer hover:bg-gray-800' : ''}`}
+                    className={`bg-[#171411] rounded-xl shadow-sm p-6 hover:shadow-md transition-shadow duration-200 ${isInactiveCard ? 'cursor-pointer hover:bg-[#181818]' : ''}`}
                     onClick={() => {
                       if (isInactiveCard) {
                         setShowInactiveMembersModal(true);
@@ -2737,7 +2472,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Member Growth Chart - Takes 5 columns (wider) */}
-            <div className="lg:col-span-5 bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-6">
+            <div className="lg:col-span-5 bg-[#171411] rounded-xl shadow-sm border border-[#D5A64A] border-opacity-30 p-6">
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-lg font-semibold text-white">Member Growth</h3>
                 <div className="flex items-center gap-3">
@@ -2745,13 +2480,13 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                   <select
                     value={selectedYear}
                     onChange={(e) => setSelectedYear(parseInt(e.target.value))}
-                    className="bg-[#111827] text-white text-sm rounded-lg px-3 py-1.5 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#087BEB] cursor-pointer"
+                    className="bg-[#171411] text-white text-sm rounded-lg px-3 py-1.5 border border-[#353535] focus:outline-none focus:ring-2 focus:ring-[#D5A64A] cursor-pointer"
                   >
                     {getAvailableYears().map(year => (
                       <option key={year} value={year}>{year}</option>
                     ))}
                   </select>
-                  <TrendingUp className="h-5 w-5 text-[#087BEB]" />
+                  <TrendingUp className="h-5 w-5 text-[#D5A64A]" />
                 </div>
               </div>
               <div className="h-52">
@@ -2821,7 +2556,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
               </div>
 
               {/* Member Statistics under the chart */}
-              <div className="mt-20 grid grid-cols-2 gap-4 pt-4 border-t border-gray-600">
+              <div className="mt-20 grid grid-cols-2 gap-4 pt-4 border-t border-[#353535]">
                 {(() => {
                   const chartData = getMemberGrowthChartData();
                   const newMembersDataset = chartData.datasets.find((d: any) => d.label === 'New Members');
@@ -2842,15 +2577,15 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                     <>
                       <button
                         onClick={() => setChartVisibility(prev => ({ ...prev, newMembers: !prev.newMembers }))}
-                        className={`bg-gray-800 rounded-lg p-3 transition-all duration-200 hover:scale-105 cursor-pointer border-2 ${chartVisibility.newMembers
-                          ? 'border-[#087BEB] shadow-lg shadow-[#087BEB]/20'
-                          : 'border-[#087BEB] border-opacity-30 hover:border-gray-600'
+                        className={`bg-[#181818] rounded-lg p-3 transition-all duration-200 hover:scale-105 cursor-pointer border-2 ${chartVisibility.newMembers
+                          ? 'border-[#D5A64A] shadow-lg shadow-[#D5A64A]/20'
+                          : 'border-[#D5A64A] border-opacity-30 hover:border-[#353535]'
                           }`}
                       >
                         <div className="flex items-center space-x-2">
-                          <div className={`w-3 h-3 rounded-full transition-all duration-200 ${chartVisibility.newMembers ? 'bg-[#087BEB]' : 'bg-gray-500'
+                          <div className={`w-3 h-3 rounded-full transition-all duration-200 ${chartVisibility.newMembers ? 'bg-[#D5A64A]' : 'bg-gray-500'
                             }`}></div>
-                          <span className={`text-xs transition-colors duration-200 ${chartVisibility.newMembers ? 'text-[#087BEB]' : 'text-gray-400'
+                          <span className={`text-xs transition-colors duration-200 ${chartVisibility.newMembers ? 'text-[#D5A64A]' : 'text-gray-400'
                             }`}>New Members</span>
                         </div>
                         <p className={`text-lg font-semibold mt-1 transition-colors duration-200 ${chartVisibility.newMembers ? 'text-white' : 'text-gray-500'
@@ -2860,15 +2595,15 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                       </button>
                       <button
                         onClick={() => setChartVisibility(prev => ({ ...prev, cumulativeTotal: !prev.cumulativeTotal }))}
-                        className={`bg-gray-800 rounded-lg p-3 transition-all duration-200 hover:scale-105 cursor-pointer border-2 ${chartVisibility.cumulativeTotal
-                          ? 'border-[#3b82f6] shadow-lg shadow-[#3b82f6]/20'
-                          : 'border-[#087BEB] border-opacity-30 hover:border-gray-600'
+                        className={`bg-[#181818] rounded-lg p-3 transition-all duration-200 hover:scale-105 cursor-pointer border-2 ${chartVisibility.cumulativeTotal
+                          ? 'border-[#D5A64A] shadow-lg shadow-[#D5A64A]/20'
+                          : 'border-[#D5A64A] border-opacity-30 hover:border-[#353535]'
                           }`}
                       >
                         <div className="flex items-center space-x-2">
-                          <div className={`w-3 h-3 rounded-full transition-all duration-200 ${chartVisibility.cumulativeTotal ? 'bg-[#3b82f6]' : 'bg-gray-500'
+                          <div className={`w-3 h-3 rounded-full transition-all duration-200 ${chartVisibility.cumulativeTotal ? 'bg-[#D5A64A]' : 'bg-gray-500'
                             }`}></div>
-                          <span className={`text-xs transition-colors duration-200 ${chartVisibility.cumulativeTotal ? 'text-[#3b82f6]' : 'text-gray-400'
+                          <span className={`text-xs transition-colors duration-200 ${chartVisibility.cumulativeTotal ? 'text-[#D5A64A]' : 'text-gray-400'
                             }`}>Cumulative Total</span>
                         </div>
                         <p className={`text-lg font-semibold mt-1 transition-colors duration-200 ${chartVisibility.cumulativeTotal ? 'text-white' : 'text-gray-500'
@@ -2889,7 +2624,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                 {/* Enquiry - Takes 3 of 7 columns */}
                 <div className="lg:col-span-3">
                   {/* Enquiry Card */}
-                  <div className="bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-4 h-fit">
+                  <div className="bg-[#171411] rounded-xl shadow-sm border border-[#D5A64A] border-opacity-30 p-4 h-fit">
                     <h3 className="text-lg font-semibold text-white mb-4">Enquiry</h3>
                     <div className="flex flex-col gap-3">
                       <button
@@ -2916,9 +2651,9 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             }
                           }
                         }}
-                        className="group w-full min-h-[54px] bg-[#17263A] hover:bg-[#1D3550] border border-[#087BEB]/35 hover:border-[#087BEB]/70 text-white px-4 py-3 rounded-xl flex items-center justify-start gap-3 transition-colors duration-200 shadow-none"
+                        className="group w-full min-h-[54px] bg-[#302820] hover:bg-[#302820] border border-[#D5A64A]/35 hover:border-[#D5A64A]/70 text-white px-4 py-3 rounded-xl flex items-center justify-start gap-3 transition-colors duration-200 shadow-none"
                       >
-                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#087BEB] text-white"><Plus className="h-5 w-5" /></span>
+                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#D5A64A] text-white"><Plus className="h-5 w-5" /></span>
                         <span className="text-sm font-semibold">Add a new enquiry</span>
                       </button>
                       <button
@@ -2964,9 +2699,9 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             setIsLoadingEnquiries(false);
                           }
                         }}
-                        className="group w-full min-h-[54px] bg-[#17263A] hover:bg-[#1D3550] border border-white/10 hover:border-[#087BEB]/60 text-white px-4 py-3 rounded-xl flex items-center justify-start gap-3 transition-colors duration-200 shadow-none"
+                        className="group w-full min-h-[54px] bg-[#302820] hover:bg-[#302820] border border-white/10 hover:border-[#D5A64A]/60 text-white px-4 py-3 rounded-xl flex items-center justify-start gap-3 transition-colors duration-200 shadow-none"
                       >
-                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#087BEB]/15 text-[#1597FF]"><Users className="h-5 w-5" /></span>
+                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#D5A64A]/15 text-[#D5A64A]"><Users className="h-5 w-5" /></span>
                         <span className="text-sm font-semibold">View enquiries</span>
                       </button>
                       <button
@@ -3008,9 +2743,9 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             setIsLoadingEnquiryReports(false);
                           }
                         }}
-                        className="group w-full min-h-[54px] bg-[#17263A] hover:bg-[#1D3550] border border-white/10 hover:border-[#FF6500]/60 text-white px-4 py-3 rounded-xl flex items-center justify-start gap-3 transition-colors duration-200 shadow-none"
+                        className="group w-full min-h-[54px] bg-[#302820] hover:bg-[#302820] border border-white/10 hover:border-[#D5A64A]/60 text-white px-4 py-3 rounded-xl flex items-center justify-start gap-3 transition-colors duration-200 shadow-none"
                       >
-                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FF6500]/15 text-[#FF8A00]"><TrendingUp className="h-5 w-5" /></span>
+                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#D5A64A]/15 text-[#E6A800]"><TrendingUp className="h-5 w-5" /></span>
                         <span className="text-sm font-semibold">Enquiry insights</span>
                       </button>
                     </div>
@@ -3028,14 +2763,14 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
               {/* Birthday Card */}
               <div className="w-full">
-                <div className="bg-gradient-to-br from-[#111827] via-[#111827] to-[#0f172a] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-4 relative overflow-hidden h-fit">
+                <div className="bg-gradient-to-br from-[#171411] via-[#171411] to-[#171411] rounded-xl shadow-sm border border-[#D5A64A] border-opacity-30 p-4 relative overflow-hidden h-fit">
                   {/* Decorative elements */}
                   <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-yellow-500/10 to-transparent rounded-full -translate-y-12 translate-x-12"></div>
                   <div className="absolute bottom-0 left-0 w-20 h-20 bg-gradient-to-tr from-pink-500/10 to-transparent rounded-full translate-y-10 -translate-x-10"></div>
 
                   <div className="relative z-10">
                     <div className="flex items-center space-x-2 mb-4">
-                      <div className="bg-gradient-to-br from-yellow-400 to-orange-500 p-2 rounded-lg shadow-lg">
+                      <div className="bg-gradient-to-br from-yellow-400 to-amber-500 p-2 rounded-lg shadow-lg">
                         <Award className="h-4 w-4 text-white" />
                       </div>
                       <div>
@@ -3078,9 +2813,9 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
                             if (filteredBirthdays.length === 0) {
                               return (
-                                <div className="flex items-center justify-center h-full bg-gray-800/30 rounded-lg border border-[#087BEB] border-opacity-30">
+                                <div className="flex items-center justify-center h-full bg-[#181818]/30 rounded-lg border border-[#D5A64A] border-opacity-30">
                                   <div className="flex flex-col items-center space-y-2">
-                                    <div className="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center">
+                                    <div className="w-10 h-10 bg-[#302820] rounded-full flex items-center justify-center">
                                       <Award className="h-5 w-5 text-gray-400" />
                                     </div>
                                     <div className="text-gray-400 text-xs text-center">
@@ -3119,10 +2854,10 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                         <div key={index} className="min-w-full h-full p-1">
                                           <div
                                             onClick={() => setShowBirthdayModal(true)}
-                                            className="bg-[#111827] rounded-lg p-5 border border-[#087BEB] border-opacity-30 cursor-pointer hover:border-[#FF8A00]/50 transition-all duration-200 h-full flex flex-col justify-center relative overflow-hidden group shadow-lg"
+                                            className="bg-[#171411] rounded-lg p-5 border border-[#D5A64A] border-opacity-30 cursor-pointer hover:border-[#E6A800]/50 transition-all duration-200 h-full flex flex-col justify-center relative overflow-hidden group shadow-lg"
                                           >
                                             {/* Gradient Overlay */}
-                                            <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-orange-500/5 opacity-50"></div>
+                                            <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-amber-500/5 opacity-50"></div>
 
                                             <div className="relative z-10 flex items-center justify-between px-4">
                                               {/* Left: Info */}
@@ -3131,7 +2866,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                                   <h4 className="text-xl font-bold text-white uppercase tracking-wide">
                                                     {birthday.name.length > 15 ? birthday.name.substring(0, 15) + '...' : birthday.name}
                                                   </h4>
-                                                  <span className="px-3 py-1 bg-[#243449] text-[#FF8A00] text-xs font-semibold rounded-full border border-[#FF8A00]/20">
+                                                  <span className="px-3 py-1 bg-[#302820] text-[#E6A800] text-xs font-semibold rounded-full border border-[#E6A800]/20">
                                                     {birthday.userRole}
                                                   </span>
                                                 </div>
@@ -3142,8 +2877,8 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                               </div>
 
                                               {/* Right: Age */}
-                                              <div className="flex flex-col items-center justify-center pl-4 border-l border-[#087BEB] border-opacity-30">
-                                                <span className="text-5xl font-bold text-[#FF8A00] leading-none mb-1">
+                                              <div className="flex flex-col items-center justify-center pl-4 border-l border-[#D5A64A] border-opacity-30">
+                                                <span className="text-5xl font-bold text-[#E6A800] leading-none mb-1">
                                                   {age}
                                                 </span>
                                                 <span className="text-xs text-gray-400 font-medium tracking-wider uppercase">
@@ -3166,7 +2901,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                         e.stopPropagation();
                                         setCurrentBirthdayIndex(prev => prev === 0 ? filteredBirthdays.length - 1 : prev - 1);
                                       }}
-                                      className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-[#111827] text-gray-400 hover:text-white hover:bg-gray-700 border border-[#087BEB] border-opacity-30 shadow-lg z-20 transition-all"
+                                      className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-[#171411] text-gray-400 hover:text-white hover:bg-[#302820] border border-[#D5A64A] border-opacity-30 shadow-lg z-20 transition-all"
                                     >
                                       <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -3178,7 +2913,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                         e.stopPropagation();
                                         setCurrentBirthdayIndex(prev => (prev + 1) % filteredBirthdays.length);
                                       }}
-                                      className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-[#111827] text-gray-400 hover:text-white hover:bg-gray-700 border border-[#087BEB] border-opacity-30 shadow-lg z-20 transition-all"
+                                      className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full bg-[#171411] text-gray-400 hover:text-white hover:bg-[#302820] border border-[#D5A64A] border-opacity-30 shadow-lg z-20 transition-all"
                                     >
                                       <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -3191,8 +2926,8 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                           key={index}
                                           onClick={(e) => { e.stopPropagation(); setCurrentBirthdayIndex(index); }}
                                           className={`h-1.5 rounded-full transition-all duration-300 ${index === safeIndex
-                                            ? 'w-6 bg-[#FF8A00]'
-                                            : 'w-1.5 bg-gray-600 hover:bg-gray-500'
+                                            ? 'w-6 bg-[#E6A800]'
+                                            : 'w-1.5 bg-[#353535] hover:bg-gray-500'
                                             }`}
                                         />
                                       ))}
@@ -3257,25 +2992,25 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                           return (
                             <>
                               {/* 2. Today */}
-                              <div className="bg-[#111827] rounded-lg border border-[#087BEB] border-opacity-30 p-4 flex flex-col items-center justify-center">
+                              <div className="bg-[#171411] rounded-lg border border-[#D5A64A] border-opacity-30 p-4 flex flex-col items-center justify-center">
                                 <p className="text-gray-400 text-xs font-medium uppercase mb-1">Today</p>
                                 <p className="text-3xl font-bold text-yellow-400">{todayCount}</p>
                               </div>
 
                               {/* 3. Tomorrow */}
-                              <div className="bg-[#111827] rounded-lg border border-[#087BEB] border-opacity-30 p-4 flex flex-col items-center justify-center">
+                              <div className="bg-[#171411] rounded-lg border border-[#D5A64A] border-opacity-30 p-4 flex flex-col items-center justify-center">
                                 <p className="text-gray-400 text-xs font-medium uppercase mb-1">Tomorrow</p>
-                                <p className="text-3xl font-bold text-[#087BEB]">{tomorrowCount}</p>
+                                <p className="text-3xl font-bold text-[#D5A64A]">{tomorrowCount}</p>
                               </div>
 
                               {/* 4. Week */}
-                              <div className="bg-[#111827] rounded-lg border border-[#087BEB] border-opacity-30 p-4 flex flex-col items-center justify-center">
+                              <div className="bg-[#171411] rounded-lg border border-[#D5A64A] border-opacity-30 p-4 flex flex-col items-center justify-center">
                                 <p className="text-gray-400 text-xs font-medium uppercase mb-1">Week</p>
                                 <p className="text-3xl font-bold text-purple-400">{weekCount}</p>
                               </div>
 
                               {/* 5. Month */}
-                              <div className="bg-[#1f2933] rounded-lg border border-[#087BEB] border-opacity-30 p-4 flex flex-col items-center justify-center">
+                              <div className="bg-[#302820] rounded-lg border border-[#D5A64A] border-opacity-30 p-4 flex flex-col items-center justify-center">
                                 <p className="text-gray-400 text-xs font-medium uppercase mb-1">Month</p>
                                 <p className="text-3xl font-bold text-green-400">{monthCount}</p>
                               </div>
@@ -3295,7 +3030,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
             {/* Subscription Revenue */}
             <div className="rc-subscription-breakdown-card relative overflow-hidden">
               <div className="flex items-start gap-4 mb-9 relative z-10">
-                <span className="mt-2.5 h-4 w-4 shrink-0 rounded-full bg-[#087BEB]"></span>
+                <span className="mt-2.5 h-4 w-4 shrink-0 rounded-full bg-[#D5A64A]"></span>
                 <div>
                   <h3 className="rc-subscription-breakdown-title">Subscription Breakdown</h3>
                   <p className="rc-subscription-breakdown-subtitle mt-3">Distribution by duration</p>
@@ -3318,9 +3053,9 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                   // Calculate revenue by time periods
                   const calculateRevenueByPeriod = () => {
                     const periods = {
-                      daily: { revenue: 0, memberCount: 0, color: '#087BEB' },
-                      weekly: { revenue: 0, memberCount: 0, color: '#3B82F6' },
-                      monthly: { revenue: 0, memberCount: 0, color: '#FF6500' },
+                      daily: { revenue: 0, memberCount: 0, color: '#D5A64A' },
+                      weekly: { revenue: 0, memberCount: 0, color: '#D5A64A' },
+                      monthly: { revenue: 0, memberCount: 0, color: '#D5A64A' },
                       yearly: { revenue: 0, memberCount: 0, color: '#EF4444' }
                     };
 
@@ -3401,7 +3136,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             className="rc-subscription-progress-fill absolute top-0 left-0 h-full transition-all duration-500 ease-out"
                             style={{ 
                               width: `${totalMembers > 0 ? (periodData.daily.memberCount / totalMembers) * 100 : 0}%`,
-                              backgroundImage: 'linear-gradient(90deg, #ff6500 0%, #ff9a3d 100%)' 
+                              backgroundImage: 'linear-gradient(90deg, #D5A64A 0%, #E6A800 100%)' 
                             }}
                           >
                             
@@ -3422,7 +3157,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             className="rc-subscription-progress-fill absolute top-0 left-0 h-full transition-all duration-500 ease-out"
                             style={{ 
                               width: `${totalMembers > 0 ? (periodData.weekly.memberCount / totalMembers) * 100 : 0}%`,
-                              backgroundImage: 'linear-gradient(90deg, #ff6500 0%, #ff9a3d 100%)' 
+                              backgroundImage: 'linear-gradient(90deg, #D5A64A 0%, #E6A800 100%)' 
                             }}
                           >
                             
@@ -3443,7 +3178,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             className="rc-subscription-progress-fill rc-month-fill absolute top-0 left-0 h-full transition-all duration-500 ease-out"
                             style={{ 
                               width: `${totalMembers > 0 ? (periodData.monthly.memberCount / totalMembers) * 100 : 0}%`,
-                              backgroundImage: 'linear-gradient(90deg, #ff6500 0%, #ff9a3d 100%)' 
+                              backgroundImage: 'linear-gradient(90deg, #D5A64A 0%, #E6A800 100%)' 
                             }}
                           >
                             
@@ -3464,7 +3199,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             className="rc-subscription-progress-fill rc-year-fill absolute top-0 left-0 h-full transition-all duration-500 ease-out"
                             style={{ 
                               width: `${totalMembers > 0 ? (periodData.yearly.memberCount / totalMembers) * 100 : 0}%`,
-                              backgroundImage: 'linear-gradient(90deg, #ff6500 0%, #ff9a3d 100%)' 
+                              backgroundImage: 'linear-gradient(90deg, #D5A64A 0%, #E6A800 100%)' 
                             }}
                           >
                             
@@ -3477,10 +3212,10 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                     <div className="flex items-center justify-center h-52">
                       <div className="text-center">
                         <div className="relative mb-4">
-                          <div className="bg-gray-700/50 p-4 rounded-full inline-block">
+                          <div className="bg-[#302820]/50 p-4 rounded-full inline-block">
                             <Users className="h-12 w-12 text-gray-500" />
                           </div>
-                          <div className="absolute -top-1 -right-1 w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center">
+                          <div className="absolute -top-1 -right-1 w-6 h-6 bg-amber-500 rounded-full flex items-center justify-center">
                             <AlertTriangle className="h-3 w-3 text-white" />
                           </div>
                         </div>
@@ -3498,7 +3233,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
             </div >
 
             {/* Revenue Overview */}
-            < div className="bg-[#111827] rounded-xl shadow-sm border border-[#087BEB] border-opacity-30 p-6" >
+            < div className="bg-[#171411] rounded-xl shadow-sm border border-[#D5A64A] border-opacity-30 p-6" >
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center space-x-3">
                   <div className="bg-gradient-to-br from-emerald-500 to-emerald-600 p-2.5 rounded-lg shadow-sm">
@@ -3509,7 +3244,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                     <p className="text-xs text-gray-400 mt-0.5">Financial performance summary</p>
                   </div>
                 </div>
-                <div className="flex items-center space-x-2 bg-gray-800/50 px-3 py-1.5 rounded-lg">
+                <div className="flex items-center space-x-2 bg-[#181818]/50 px-3 py-1.5 rounded-lg">
                   <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
                   <span className="text-xs text-gray-300 font-medium">Live Data</span>
                 </div>
@@ -3523,12 +3258,12 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
           {/* Add New User Modal */}
           {
             showAddModal && (
-              <div className="fixed inset-0 bg-[#080D18] bg-opacity-70 z-50 flex items-center justify-center p-4">
-                <div className="bg-[#111827] rounded-xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
-                  <div className="p-6 border-b border-[#087BEB] border-opacity-30 flex justify-between items-center">
+              <div className="fixed inset-0 bg-[#171411] bg-opacity-70 z-50 flex items-center justify-center p-4">
+                <div className="bg-[#171411] rounded-xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+                  <div className="p-6 border-b border-[#D5A64A] border-opacity-30 flex justify-between items-center">
                     <div className="flex items-center space-x-3">
-                      <div className="bg-[#087BEB] bg-opacity-20 p-2 rounded-full">
-                        <Plus className="h-6 w-6 text-[#087BEB]" />
+                      <div className="bg-[#D5A64A] bg-opacity-20 p-2 rounded-full">
+                        <Plus className="h-6 w-6 text-[#D5A64A]" />
                       </div>
                       <h2 className="text-2xl font-bold text-white">Add New Member</h2>
                     </div>
@@ -3545,7 +3280,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                       {/* Personal Information */}
                       <div className="space-y-6">
                         <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                          <UserIcon className="h-5 w-5 mr-2 text-[#087BEB]" />
+                          <UserIcon className="h-5 w-5 mr-2 text-[#D5A64A]" />
                           Personal Information
                         </h3>
 
@@ -3557,7 +3292,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               name="name"
                               value={newUser.name}
                               onChange={handleInputChange}
-                              className={`w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.name ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#087BEB] border-none'}`}
+                              className={`w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.name ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#D5A64A] border-none'}`}
                               placeholder="Enter full name"
                             />
                             {validationErrors.name && (
@@ -3572,7 +3307,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               name="fatherName"
                               value={newUser.fatherName}
                               onChange={handleInputChange}
-                              className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none"
+                              className="w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border-none"
                               placeholder="Enter father's name (optional)"
                             />
                           </div>
@@ -3608,7 +3343,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                   });
                                 }
                               }}
-                              className={`w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.email ? 'ring-1 ring-red-500' : 'focus:ring-[#087BEB]'
+                              className={`w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.email ? 'ring-1 ring-red-500' : 'focus:ring-[#D5A64A]'
                                 } border-none`}
                               placeholder="Enter email address (optional)"
                             />
@@ -3620,7 +3355,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                           <div>
                             <label className="block text-gray-400 text-sm mb-1">Phone</label>
                             <div className="flex">
-                              <div className="flex items-center justify-center bg-gray-700 text-white px-3 rounded-l-lg">
+                              <div className="flex items-center justify-center bg-[#302820] text-white px-3 rounded-l-lg">
                                 +91
                               </div>
                               <input
@@ -3638,7 +3373,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                     setValidationErrors({ ...validationErrors, phone: '' });
                                   }
                                 }}
-                                className={`w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-r-lg focus:outline-none focus:ring-1 ${validationErrors.phone ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#087BEB] border-none'}`}
+                                className={`w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-r-lg focus:outline-none focus:ring-1 ${validationErrors.phone ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#D5A64A] border-none'}`}
                                 placeholder="XXXXXXXXXX"
                                 maxLength={10}
                               />
@@ -3666,7 +3401,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               name="gender"
                               value={newUser.gender}
                               onChange={handleInputChange}
-                              className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none"
+                              className="w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border-none"
                             >
                               <option value="">Select Gender</option>
                               <option value="Male">Male</option>
@@ -3680,7 +3415,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                       {/* Membership Details */}
                       <div className="space-y-6">
                         <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                          <CreditCard className="h-5 w-5 mr-2 text-[#087BEB]" />
+                          <CreditCard className="h-5 w-5 mr-2 text-[#D5A64A]" />
                           Membership Details
                         </h3>
 
@@ -3694,7 +3429,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                 value={newUser.branch}
                                 onChange={handleInputChange}
                                 disabled={isLoadingBranches}
-                                className={`w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.branch ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#087BEB] border-none'} disabled:opacity-50 disabled:cursor-not-allowed`}
+                                className={`w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.branch ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#D5A64A] border-none'} disabled:opacity-50 disabled:cursor-not-allowed`}
                               >
                                 {isLoadingBranches ? (
                                   <option value="">Loading branches...</option>
@@ -3737,7 +3472,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               value={newUser.subscriptionId || ''}
                               onChange={handleInputChange}
                               disabled={!newUser.branch || isLoadingSubscriptions}
-                              className={`w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.membershipPlan ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#087BEB] border-none'} disabled:opacity-50 disabled:cursor-not-allowed`}
+                              className={`w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.membershipPlan ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#D5A64A] border-none'} disabled:opacity-50 disabled:cursor-not-allowed`}
                             >
                               {isLoadingSubscriptions ? (
                                 <option value="">Loading plans...</option>
@@ -3788,7 +3523,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               max={newUser.membershipPrice || 999999}
                               step="0.01"
                               disabled={!newUser.subscriptionId}
-                              className={`w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.discount ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#087BEB] border-none'} disabled:opacity-50 disabled:cursor-not-allowed`}
+                              className={`w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.discount ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#D5A64A] border-none'} disabled:opacity-50 disabled:cursor-not-allowed`}
                               placeholder="0"
                             />
                             {validationErrors.discount && (
@@ -3809,7 +3544,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               value={newUser.trainerId || ''}
                               onChange={handleInputChange}
                               disabled={!newUser.branch}
-                              className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none disabled:opacity-50 disabled:cursor-not-allowed"
+                              className="w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border-none disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                               <option value="">Select Trainer</option>
                               {isLoadingTrainers ? (
@@ -3843,7 +3578,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               name="paymentMethod"
                               value={newUser.paymentMethod}
                               onChange={handleInputChange}
-                              className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none"
+                              className="w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border-none"
                             >
                               <option value="">Select Payment Method</option>
                               <option value="Cash">Cash</option>
@@ -3855,13 +3590,13 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
                           {/* Multiple Payment Methods Section */}
                           {newUser.paymentMethod === 'Multiple' && (
-                            <div className="space-y-4 p-4 bg-[#111827] rounded-lg border border-purple-500/30">
+                            <div className="space-y-4 p-4 bg-[#171411] rounded-lg border border-purple-500/30">
                               <div className="flex items-center gap-2 mb-2">
                                 <span className="text-sm font-semibold text-purple-400 uppercase tracking-wide">Payment Methods</span>
                               </div>
 
                               {newUser.paymentMethods.map((method, index) => (
-                                <div key={index} className="space-y-2 p-3 bg-[#162235] rounded-lg">
+                                <div key={index} className="space-y-2 p-3 bg-[#302820] rounded-lg">
                                   <label className="block text-gray-400 text-xs mb-1">Method {index + 1}</label>
                                   <select
                                     value={method.paymentMethod}
@@ -3870,7 +3605,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                       updatedMethods[index].paymentMethod = e.target.value;
                                       setNewUser({ ...newUser, paymentMethods: updatedMethods });
                                     }}
-                                    className="w-full h-10 bg-[#111827] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-purple-500 border border-gray-600"
+                                    className="w-full h-10 bg-[#171411] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-purple-500 border border-[#353535]"
                                   >
                                     <option value="">Select Method</option>
                                     <option value="Cash">Cash</option>
@@ -3902,7 +3637,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                       }}
                                       min="0"
                                       step="0.01"
-                                      className="w-full h-10 bg-[#111827] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-purple-500 border border-gray-600"
+                                      className="w-full h-10 bg-[#171411] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-purple-500 border border-[#353535]"
                                       placeholder="Enter amount"
                                     />
                                   </div>
@@ -3941,7 +3676,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                 min="0"
                                 max={(newUser.membershipPrice - (parseFloat(String(newUser.discount)) || 0)) || 999999}
                                 step="0.01"
-                                className={`w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.cashReceived ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#087BEB] border-none'}`}
+                                className={`w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 ${validationErrors.cashReceived ? 'focus:ring-red-500 border border-red-500' : 'focus:ring-[#D5A64A] border-none'}`}
                                 placeholder={newUser.membershipPrice > 0 ? `Enter amount (max: ₹${(newUser.membershipPrice - (parseFloat(String(newUser.discount)) || 0)).toLocaleString()})` : "Enter amount received"}
                                 disabled={!newUser.membershipPrice}
                               />
@@ -3965,7 +3700,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                       type="text"
                                       value={newUser.dueDate ? new Date(newUser.dueDate).toLocaleDateString() : ''}
                                       readOnly
-                                      className="w-full h-10 bg-[#162235] text-white py-2 pl-3 pr-10 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none cursor-pointer"
+                                      className="w-full h-10 bg-[#302820] text-white py-2 pl-3 pr-10 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border-none cursor-pointer"
                                       placeholder="Select due date"
                                       onClick={() => setShowDatePicker(!showDatePicker)}
                                     />
@@ -3973,12 +3708,12 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                       className="absolute right-0 top-0 h-full pr-3 flex items-center cursor-pointer"
                                       onClick={() => setShowDatePicker(!showDatePicker)}
                                     >
-                                      <Calendar className="h-5 w-5 text-[#087BEB]" />
+                                      <Calendar className="h-5 w-5 text-[#D5A64A]" />
                                     </div>
 
                                     {/* Custom Calendar Dropdown */}
                                     {showDatePicker && (
-                                      <div className="absolute z-50 mt-1 w-full bg-[#111827] rounded-lg shadow-lg border border-[#087BEB] border-opacity-30 p-3">
+                                      <div className="absolute z-50 mt-1 w-full bg-[#171411] rounded-lg shadow-lg border border-[#D5A64A] border-opacity-30 p-3">
                                         <div className="flex justify-between items-center mb-2">
                                           <button
                                             type="button"
@@ -4051,9 +3786,9 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                               disabled={day.disabled}
                                               className={`
                                         py-1 text-sm rounded-md
-                                        ${day.disabled ? 'text-gray-600 cursor-not-allowed' : 'text-white cursor-pointer hover:bg-[#243449]'} 
-                                        ${day.isToday ? 'border border-[#087BEB] text-[#087BEB]' : ''} 
-                                        ${day.isSelected ? 'bg-[#087BEB] text-white' : ''}
+                                        ${day.disabled ? 'text-gray-600 cursor-not-allowed' : 'text-white cursor-pointer hover:bg-[#302820]'} 
+                                        ${day.isToday ? 'border border-[#D5A64A] text-[#D5A64A]' : ''} 
+                                        ${day.isSelected ? 'bg-[#D5A64A] text-white' : ''}
                                       `}
                                               onClick={() => {
                                                 if (!day.disabled) {
@@ -4081,7 +3816,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                         <div className="mt-2 flex justify-between">
                                           <button
                                             type="button"
-                                            className="text-sm text-[#087BEB] hover:text-white"
+                                            className="text-sm text-[#D5A64A] hover:text-white"
                                             onClick={() => {
                                               const today = new Date();
                                               const year = today.getFullYear();
@@ -4148,7 +3883,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                         <div className="flex space-x-4">
                           <button
                             onClick={handleCloseModal}
-                            className="px-6 py-3 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-800 transition-colors duration-200"
+                            className="px-6 py-3 border border-[#353535] text-gray-300 rounded-lg hover:bg-[#181818] transition-colors duration-200"
                           >
                             Cancel
                           </button>
@@ -4159,8 +3894,8 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             className={`px-6 py-3 transition-all duration-300 rounded-lg flex items-center justify-center space-x-2
                         ${(!newUser.name || !newUser.phone || !newUser.gender || !newUser.branch ||
                                 !newUser.subscriptionId || !newUser.paymentMethod || !newUser.cashReceived || isSavingMember)
-                                ? 'bg-gray-600 text-gray-400 cursor-not-allowed opacity-70'
-                                : 'bg-[#087BEB] hover:bg-[#FF8A00] hover:scale-105 text-white font-bold shadow-lg'}`}
+                                ? 'bg-[#353535] text-gray-400 cursor-not-allowed opacity-70'
+                                : 'bg-[#D5A64A] hover:bg-[#B98524] hover:scale-105 text-white font-bold shadow-lg'}`}
                           >
                             {isSavingMember ? (
                               <>
@@ -4186,9 +3921,9 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
           {/* Create Class Modal */}
           {
             showCreateClassModal && (
-              <div className="fixed inset-0 bg-[#080D18] bg-opacity-50 z-50 flex items-center justify-center p-4">
-                <div className="bg-[#111827] rounded-xl shadow-2xl max-w-2xl w-full">
-                  <div className="p-6 border-b border-[#087BEB] border-opacity-30">
+              <div className="fixed inset-0 bg-[#171411] bg-opacity-50 z-50 flex items-center justify-center p-4">
+                <div className="bg-[#171411] rounded-xl shadow-2xl max-w-2xl w-full">
+                  <div className="p-6 border-b border-[#D5A64A] border-opacity-30">
                     <div className="flex items-center justify-between">
                       <h2 className="text-2xl font-bold text-white">Create New Class</h2>
                       <button
@@ -4200,7 +3935,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                     </div>
                   </div>
 
-                  <div className="p-6 bg-[#111827] text-white">
+                  <div className="p-6 bg-[#171411] text-white">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <label className="block text-sm font-medium text-gray-200 mb-2">Class Name</label>
@@ -4209,7 +3944,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                           type="text"
                           value={formData.name}
                           onChange={handleClassInputChange}
-                          className="w-full px-4 py-3 bg-[#243449] border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#0665C5] focus:border-transparent text-white"
+                          className="w-full px-4 py-3 bg-[#302820] border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#B98524] focus:border-transparent text-white"
                           placeholder="Enter class name"
                           required
                         />
@@ -4220,7 +3955,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                           name="type"
                           value={formData.type}
                           onChange={handleClassInputChange}
-                          className="w-full px-4 py-3 bg-[#243449] border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#0665C5] focus:border-transparent text-white"
+                          className="w-full px-4 py-3 bg-[#302820] border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#B98524] focus:border-transparent text-white"
                           required
                         >
                           <option value="">Select type</option>
@@ -4242,7 +3977,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             name="branchId"
                             value={formData.branchId || ''}
                             onChange={handleClassInputChange}
-                            className="w-full px-4 py-3 bg-[#243449] border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#0665C5] focus:border-transparent text-white"
+                            className="w-full px-4 py-3 bg-[#302820] border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#B98524] focus:border-transparent text-white"
                             required
                           >
                             <option value="">Select branch</option>
@@ -4269,7 +4004,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                           type="text"
                           value={formData.roomName}
                           onChange={handleClassInputChange}
-                          className="w-full px-4 py-3 bg-[#243449] border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#0665C5] focus:border-transparent text-white"
+                          className="w-full px-4 py-3 bg-[#302820] border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#B98524] focus:border-transparent text-white"
                           placeholder="Enter room name"
                           required
                         />
@@ -4290,7 +4025,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                           type="time"
                           value={formData.time}
                           onChange={handleClassInputChange}
-                          className="w-full px-4 py-3 bg-[#243449] border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#0665C5] focus:border-transparent text-white"
+                          className="w-full px-4 py-3 bg-[#302820] border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#B98524] focus:border-transparent text-white"
                           required
                         />
                       </div>
@@ -4301,7 +4036,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                           type="number"
                           value={formData.duration}
                           onChange={handleClassInputChange}
-                          className="w-full px-4 py-3 bg-[#243449] border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#0665C5] focus:border-transparent text-white"
+                          className="w-full px-4 py-3 bg-[#302820] border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#B98524] focus:border-transparent text-white"
                           required
                           min="1"
                         />
@@ -4314,7 +4049,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             name="capacity"
                             value={formData.capacity}
                             onChange={handleClassInputChange}
-                            className="w-full px-4 py-3 bg-[#243449] border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#0665C5] focus:border-transparent text-white"
+                            className="w-full px-4 py-3 bg-[#302820] border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#B98524] focus:border-transparent text-white"
                             placeholder="20"
                             min="1"
                             required
@@ -4326,7 +4061,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             name="branchId"
                             value={formData.branchId}
                             onChange={handleClassInputChange}
-                            className="w-full px-4 py-3 bg-[#243449] border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#0665C5] focus:border-transparent text-white"
+                            className="w-full px-4 py-3 bg-[#302820] border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#B98524] focus:border-transparent text-white"
                             required
                           >
                             <option value="">Select Branch</option>
@@ -4345,7 +4080,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                         value={formData.description}
                         onChange={handleClassInputChange}
                         rows={3}
-                        className="w-full px-4 py-3 bg-[#243449] border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#0665C5] focus:border-transparent text-white"
+                        className="w-full px-4 py-3 bg-[#302820] border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#B98524] focus:border-transparent text-white"
                         placeholder="Class description (optional)..."
                       />
                     </div>
@@ -4353,13 +4088,13 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                     <div className="mt-8 flex justify-end space-x-4">
                       <button
                         onClick={() => setShowCreateClassModal(false)}
-                        className="px-6 py-3 border border-gray-600 text-gray-200 rounded-lg hover:bg-[#243449] transition-colors duration-200"
+                        className="px-6 py-3 border border-[#353535] text-gray-200 rounded-lg hover:bg-[#302820] transition-colors duration-200"
                       >
                         Cancel
                       </button>
                       <button
                         onClick={handleCreateClass}
-                        className="px-6 py-3 bg-[#087BEB] hover:bg-[#FF8A00] text-white rounded-lg transition-colors duration-200 font-medium"
+                        className="px-6 py-3 bg-[#D5A64A] hover:bg-[#B98524] text-white rounded-lg transition-colors duration-200 font-medium"
                       >
                         Create Class
                       </button>
@@ -4373,9 +4108,9 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
           {/* Add Staff Modal */}
           {
             showAddStaffModal && (
-              <div className="fixed inset-0 bg-[#080D18] bg-opacity-70 z-50 flex items-center justify-center p-4">
-                <div className="bg-[#111827] rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-                  <div className="p-6 border-b border-[#087BEB] border-opacity-30">
+              <div className="fixed inset-0 bg-[#171411] bg-opacity-70 z-50 flex items-center justify-center p-4">
+                <div className="bg-[#171411] rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                  <div className="p-6 border-b border-[#D5A64A] border-opacity-30">
                     <div className="flex items-center justify-between">
                       <h2 className="text-2xl font-bold text-white">Add New Staff</h2>
                       <button
@@ -4392,7 +4127,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                       {/* Personal Information */}
                       <div>
                         <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                          <User className="h-5 w-5 mr-2 text-[#087BEB]" />
+                          <User className="h-5 w-5 mr-2 text-[#D5A64A]" />
                           Personal Information
                         </h3>
                         <div className="space-y-4">
@@ -4404,7 +4139,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               value={newStaff.name}
                               onChange={handleStaffInputChange}
                               placeholder="Enter full name"
-                              className="w-full px-4 py-3 bg-[#162235] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
+                              className="w-full px-4 py-3 bg-[#302820] text-white border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent"
                               required
                             />
                           </div>
@@ -4417,7 +4152,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               value={newStaff.email}
                               onChange={handleStaffInputChange}
                               placeholder="Enter email address (optional)"
-                              className="w-full px-4 py-3 bg-[#162235] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
+                              className="w-full px-4 py-3 bg-[#302820] text-white border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent"
                             />
                           </div>
 
@@ -4429,7 +4164,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               value={newStaff.phone}
                               onChange={handleStaffInputChange}
                               placeholder="Enter 10-digit phone number"
-                              className="w-full px-4 py-3 bg-[#162235] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
+                              className="w-full px-4 py-3 bg-[#302820] text-white border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent"
                               required
                             />
                           </div>
@@ -4449,7 +4184,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               name="gender"
                               value={newStaff.gender}
                               onChange={handleStaffInputChange}
-                              className="w-full px-4 py-3 bg-[#162235] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
+                              className="w-full px-4 py-3 bg-[#302820] text-white border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent"
                               required
                             >
                               <option value="Male">Male</option>
@@ -4466,7 +4201,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                 name="branch"
                                 value={newStaff.branch}
                                 onChange={handleStaffInputChange}
-                                className="w-full px-4 py-3 bg-[#162235] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
+                                className="w-full px-4 py-3 bg-[#302820] text-white border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent"
                                 required
                               >
                                 <option value="">Select a branch</option>
@@ -4486,7 +4221,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                       {/* Professional Information */}
                       <div>
                         <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                          <Award className="h-5 w-5 mr-2 text-[#087BEB]" />
+                          <Award className="h-5 w-5 mr-2 text-[#D5A64A]" />
                           Professional Details
                         </h3>
                         <div className="space-y-4">
@@ -4496,7 +4231,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               name="role"
                               value={newStaff.role}
                               onChange={handleStaffInputChange}
-                              className="w-full px-4 py-3 bg-[#162235] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent"
+                              className="w-full px-4 py-3 bg-[#302820] text-white border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent"
                               required
                             >
                               <option value="Receptionist">Receptionist</option>
@@ -4507,7 +4242,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
                           <div className="flex flex-col">
                             <label className="text-gray-400 text-sm mb-3">Availability</label>
-                            <div className="bg-[#162235] border border-[#087BEB] border-opacity-30 rounded-lg p-4">
+                            <div className="bg-[#302820] border border-[#D5A64A] border-opacity-30 rounded-lg p-4">
                               <div className="space-y-3">
                                 {Object.entries(newStaff.availability).map(([day, dayValue]) => (
                                   <div key={day} className="flex flex-wrap items-center gap-3">
@@ -4516,7 +4251,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                         type="checkbox"
                                         checked={dayValue.selected}
                                         onChange={(e) => handleAvailabilityChange(day, 'selected', e.target.checked)}
-                                        className="rounded text-[#087BEB] h-4 w-4 focus:ring-[#087BEB] focus:ring-offset-gray-800 mr-2"
+                                        className="rounded text-[#D5A64A] h-4 w-4 focus:ring-[#D5A64A] focus:ring-offset-gray-800 mr-2"
                                       />
                                       {day.charAt(0).toUpperCase() + day.slice(1)}
                                     </label>
@@ -4525,7 +4260,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                         <select
                                           value={dayValue.startTime}
                                           onChange={(e) => handleAvailabilityChange(day, 'startTime', e.target.value)}
-                                          className="px-3 py-1.5 bg-[#111827] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent text-sm"
+                                          className="px-3 py-1.5 bg-[#171411] text-white border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent text-sm"
                                         >
                                           {Array.from({ length: 24 }).map((_, i) => (
                                             <option key={`start-${i}`} value={`${i.toString().padStart(2, '0')}:00`}>
@@ -4537,7 +4272,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                         <select
                                           value={dayValue.endTime}
                                           onChange={(e) => handleAvailabilityChange(day, 'endTime', e.target.value)}
-                                          className="px-3 py-1.5 bg-[#111827] text-white border border-[#087BEB] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#087BEB] focus:border-transparent text-sm"
+                                          className="px-3 py-1.5 bg-[#171411] text-white border border-[#D5A64A] border-opacity-30 rounded-lg focus:ring-2 focus:ring-[#D5A64A] focus:border-transparent text-sm"
                                         >
                                           {Array.from({ length: 24 }).map((_, i) => (
                                             <option key={`end-${i}`} value={`${i.toString().padStart(2, '0')}:00`}>
@@ -4562,7 +4297,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                     <div className="mt-8 flex justify-end space-x-4">
                       <button
                         onClick={() => setShowAddStaffModal(false)}
-                        className="px-6 py-3 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-800 transition-colors duration-200"
+                        className="px-6 py-3 border border-[#353535] text-gray-300 rounded-lg hover:bg-[#181818] transition-colors duration-200"
                       >
                         Cancel
                       </button>
@@ -4571,8 +4306,8 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                         disabled={isSavingStaff}
                         className={`px-6 py-3 rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 font-medium
                     ${isSavingStaff
-                            ? 'bg-[#087BEB]/70 text-white cursor-not-allowed opacity-70'
-                            : 'bg-[#087BEB] hover:bg-[#FF8A00] hover:scale-105 text-white'}`}
+                            ? 'bg-[#D5A64A]/70 text-white cursor-not-allowed opacity-70'
+                            : 'bg-[#D5A64A] hover:bg-[#B98524] hover:scale-105 text-white'}`}
                       >
                         {isSavingStaff ? (
                           <>
@@ -4606,10 +4341,10 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
           {
             showEnquiryModal && (
               <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                <div className="relative bg-[#151515] rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-[#343434] border-t-2 border-t-[#FF6500]">
+                <div className="relative bg-[#151515] rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-[#343434] border-t-2 border-t-[#D5A64A]">
                   <div className="p-6 sm:p-7 border-b border-[#303030] flex justify-between items-center sticky top-0 bg-[#151515] z-10">
                     <div className="flex items-center space-x-3">
-                      <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-[#087BEB] to-[#FF6500] flex items-center justify-center shadow-lg">
+                      <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-[#D5A64A] to-[#D5A64A] flex items-center justify-center shadow-lg">
                         <Plus className="h-6 w-6 text-white" />
                       </div>
                       <h2 className="text-2xl font-bold text-white">Create New Enquiry</h2>
@@ -4630,12 +4365,12 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
                       {/* Name */}
                       <div>
-                        <label className="block text-[#A5A5A5] text-sm font-medium mb-2">Name *</label>
+                        <label className="block text-[#B9AFA1] text-sm font-medium mb-2">Name *</label>
                         <input
                           type="text"
                           value={enquiryForm.name}
                           onChange={(e) => setEnquiryForm({ ...enquiryForm, name: e.target.value })}
-                          className="w-full h-14 bg-[#0D111B] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] placeholder:text-[#89919E]"
+                          className="w-full h-14 bg-[#171411] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border border-[#353535] placeholder:text-[#858585]"
                           placeholder="Enter name"
                         />
                       </div>
@@ -4643,7 +4378,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                       {/* Branch - Hide if only one branch */}
                       {branches.length > 1 && (
                         <div>
-                          <label className="block text-[#A5A5A5] text-sm font-medium mb-2">Branch *</label>
+                          <label className="block text-[#B9AFA1] text-sm font-medium mb-2">Branch *</label>
                           <select
                             value={enquiryForm.branchId}
                             onChange={async (e) => {
@@ -4669,7 +4404,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                 setEnquirySubscriptions([]);
                               }
                             }}
-                            className="w-full h-14 bg-[#0D111B] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] placeholder:text-[#89919E]"
+                            className="w-full h-14 bg-[#171411] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border border-[#353535] placeholder:text-[#858585]"
                           >
                             <option value={0}>Select Branch</option>
                             {branches.map((branch) => (
@@ -4683,12 +4418,12 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
                       {/* Plan Dropdown */}
                       <div>
-                        <label className="block text-[#A5A5A5] text-sm font-medium mb-2">Plan *</label>
+                        <label className="block text-[#B9AFA1] text-sm font-medium mb-2">Plan *</label>
                         <select
                           value={enquiryForm.planId}
                           onChange={(e) => setEnquiryForm({ ...enquiryForm, planId: parseInt(e.target.value) })}
                           disabled={enquiryForm.branchId === 0 || isLoadingEnquirySubscriptions}
-                          className="w-full h-14 bg-[#0D111B] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] disabled:opacity-50"
+                          className="w-full h-14 bg-[#171411] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border border-[#353535] disabled:opacity-50"
                         >
                           <option value={0}>
                             {enquiryForm.branchId === 0
@@ -4707,35 +4442,35 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
                       {/* Phone Number */}
                       <div>
-                        <label className="block text-[#A5A5A5] text-sm font-medium mb-2">Phone Number *</label>
+                        <label className="block text-[#B9AFA1] text-sm font-medium mb-2">Phone Number *</label>
                         <input
                           type="tel"
                           value={enquiryForm.phone}
                           onChange={(e) => setEnquiryForm({ ...enquiryForm, phone: e.target.value })}
-                          className="w-full h-14 bg-[#0D111B] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] placeholder:text-[#89919E]"
+                          className="w-full h-14 bg-[#171411] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border border-[#353535] placeholder:text-[#858585]"
                           placeholder="Enter phone number"
                         />
                       </div>
 
                       {/* Email */}
                       <div>
-                        <label className="block text-[#A5A5A5] text-sm font-medium mb-2">Email (Optional)</label>
+                        <label className="block text-[#B9AFA1] text-sm font-medium mb-2">Email (Optional)</label>
                         <input
                           type="email"
                           value={enquiryForm.email}
                           onChange={(e) => setEnquiryForm({ ...enquiryForm, email: e.target.value })}
-                          className="w-full h-14 bg-[#0D111B] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] placeholder:text-[#89919E]"
+                          className="w-full h-14 bg-[#171411] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border border-[#353535] placeholder:text-[#858585]"
                           placeholder="Enter email"
                         />
                       </div>
 
                       {/* Remarks */}
                       <div className="md:col-span-2">
-                        <label className="block text-[#A5A5A5] text-sm font-medium mb-2">Remarks (Optional)</label>
+                        <label className="block text-[#B9AFA1] text-sm font-medium mb-2">Remarks (Optional)</label>
                         <textarea
                           value={enquiryForm.remarks}
                           onChange={(e) => setEnquiryForm({ ...enquiryForm, remarks: e.target.value })}
-                          className="w-full min-h-[112px] bg-[#0D111B] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] placeholder:text-[#89919E] resize-y"
+                          className="w-full min-h-[112px] bg-[#171411] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border border-[#353535] placeholder:text-[#858585] resize-y"
                           placeholder="Enter any remarks"
                           rows={3}
                         />
@@ -4743,12 +4478,12 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
                       {/* Followed Up Date */}
                       <div>
-                        <label className="block text-[#A5A5A5] text-sm font-medium mb-2">Followed Up Date *</label>
+                        <label className="block text-[#B9AFA1] text-sm font-medium mb-2">Followed Up Date *</label>
                         <input
                           type="date"
                           value={enquiryForm.followedUpDate}
                           onChange={(e) => setEnquiryForm({ ...enquiryForm, followedUpDate: e.target.value })}
-                          className="w-full h-14 bg-[#0D111B] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] placeholder:text-[#89919E]"
+                          className="w-full h-14 bg-[#171411] text-white py-3 px-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border border-[#353535] placeholder:text-[#858585]"
                         />
                       </div>
 
@@ -4793,7 +4528,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               setShowToast(true);
                             }
                           }}
-                          className="w-full md:w-auto md:min-w-[190px] md:ml-auto bg-gradient-to-r from-[#087BEB] via-[#267DD8] to-[#FF6500] hover:brightness-110 text-white py-4 px-6 rounded-xl font-semibold transition-all duration-200 shadow-lg shadow-[#087BEB]/15"
+                          className="w-full md:w-auto md:min-w-[190px] md:ml-auto bg-gradient-to-r from-[#D5A64A] via-[#B88622] to-[#D5A64A] hover:brightness-110 text-white py-4 px-6 rounded-xl font-semibold transition-all duration-200 shadow-lg shadow-[#D5A64A]/15"
                         >
                           Submit Enquiry
                         </button>
@@ -4874,10 +4609,10 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
               return (
                 <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                  <div className="bg-[#151515] rounded-2xl shadow-2xl border border-[#343434] border-t-2 border-t-[#FF6500] max-w-6xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+                  <div className="bg-[#151515] rounded-2xl shadow-2xl border border-[#343434] border-t-2 border-t-[#D5A64A] max-w-6xl w-full max-h-[90vh] overflow-hidden flex flex-col">
                     <div className="p-6 sm:p-7 border-b border-[#303030] flex justify-between items-center shrink-0">
                       <div className="flex items-center space-x-3">
-                        <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-[#087BEB] to-[#FF6500] flex items-center justify-center shadow-lg">
+                        <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-[#D5A64A] to-[#D5A64A] flex items-center justify-center shadow-lg">
                           <Users className="h-6 w-6 text-white" />
                         </div>
                         <h2 className="text-2xl font-bold text-white">View Enquiries</h2>
@@ -4904,15 +4639,15 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             setSelectedEnquiryFilter(selectedEnquiryFilter === 'all' ? null : 'all');
                             setCurrentEnquiryPage(1);
                           }}
-                          className={`bg-[#162235] rounded-lg p-4 cursor-pointer transition-all hover:shadow-lg hover:scale-105 ${selectedEnquiryFilter === 'all' ? 'ring-2 ring-[#087BEB]' : ''}`}
+                          className={`bg-[#302820] rounded-lg p-4 cursor-pointer transition-all hover:shadow-lg hover:scale-105 ${selectedEnquiryFilter === 'all' ? 'ring-2 ring-[#D5A64A]' : ''}`}
                         >
                           <div className="flex items-center justify-between">
                             <div>
                               <p className="text-gray-400 text-sm">Total Enquired</p>
                               <p className="text-white text-2xl font-bold mt-1">{totalEnquired}</p>
                             </div>
-                            <div className="bg-[#087BEB] bg-opacity-20 p-2 rounded-full">
-                              <Users className="h-5 w-5 text-[#087BEB]" />
+                            <div className="bg-[#D5A64A] bg-opacity-20 p-2 rounded-full">
+                              <Users className="h-5 w-5 text-[#D5A64A]" />
                             </div>
                           </div>
                         </div>
@@ -4922,7 +4657,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             setSelectedEnquiryFilter(selectedEnquiryFilter === 'all' ? null : 'all');
                             setCurrentEnquiryPage(1);
                           }}
-                          className={`bg-[#162235] rounded-lg p-4 cursor-pointer transition-all hover:shadow-lg hover:scale-105 ${selectedEnquiryFilter === 'all' ? 'ring-2 ring-purple-500' : ''}`}
+                          className={`bg-[#302820] rounded-lg p-4 cursor-pointer transition-all hover:shadow-lg hover:scale-105 ${selectedEnquiryFilter === 'all' ? 'ring-2 ring-purple-500' : ''}`}
                         >
                           <div className="flex items-center justify-between">
                             <div>
@@ -4940,7 +4675,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             setSelectedEnquiryFilter(selectedEnquiryFilter === 'interested' ? null : 'interested');
                             setCurrentEnquiryPage(1);
                           }}
-                          className={`bg-[#162235] rounded-lg p-4 cursor-pointer transition-all hover:shadow-lg hover:scale-105 ${selectedEnquiryFilter === 'interested' ? 'ring-2 ring-green-500' : ''}`}
+                          className={`bg-[#302820] rounded-lg p-4 cursor-pointer transition-all hover:shadow-lg hover:scale-105 ${selectedEnquiryFilter === 'interested' ? 'ring-2 ring-green-500' : ''}`}
                         >
                           <div className="flex items-center justify-between">
                             <div>
@@ -4958,15 +4693,15 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             setSelectedEnquiryFilter(selectedEnquiryFilter === 'registered' ? null : 'registered');
                             setCurrentEnquiryPage(1);
                           }}
-                          className={`bg-[#162235] rounded-lg p-4 cursor-pointer transition-all hover:shadow-lg hover:scale-105 ${selectedEnquiryFilter === 'registered' ? 'ring-2 ring-[#087BEB]' : ''}`}
+                          className={`bg-[#302820] rounded-lg p-4 cursor-pointer transition-all hover:shadow-lg hover:scale-105 ${selectedEnquiryFilter === 'registered' ? 'ring-2 ring-[#D5A64A]' : ''}`}
                         >
                           <div className="flex items-center justify-between">
                             <div>
                               <p className="text-gray-400 text-sm">Registered Successfully</p>
                               <p className="text-white text-2xl font-bold mt-1">{registeredSuccessfully}</p>
                             </div>
-                            <div className="bg-[#087BEB] bg-opacity-20 p-2 rounded-full">
-                              <Users className="h-5 w-5 text-[#087BEB]" />
+                            <div className="bg-[#D5A64A] bg-opacity-20 p-2 rounded-full">
+                              <Users className="h-5 w-5 text-[#D5A64A]" />
                             </div>
                           </div>
                         </div>
@@ -4976,7 +4711,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             setSelectedEnquiryFilter(selectedEnquiryFilter === 'missed' ? null : 'missed');
                             setCurrentEnquiryPage(1);
                           }}
-                          className={`bg-[#162235] rounded-lg p-4 cursor-pointer transition-all hover:shadow-lg hover:scale-105 ${selectedEnquiryFilter === 'missed' ? 'ring-2 ring-red-500' : ''}`}
+                          className={`bg-[#302820] rounded-lg p-4 cursor-pointer transition-all hover:shadow-lg hover:scale-105 ${selectedEnquiryFilter === 'missed' ? 'ring-2 ring-red-500' : ''}`}
                         >
                           <div className="flex items-center justify-between">
                             <div>
@@ -5001,7 +4736,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             setSearchQuery(e.target.value);
                             setCurrentEnquiryPage(1);
                           }}
-                          className="w-full bg-[#0D111B] text-white py-3 pl-11 pr-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#087BEB] border border-[#2B3038] placeholder:text-[#89919E]"
+                          className="w-full bg-[#171411] text-white py-3 pl-11 pr-4 rounded-xl focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border border-[#353535] placeholder:text-[#858585]"
                         />
                         <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
                       </div>
@@ -5010,8 +4745,8 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                     <div className="px-6 pb-4 overflow-y-auto flex-1">
                       <div className="overflow-x-auto">
                         <table className="w-full">
-                          <thead className="sticky top-0 bg-[#111827] z-10">
-                            <tr className="border-b border-[#087BEB] border-opacity-30">
+                          <thead className="sticky top-0 bg-[#171411] z-10">
+                            <tr className="border-b border-[#D5A64A] border-opacity-30">
                               <th className="text-left py-3 px-4 text-sm font-semibold text-gray-400">Sl.No</th>
                               <th className="text-left py-3 px-4 text-sm font-semibold text-gray-400">Name</th>
                               <th className="text-left py-3 px-4 text-sm font-semibold text-gray-400">Phone Number</th>
@@ -5031,7 +4766,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               <tr>
                                 <td colSpan={12} className="py-8 text-center text-gray-400">
                                   <div className="flex items-center justify-center space-x-2">
-                                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#087BEB]"></div>
+                                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#D5A64A]"></div>
                                     <span>Loading enquiries...</span>
                                   </div>
                                 </td>
@@ -5046,7 +4781,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               paginatedData.map((enquiry, index) => (
                                 <tr
                                   key={enquiry.id}
-                                  className="border-b border-[#087BEB] border-opacity-30 hover:bg-gray-700/30 transition-colors"
+                                  className="border-b border-[#D5A64A] border-opacity-30 hover:bg-[#302820]/30 transition-colors"
                                 >
                                   <td className="py-4 px-4 text-white">{startIndex + index + 1}</td>
                                   <td className="py-4 px-4 text-white font-medium">{enquiry.name}</td>
@@ -5059,7 +4794,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                     {enquiry.remarks && enquiry.remarks.length > 15 ? (
                                       <span
                                         onClick={() => setViewingRemarksEnquiry({ id: enquiry.id, name: enquiry.name, remarks: enquiry.remarks })}
-                                        className="cursor-pointer hover:text-[#087BEB] transition-colors"
+                                        className="cursor-pointer hover:text-[#D5A64A] transition-colors"
                                         title="Click to view full remarks"
                                       >
                                         {enquiry.remarks.substring(0, 15)}...
@@ -5072,7 +4807,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                       : enquiry.status === 'interested'
                                         ? 'bg-green-500/20 text-green-400'
                                         : enquiry.status === 'registered'
-                                          ? 'bg-[#087BEB]/20 text-[#087BEB]'
+                                          ? 'bg-[#D5A64A]/20 text-[#D5A64A]'
                                           : 'bg-red-500/20 text-red-400'
                                       }`}>
                                       {enquiry.status === 'enquired' ? 'Enquired' : enquiry.status === 'interested' ? 'Interested' : enquiry.status === 'registered' ? 'Registered' : 'Not Interested'}
@@ -5120,7 +4855,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                       className={`p-2 rounded-lg transition-colors ${
                                         enquiry.history && enquiry.history.length > 0
                                           ? 'bg-purple-600 hover:bg-purple-700 text-white cursor-pointer'
-                                          : 'bg-gray-600 text-gray-400 cursor-not-allowed'
+                                          : 'bg-[#353535] text-gray-400 cursor-not-allowed'
                                       }`}
                                       title={enquiry.history && enquiry.history.length > 0 ? 'View History' : 'No History Available'}
                                     >
@@ -5163,7 +4898,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                             }
                                           }
                                         }}
-                                        className="bg-[#087BEB] hover:bg-[#0665C5] text-white px-3 py-1 rounded-lg text-sm font-medium transition-colors"
+                                        className="bg-[#D5A64A] hover:bg-[#B98524] text-white px-3 py-1 rounded-lg text-sm font-medium transition-colors"
                                       >
                                         Update
                                       </button>
@@ -5181,7 +4916,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
                     {/* Pagination Controls */}
                     {!isLoadingEnquiries && filteredData.length > 0 && (
-                      <div className="px-6 pb-6 pt-2 border-t border-[#087BEB] border-opacity-30 flex items-center justify-between">
+                      <div className="px-6 pb-6 pt-2 border-t border-[#D5A64A] border-opacity-30 flex items-center justify-between">
                         <div className="text-sm text-gray-400">
                           Showing {startIndex + 1} to {Math.min(endIndex, filteredData.length)} of {filteredData.length} entries
                         </div>
@@ -5190,8 +4925,8 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             onClick={() => setCurrentEnquiryPage(prev => Math.max(1, prev - 1))}
                             disabled={currentEnquiryPage === 1}
                             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${currentEnquiryPage === 1
-                              ? 'bg-gray-700 text-gray-500 cursor-not-allowed'
-                              : 'bg-[#087BEB] text-white hover:bg-[#FF8A00]'
+                              ? 'bg-[#302820] text-gray-500 cursor-not-allowed'
+                              : 'bg-[#D5A64A] text-white hover:bg-[#B98524]'
                               }`}
                           >
                             Previous
@@ -5203,8 +4938,8 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             onClick={() => setCurrentEnquiryPage(prev => Math.min(totalPages, prev + 1))}
                             disabled={currentEnquiryPage === totalPages}
                             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${currentEnquiryPage === totalPages
-                              ? 'bg-gray-700 text-gray-500 cursor-not-allowed'
-                              : 'bg-[#087BEB] text-white hover:bg-[#FF8A00]'
+                              ? 'bg-[#302820] text-gray-500 cursor-not-allowed'
+                              : 'bg-[#D5A64A] text-white hover:bg-[#B98524]'
                               }`}
                           >
                             Next
@@ -5221,9 +4956,9 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
           {/* Remarks View Modal */}
           {
             viewingRemarksEnquiry && (
-              <div className="fixed inset-0 bg-[#080D18] bg-opacity-70 z-[60] flex items-center justify-center p-4">
-                <div className="bg-[#111827] rounded-xl shadow-2xl max-w-md w-full">
-                  <div className="p-4 border-b border-[#087BEB] border-opacity-30 flex justify-between items-center">
+              <div className="fixed inset-0 bg-[#171411] bg-opacity-70 z-[60] flex items-center justify-center p-4">
+                <div className="bg-[#171411] rounded-xl shadow-2xl max-w-md w-full">
+                  <div className="p-4 border-b border-[#D5A64A] border-opacity-30 flex justify-between items-center">
                     <h3 className="text-lg font-semibold text-white">
                       Remarks - {viewingRemarksEnquiry.name}
                     </h3>
@@ -5247,9 +4982,9 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
           {/* Enquiry History Modal */}
           {
             viewingHistoryEnquiry && (
-              <div className="fixed inset-0 bg-[#080D18] bg-opacity-70 z-[60] flex items-center justify-center p-4">
-                <div className="bg-[#111827] rounded-xl shadow-2xl w-[98vw] max-h-[90vh] overflow-hidden flex flex-col">
-                  <div className="p-6 border-b border-[#087BEB] border-opacity-30 flex justify-between items-center">
+              <div className="fixed inset-0 bg-[#171411] bg-opacity-70 z-[60] flex items-center justify-center p-4">
+                <div className="bg-[#171411] rounded-xl shadow-2xl w-[98vw] max-h-[90vh] overflow-hidden flex flex-col">
+                  <div className="p-6 border-b border-[#D5A64A] border-opacity-30 flex justify-between items-center">
                     <div className="flex items-center space-x-3">
                       <div className="bg-purple-600 bg-opacity-20 p-2 rounded-full">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -5269,8 +5004,8 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                   </div>
                   <div className="p-6 overflow-y-auto flex-1">
                     <table className="w-full table-auto">
-                      <thead className="bg-gray-800 sticky top-0">
-                        <tr className="border-b border-[#087BEB] border-opacity-30">
+                      <thead className="bg-[#181818] sticky top-0">
+                        <tr className="border-b border-[#D5A64A] border-opacity-30">
                           <th className="text-left py-3 px-3 text-sm font-semibold text-gray-400 whitespace-nowrap">Sl.No</th>
                           <th className="text-left py-3 px-3 text-sm font-semibold text-gray-400 whitespace-nowrap">Action Type</th>
                           <th className="text-left py-3 px-3 text-sm font-semibold text-gray-400 whitespace-nowrap">Status</th>
@@ -5288,7 +5023,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                         {viewingHistoryEnquiry.history.map((transaction, index) => (
                           <tr
                             key={transaction.id}
-                            className="border-b border-[#087BEB] border-opacity-30 hover:bg-gray-700/30 transition-colors"
+                            className="border-b border-[#D5A64A] border-opacity-30 hover:bg-[#302820]/30 transition-colors"
                           >
                             <td className="py-4 px-3 text-white whitespace-nowrap">{index + 1}</td>
                             <td className="py-4 px-3 whitespace-nowrap">
@@ -5296,7 +5031,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                 transaction.actionType === 'CREATED'
                                   ? 'bg-green-500/20 text-green-400'
                                   : transaction.actionType === 'STATUS_CHANGED'
-                                    ? 'bg-[#087BEB]/20 text-[#087BEB]'
+                                    ? 'bg-[#D5A64A]/20 text-[#D5A64A]'
                                     : 'bg-yellow-500/20 text-yellow-400'
                               }`}>
                                 {transaction.actionType}
@@ -5309,7 +5044,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                   : transaction.status === 'INTERESTED'
                                     ? 'bg-green-500/20 text-green-400'
                                     : transaction.status === 'REGISTERED'
-                                      ? 'bg-[#087BEB]/20 text-[#087BEB]'
+                                      ? 'bg-[#D5A64A]/20 text-[#D5A64A]'
                                       : 'bg-red-500/20 text-red-400'
                               }`}>
                                 {transaction.status}
@@ -5352,12 +5087,12 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
           {/* Edit Enquiry Modal */}
           {
             showEditEnquiryModal && (
-              <div className="fixed inset-0 bg-[#080D18] bg-opacity-70 z-[60] flex items-center justify-center p-4">
-                <div className="bg-[#111827] rounded-xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
-                  <div className="p-6 border-b border-[#087BEB] border-opacity-30 flex justify-between items-center">
+              <div className="fixed inset-0 bg-[#171411] bg-opacity-70 z-[60] flex items-center justify-center p-4">
+                <div className="bg-[#171411] rounded-xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+                  <div className="p-6 border-b border-[#D5A64A] border-opacity-30 flex justify-between items-center">
                     <div className="flex items-center space-x-3">
-                      <div className="bg-[#087BEB] bg-opacity-20 p-2 rounded-full">
-                        <Edit className="h-6 w-6 text-[#087BEB]" />
+                      <div className="bg-[#D5A64A] bg-opacity-20 p-2 rounded-full">
+                        <Edit className="h-6 w-6 text-[#D5A64A]" />
                       </div>
                       <h2 className="text-2xl font-bold text-white">Edit Enquiry</h2>
                     </div>
@@ -5382,7 +5117,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                           type="text"
                           value={editingEnquiryName}
                           onChange={(e) => setEditingEnquiryName(e.target.value)}
-                          className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none"
+                          className="w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border-none"
                           placeholder="Enter name"
                         />
                       </div>
@@ -5394,7 +5129,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                           type="tel"
                           value={editingEnquiryPhone}
                           onChange={(e) => setEditingEnquiryPhone(e.target.value)}
-                          className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none"
+                          className="w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border-none"
                           placeholder="Enter phone number"
                         />
                       </div>
@@ -5406,7 +5141,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                           type="email"
                           value={editingEnquiryEmail}
                           onChange={(e) => setEditingEnquiryEmail(e.target.value)}
-                          className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none"
+                          className="w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border-none"
                           placeholder="Enter email"
                         />
                       </div>
@@ -5440,7 +5175,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               setEditingEnquirySubscriptions([]);
                             }
                           }}
-                          className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none"
+                          className="w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border-none"
                         >
                           <option value={0}>Select Branch</option>
                           {branches.map((branch) => (
@@ -5459,7 +5194,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                           value={editingEnquirySubscriptionId}
                           onChange={(e) => setEditingEnquirySubscriptionId(parseInt(e.target.value))}
                           disabled={editingEnquiryBranchId === 0 || isLoadingEditingSubscriptions}
-                          className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none disabled:opacity-50"
+                          className="w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border-none disabled:opacity-50"
                         >
                           <option value={0}>
                             {editingEnquiryBranchId === 0
@@ -5505,7 +5240,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               setEditingEnquiryId(null);
                             }
                           }}
-                          className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none"
+                          className="w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border-none"
                         >
                           <option value="enquired">Enquired</option>
                           <option value="interested">Interested</option>
@@ -5521,7 +5256,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                           type="date"
                           value={editingEnquiryFollowedUpDate}
                           onChange={(e) => setEditingEnquiryFollowedUpDate(e.target.value)}
-                          className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none"
+                          className="w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border-none"
                         />
                       </div>
 
@@ -5532,7 +5267,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                           type="text"
                           value={editingEnquiryRemarks}
                           onChange={(e) => setEditingEnquiryRemarks(e.target.value)}
-                          className="w-full h-10 bg-[#162235] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#087BEB] border-none"
+                          className="w-full h-10 bg-[#302820] text-white py-2 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#D5A64A] border-none"
                           placeholder="Enter any remarks"
                         />
                       </div>
@@ -5600,7 +5335,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             setShowToast(true);
                           }
                         }}
-                        className="flex-1 bg-[#087BEB] hover:bg-[#FF8A00] text-white py-3 px-4 rounded-lg font-medium transition-all duration-200 hover:shadow-lg"
+                        className="flex-1 bg-[#D5A64A] hover:bg-[#B98524] text-white py-3 px-4 rounded-lg font-medium transition-all duration-200 hover:shadow-lg"
                       >
                         Save Changes
                       </button>
@@ -5609,7 +5344,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                           setShowEditEnquiryModal(false);
                           setEditingEnquiryId(null);
                         }}
-                        className="flex-1 bg-gray-600 hover:bg-gray-500 text-white py-3 px-4 rounded-lg font-medium transition-all duration-200"
+                        className="flex-1 bg-[#353535] hover:bg-gray-500 text-white py-3 px-4 rounded-lg font-medium transition-all duration-200"
                       >
                         Cancel
                       </button>
@@ -5624,10 +5359,10 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
           {
             showEnquiryReportsModal && (
               <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                <div className="bg-[#151515] rounded-2xl shadow-2xl border border-[#343434] border-t-2 border-t-[#FF6500] max-w-6xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+                <div className="bg-[#151515] rounded-2xl shadow-2xl border border-[#343434] border-t-2 border-t-[#D5A64A] max-w-6xl w-full max-h-[90vh] overflow-hidden flex flex-col">
                   <div className="p-6 sm:p-7 border-b border-[#303030] flex justify-between items-center shrink-0">
                     <div className="flex items-center space-x-3">
-                      <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-[#087BEB] to-[#FF6500] flex items-center justify-center shadow-lg">
+                      <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-[#D5A64A] to-[#D5A64A] flex items-center justify-center shadow-lg">
                         <TrendingUp className="h-6 w-6 text-white" />
                       </div>
                       <h2 className="text-2xl font-bold text-white">Enquiry Insights</h2>
@@ -5651,8 +5386,8 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                       </div>
                       <div className="overflow-x-auto">
                         <table className="w-full">
-                          <thead className="bg-gray-800">
-                            <tr className="border-b border-[#087BEB] border-opacity-30">
+                          <thead className="bg-[#181818]">
+                            <tr className="border-b border-[#D5A64A] border-opacity-30">
                               <th className="text-left py-3 px-6 text-sm font-semibold text-gray-400">Date</th>
                               <th className="text-left py-3 px-6 text-sm font-semibold text-gray-400">Name</th>
                               <th className="text-left py-3 px-6 text-sm font-semibold text-gray-400">Phone Number</th>
@@ -5664,7 +5399,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                               <tr>
                                 <td colSpan={4} className="py-8 text-center text-gray-400">
                                   <div className="flex items-center justify-center space-x-2">
-                                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#087BEB]"></div>
+                                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#D5A64A]"></div>
                                     <span>Loading follow-ups...</span>
                                   </div>
                                 </td>
@@ -5681,7 +5416,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                                 .map((followup, index) => (
                                   <tr
                                     key={index}
-                                    className="border-b border-[#087BEB] border-opacity-30 hover:bg-gray-700/30 transition-colors"
+                                    className="border-b border-[#D5A64A] border-opacity-30 hover:bg-[#302820]/30 transition-colors"
                                   >
                                     <td className="py-4 px-6 text-gray-300">
                                       {new Date(followup.date).toLocaleDateString('en-IN', {
@@ -5701,18 +5436,18 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                       </div>
                       {/* Pagination Controls */}
                       {upcomingFollowups.length > followupsPerPage && (
-                        <div className="flex items-center justify-end gap-3 mt-4 pt-4 border-t border-[#087BEB] border-opacity-30">
+                        <div className="flex items-center justify-end gap-3 mt-4 pt-4 border-t border-[#D5A64A] border-opacity-30">
                           <button
                             onClick={() => setFollowupsPage(prev => Math.max(0, prev - 1))}
                             disabled={followupsPage === 0}
-                            className="px-4 py-2 bg-gray-700 hover:bg-gray-600 disabled:bg-gray-800 disabled:text-gray-500 text-white rounded-lg text-sm font-medium transition-colors disabled:cursor-not-allowed"
+                            className="px-4 py-2 bg-[#302820] hover:bg-[#353535] disabled:bg-[#181818] disabled:text-gray-500 text-white rounded-lg text-sm font-medium transition-colors disabled:cursor-not-allowed"
                           >
                             Previous
                           </button>
                           <button
                             onClick={() => setFollowupsPage(prev => Math.min(Math.ceil(upcomingFollowups.length / followupsPerPage) - 1, prev + 1))}
                             disabled={followupsPage >= Math.ceil(upcomingFollowups.length / followupsPerPage) - 1}
-                            className="px-4 py-2 bg-gray-700 hover:bg-gray-600 disabled:bg-gray-800 disabled:text-gray-500 text-white rounded-lg text-sm font-medium transition-colors disabled:cursor-not-allowed"
+                            className="px-4 py-2 bg-[#302820] hover:bg-[#353535] disabled:bg-[#181818] disabled:text-gray-500 text-white rounded-lg text-sm font-medium transition-colors disabled:cursor-not-allowed"
                           >
                             Next
                           </button>
@@ -5728,12 +5463,12 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
           {/* Expiring Members Modal */}
           {
             showExpiringMembersModal && (
-              <div className="fixed inset-0 bg-[#080D18] bg-opacity-70 z-50 flex items-center justify-center p-4">
-                <div className="bg-[#111827] rounded-xl shadow-2xl w-full max-w-4xl max-h-[76vh] overflow-hidden flex flex-col border border-[#087BEB]/25">
-                  <div className="px-5 py-4 sm:px-6 border-b border-[#087BEB] border-opacity-30 flex justify-between items-center shrink-0">
+              <div className="fixed inset-0 bg-[#171411] bg-opacity-70 z-50 flex items-center justify-center p-4">
+                <div className="bg-[#171411] rounded-xl shadow-2xl w-full max-w-4xl max-h-[76vh] overflow-hidden flex flex-col border border-[#D5A64A]/25">
+                  <div className="px-5 py-4 sm:px-6 border-b border-[#D5A64A] border-opacity-30 flex justify-between items-center shrink-0">
                     <div className="flex items-center space-x-3">
-                      <div className="bg-orange-600 bg-opacity-20 p-2 rounded-full">
-                        <AlertTriangle className="h-6 w-6 text-orange-500" />
+                      <div className="bg-amber-600 bg-opacity-20 p-2 rounded-full">
+                        <AlertTriangle className="h-6 w-6 text-amber-500" />
                       </div>
                       <h2 className="text-lg sm:text-xl font-bold text-white">Expiring Members This Month</h2>
                     </div>
@@ -5759,9 +5494,9 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
           {/* Inactive Members Modal */}
           {
             showInactiveMembersModal && (
-              <div className="fixed inset-0 bg-[#080D18] bg-opacity-70 z-50 flex items-center justify-center p-4">
-                <div className="bg-[#111827] rounded-xl shadow-2xl w-full max-w-5xl max-h-[82vh] overflow-hidden flex flex-col border border-[#087BEB]/25">
-                  <div className="px-5 py-4 sm:px-6 border-b border-[#087BEB] border-opacity-30 flex justify-between items-center shrink-0">
+              <div className="fixed inset-0 bg-[#171411] bg-opacity-70 z-50 flex items-center justify-center p-4">
+                <div className="bg-[#171411] rounded-xl shadow-2xl w-full max-w-5xl max-h-[82vh] overflow-hidden flex flex-col border border-[#D5A64A]/25">
+                  <div className="px-5 py-4 sm:px-6 border-b border-[#D5A64A] border-opacity-30 flex justify-between items-center shrink-0">
                     <div className="flex items-center space-x-3">
                       <div className="bg-red-600 bg-opacity-20 p-2 rounded-full">
                         <UserRoundX className="h-6 w-6 text-red-500" />
@@ -5789,11 +5524,11 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
           {
             showBirthdayModal && (
               <div
-                className="fixed inset-0 bg-[#080D18]/50 backdrop-blur-sm flex items-center justify-center z-50"
+                className="fixed inset-0 bg-[#171411]/50 backdrop-blur-sm flex items-center justify-center z-50"
                 onClick={() => setShowBirthdayModal(false)}
               >
                 <div
-                  className={`bg-[#111827] rounded-lg p-6 w-full mx-4 border border-[#087BEB] border-opacity-30 max-h-[80vh] overflow-hidden flex flex-col ${selectedBranch === 'All Branches' ? 'max-w-6xl' : 'max-w-5xl'}`}
+                  className={`bg-[#171411] rounded-lg p-6 w-full mx-4 border border-[#D5A64A] border-opacity-30 max-h-[80vh] overflow-hidden flex flex-col ${selectedBranch === 'All Branches' ? 'max-w-6xl' : 'max-w-5xl'}`}
                   onClick={(e) => e.stopPropagation()}
                 >
                   <div className="flex justify-between items-start mb-6">
@@ -5811,8 +5546,8 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
 
                   <div className="overflow-y-auto flex-1">
                     <table className="w-full">
-                      <thead className="sticky top-0 bg-[#111827] z-10">
-                        <tr className="border-b border-[#087BEB] border-opacity-30">
+                      <thead className="sticky top-0 bg-[#171411] z-10">
+                        <tr className="border-b border-[#D5A64A] border-opacity-30">
                           <th className="text-left py-3 px-4 text-sm font-semibold text-gray-400">Name</th>
                           {selectedBranch === 'All Branches' && (
                             <th className="text-left py-3 px-4 text-sm font-semibold text-gray-400">Branch</th>
@@ -5846,7 +5581,7 @@ const Dashboard: React.FC<DashboardProps> = ({ selectedBranch, onAccessDeniedCha
                             return (
                               <tr
                                 key={index}
-                                className="border-b border-[#087BEB] border-opacity-30 hover:bg-gray-700/30 transition-colors"
+                                className="border-b border-[#D5A64A] border-opacity-30 hover:bg-[#302820]/30 transition-colors"
                               >
                                 <td className="py-4 px-4 text-white font-medium">{birthday.name}</td>
                                 {selectedBranch === 'All Branches' && (
