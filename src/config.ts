@@ -15,7 +15,7 @@ export const API_CONFIG = {
   },
   // CORS configuration
   CORS: {
-    ALLOWED_ORIGINS: ['http://localhost:3000', 'http://localhost:8081', 'http://fitness.tigerjeshy.live']
+    ALLOWED_ORIGINS: ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175']
   }
 };
 
@@ -42,10 +42,6 @@ export const createFetchOptions = (method: string = 'GET', body?: any, includeAu
   const headers: HeadersInit = {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
-    // Allow requests from specified origins
-    'Access-Control-Allow-Origin': API_CONFIG.CORS.ALLOWED_ORIGINS.join(', '),
-    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Accept, Authorization',
   };
 
   // Add authorization header if token exists and auth is required

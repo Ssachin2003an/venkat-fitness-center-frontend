@@ -52,7 +52,7 @@ export const API_CONFIG = {
   },
   // CORS configuration
   CORS: {
-    ALLOWED_ORIGINS: ['http://localhost:3000', 'http://localhost:8081', 'http://fitness.tigerjeshy.live']
+    ALLOWED_ORIGINS: ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175']
   }
 };
 
@@ -109,10 +109,6 @@ export const createFetchOptions = (method: string = 'GET', body?: any, includeAu
   const headers: HeadersInit = {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
-    // Allow requests from specified origins
-    'Access-Control-Allow-Origin': API_CONFIG.CORS.ALLOWED_ORIGINS.join(', '),
-    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Accept, Authorization',
   };
 
   // Check if token is mandatory for this endpoint
@@ -392,7 +388,7 @@ export const loginUser = async (credentials: LoginRequest): Promise<LoginRespons
     );
 
     if (!response.ok) {
-      throw new Error(`Login failed`);
+      throw new Error(`Login failed: ${response.status}`);
     }
 
     const data: LoginResponse = await response.json();
@@ -401,27 +397,39 @@ export const loginUser = async (credentials: LoginRequest): Promise<LoginRespons
       setAuthToken(data.token);
 
       // Fetch current user details from /api/auth/me
+      // Always create valid fallback user data.
+      const fallbackUser = {
+        phone: credentials.phone,
+        fullName: credentials.phone,
+        name: credentials.phone,
+        role: 'User'
+      };
       try {
         const userResponse = await fetchCurrentUser();
         if (userResponse.success && userResponse.data) {
-          // Store updated user data in localStorage
-          localStorage.setItem('user', JSON.stringify(userResponse.data));
-          // Update the login response with fresh user data
+          const user = userResponse.data;
           data.user = {
-            id: userResponse.data.id,
-            fullName: userResponse.data.fullName,
-            email: userResponse.data.email || '',
-            phone: userResponse.data.phone || '',
-            role: userResponse.data.role,
-            roleTitle: userResponse.data.role,
-            branchName: userResponse.data.branchName || '',
-            branchId: 0 // Default value since not provided in /api/auth/me
+            ...user,
+            phone: user.phone || credentials.phone,
+            fullName: user.fullName || credentials.phone,
+            email: user.email || '',
+            branchName: user.branchName || '',
+            roleTitle: user.role,
+            branchId: 0
           };
+          localStorage.setItem('user', JSON.stringify(data.user));
+        } else {
+          data.user = fallbackUser as any;
+          localStorage.setItem('user', JSON.stringify(fallbackUser));
         }
       } catch (userError) {
-        console.warn('Failed to fetch user details after login:', userError);
-        // Still proceed with login even if user details fetch fails
-        localStorage.setItem('user', JSON.stringify(data.user));
+        console.warn(
+          'Unable to fetch current user. Using login fallback:',
+          userError
+        );
+
+        data.user = fallbackUser as any;
+        localStorage.setItem('user', JSON.stringify(fallbackUser));
       }
     }
 
@@ -1639,7 +1647,7 @@ export const createExercisePlan = async (exerciseData: {
         // Try with a fallback URL (localhost) if we're currently using a remote URL
         if (API_CONFIG.BASE_URL.includes('fitness.tigerjeshy.live')) {
           console.log('Trying with local fallback URL...');
-          const fallbackUrl = 'http://localhost:8081' + API_CONFIG.ENDPOINTS.EXERCISE_PLANS;
+          const fallbackUrl = 'http://localhost:8080' + API_CONFIG.ENDPOINTS.EXERCISE_PLANS;
           const fallbackResponse = await fetch(fallbackUrl, options);
 
           if (fallbackResponse.ok) {

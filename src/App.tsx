@@ -70,6 +70,9 @@ function App() {
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [tenantStatus, setTenantStatus] = useState<
+    'checking' | 'active' | 'suspended'
+  >('checking');
   const [currentUser, setCurrentUser] = useState<{
     id?: number;
     fullName?: string;
@@ -144,6 +147,47 @@ function App() {
   });
   const dropdownRef = useRef<HTMLDivElement>(null);
   const profileDropdownRef = useRef<HTMLDivElement>(null);
+
+  // Detect tenant suspension from any API response.
+  useEffect(() => {
+    const originalFetch = window.fetch.bind(window);
+    window.fetch = async (...args) => {
+      const response = await originalFetch(...args);
+      if (response.status === 423) setTenantStatus('suspended');
+      return response;
+    };
+    return () => {
+      window.fetch = originalFetch;
+    };
+  }, []);
+
+  // Check tenant status immediately and refresh it every 15 seconds.
+  useEffect(() => {
+    let isMounted = true;
+    const checkTenantStatus = async () => {
+      try {
+        const response = await fetch('/api/tenant/status', {
+          method: 'POST',
+          credentials: 'include'
+        });
+        if (!isMounted) return;
+        if (response.status === 423) {
+          setTenantStatus('suspended');
+          return;
+        }
+        if (response.ok) setTenantStatus('active');
+      } catch (error) {
+        console.error('Tenant status check failed:', error);
+      }
+    };
+
+    checkTenantStatus();
+    const interval = window.setInterval(checkTenantStatus, 15000);
+    return () => {
+      isMounted = false;
+      window.clearInterval(interval);
+    };
+  }, []);
 
   // Close the dropdowns when clicking outside
   useEffect(() => {
@@ -623,6 +667,53 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      {tenantStatus === 'checking' ? (
+        <div className="flex min-h-screen w-full items-center justify-center bg-[#080808] px-6 text-white">
+          <div className="flex flex-col items-center text-center">
+            <img
+              src={logoImage}
+              alt="Venkat Fitness Center"
+              className="mb-8 h-28 w-auto max-w-[240px] object-contain"
+            />
+            <span className="mb-4 h-10 w-10 animate-spin rounded-full border-2 border-[#D5A64A]/25 border-t-[#D5A64A]" />
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#D5A64A]">
+              Verifying website access
+            </p>
+            <p className="mt-2 text-sm text-[#A9A29A]">
+              Please wait while we check your gym account.
+            </p>
+          </div>
+        </div>
+      ) : tenantStatus === 'suspended' ? (
+        <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#080808] px-5 py-12 text-white">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(213,166,74,0.13),transparent_55%)]" />
+          <div className="relative w-full max-w-xl text-center">
+            <img
+              src={logoImage}
+              alt="Venkat Fitness Center"
+              className="mx-auto mb-10 h-28 w-auto max-w-[250px] object-contain"
+            />
+            <div className="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-2xl border border-[#D5A64A]/35 bg-[#D5A64A]/10 text-[#D5A64A] shadow-[0_0_45px_rgba(213,166,74,0.12)]">
+              <Lock className="h-9 w-9" strokeWidth={1.6} />
+            </div>
+            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.32em] text-[#D5A64A]">
+              VENKAT FITNESS CENTER
+            </p>
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              Website Temporarily Suspended
+            </h1>
+            <p className="mx-auto mt-5 max-w-md text-sm leading-7 text-[#B9B3AA] sm:text-base">
+              Access to this gym website has been temporarily suspended.
+              Please contact the administrator for assistance.
+            </p>
+            <div className="mx-auto mt-9 h-px w-24 bg-gradient-to-r from-transparent via-[#D5A64A]/70 to-transparent" />
+            <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#766D60]">
+              Access restricted · Please contact support
+            </p>
+          </div>
+        </div>
+      ) : (
+        <>
       {!isAuthenticated ? (
         // Show DeveloperLogin for /developer/login path, otherwise show regular Login
         isDeveloperLoginPath ? (
@@ -1160,6 +1251,8 @@ function App() {
         onClose={() => setShowChangePasswordModal(false)}
         onSave={handleChangePassword}
       />
+        </>
+      )}
     </MotionConfig>
   );
 }
